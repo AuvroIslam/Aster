@@ -1,0 +1,2585 @@
+{
+  "videoId": "S9GEPaQ1lFs",
+  "source": "json3",
+  "automatic": false,
+  "language": "en",
+  "cues": [
+    {
+      "start": 10.719,
+      "end": 14.16,
+      "text": "in this first section on http"
+    },
+    {
+      "start": 12.96,
+      "end": 17.199,
+      "text": "we're going to start off with just a"
+    },
+    {
+      "start": 14.16,
+      "end": 18.72,
+      "text": "very quick overview of the web and http"
+    },
+    {
+      "start": 17.199,
+      "end": 21.119,
+      "text": "then we're going to dive down into the"
+    },
+    {
+      "start": 18.72,
+      "end": 23.119,
+      "text": "two types of http connections"
+    },
+    {
+      "start": 21.119,
+      "end": 24.16,
+      "text": "persistent and non-persistent"
+    },
+    {
+      "start": 23.119,
+      "end": 27.198999999999998,
+      "text": "connections and"
+    },
+    {
+      "start": 24.16,
+      "end": 29.439,
+      "text": "look at the major messages used by http"
+    },
+    {
+      "start": 27.199,
+      "end": 31.519000000000002,
+      "text": "the request message and the response"
+    },
+    {
+      "start": 29.439,
+      "end": 32.559,
+      "text": "message and then finally we'll wrap up"
+    },
+    {
+      "start": 31.519,
+      "end": 34.559,
+      "text": "this first"
+    },
+    {
+      "start": 32.559,
+      "end": 36.48,
+      "text": "section by taking a look at what are"
+    },
+    {
+      "start": 34.559,
+      "end": 39.76,
+      "text": "known as cookies a ways for"
+    },
+    {
+      "start": 36.48,
+      "end": 40.879,
+      "text": "state to persist at a server between one"
+    },
+    {
+      "start": 39.76,
+      "end": 43.28,
+      "text": "client connection"
+    },
+    {
+      "start": 40.879,
+      "end": 44,
+      "text": "and another client connection now this"
+    },
+    {
+      "start": 43.28,
+      "end": 46,
+      "text": "is just the first"
+    },
+    {
+      "start": 44,
+      "end": 47.52,
+      "text": "of two parts that we're going to cover"
+    },
+    {
+      "start": 46,
+      "end": 49.12,
+      "text": "on http"
+    },
+    {
+      "start": 47.52,
+      "end": 51.760000000000005,
+      "text": "but we've got a lot to cover here so"
+    },
+    {
+      "start": 49.12,
+      "end": 53.44,
+      "text": "let's get started"
+    },
+    {
+      "start": 51.76,
+      "end": 55.76,
+      "text": "well let's begin our discussion of the"
+    },
+    {
+      "start": 53.44,
+      "end": 57.44,
+      "text": "web and http with just a very quick"
+    },
+    {
+      "start": 55.76,
+      "end": 60.48,
+      "text": "review to set the stage"
+    },
+    {
+      "start": 57.44,
+      "end": 60.879,
+      "text": "remember that a web page consists of a"
+    },
+    {
+      "start": 60.48,
+      "end": 64.479,
+      "text": "base"
+    },
+    {
+      "start": 60.879,
+      "end": 66.56,
+      "text": "html file as well as a set of referenced"
+    },
+    {
+      "start": 64.479,
+      "end": 68.64,
+      "text": "objects and each of these objects can be"
+    },
+    {
+      "start": 66.56,
+      "end": 71.76,
+      "text": "stored on different web servers"
+    },
+    {
+      "start": 68.64,
+      "end": 72.64,
+      "text": "an object can be an html file jpeg image"
+    },
+    {
+      "start": 71.76,
+      "end": 75.119,
+      "text": "a java apple"
+    },
+    {
+      "start": 72.64,
+      "end": 77.2,
+      "text": "audio file or many other things and the"
+    },
+    {
+      "start": 75.119,
+      "end": 79.2,
+      "text": "web page itself as well as the reference"
+    },
+    {
+      "start": 77.2,
+      "end": 80.72,
+      "text": "objects are each addressable by what's"
+    },
+    {
+      "start": 79.2,
+      "end": 82.96000000000001,
+      "text": "known as a url"
+    },
+    {
+      "start": 80.72,
+      "end": 85.03999999999999,
+      "text": "there's a host name associated with it"
+    },
+    {
+      "start": 82.96,
+      "end": 87.36,
+      "text": "and then on that host there's a path"
+    },
+    {
+      "start": 85.04,
+      "end": 89.2,
+      "text": "name piece to it"
+    },
+    {
+      "start": 87.36,
+      "end": 92.079,
+      "text": "well let's get started with our study of"
+    },
+    {
+      "start": 89.2,
+      "end": 94.88,
+      "text": "http and the very first thing to know"
+    },
+    {
+      "start": 92.079,
+      "end": 96.96,
+      "text": "is that http adopts the client server"
+    },
+    {
+      "start": 94.88,
+      "end": 98.39999999999999,
+      "text": "model that we just studied in section"
+    },
+    {
+      "start": 96.96,
+      "end": 101.03999999999999,
+      "text": "2.1"
+    },
+    {
+      "start": 98.4,
+      "end": 102.799,
+      "text": "a client might be a web browser like"
+    },
+    {
+      "start": 101.04,
+      "end": 104.72000000000001,
+      "text": "firefox or safari or"
+    },
+    {
+      "start": 102.799,
+      "end": 106.96000000000001,
+      "text": "edge or it might actually be embedded in"
+    },
+    {
+      "start": 104.72,
+      "end": 109.2,
+      "text": "a device and you might not even see it"
+    },
+    {
+      "start": 106.96,
+      "end": 110,
+      "text": "a server might be a traditional web"
+    },
+    {
+      "start": 109.2,
+      "end": 112.24000000000001,
+      "text": "server that"
+    },
+    {
+      "start": 110,
+      "end": 113.36,
+      "text": "only serves web pages or a more general"
+    },
+    {
+      "start": 112.24,
+      "end": 116.719,
+      "text": "purpose server"
+    },
+    {
+      "start": 113.36,
+      "end": 119.439,
+      "text": "like gaia.cs.umass.edu which provides a"
+    },
+    {
+      "start": 116.719,
+      "end": 121.91999999999999,
+      "text": "number of services"
+    },
+    {
+      "start": 119.439,
+      "end": 124.32,
+      "text": "in this animation here we see on the top"
+    },
+    {
+      "start": 121.92,
+      "end": 127.119,
+      "text": "pc running the firefox browser"
+    },
+    {
+      "start": 124.32,
+      "end": 128.07999999999998,
+      "text": "making an http request to a server and"
+    },
+    {
+      "start": 127.119,
+      "end": 130.399,
+      "text": "getting a response"
+    },
+    {
+      "start": 128.08,
+      "end": 132.72,
+      "text": "back at the bottom we see an iphone"
+    },
+    {
+      "start": 130.399,
+      "end": 134.08,
+      "text": "running safari browser also making an"
+    },
+    {
+      "start": 132.72,
+      "end": 136.959,
+      "text": "http request"
+    },
+    {
+      "start": 134.08,
+      "end": 139.44000000000003,
+      "text": "and getting an http response back both"
+    },
+    {
+      "start": 136.959,
+      "end": 143.04,
+      "text": "of those browsers are speaking the http"
+    },
+    {
+      "start": 139.44,
+      "end": 145.92,
+      "text": "protocol with the apache web server"
+    },
+    {
+      "start": 143.04,
+      "end": 147.599,
+      "text": "http uses the transport services"
+    },
+    {
+      "start": 145.92,
+      "end": 149.76,
+      "text": "provided by the tcp"
+    },
+    {
+      "start": 147.599,
+      "end": 151.2,
+      "text": "protocol and here's how an http"
+    },
+    {
+      "start": 149.76,
+      "end": 153.599,
+      "text": "transaction works"
+    },
+    {
+      "start": 151.2,
+      "end": 154.319,
+      "text": "the http client your web browser for"
+    },
+    {
+      "start": 153.599,
+      "end": 157.28,
+      "text": "example"
+    },
+    {
+      "start": 154.319,
+      "end": 159.28,
+      "text": "opens a tcp connection to a web server"
+    },
+    {
+      "start": 157.28,
+      "end": 160.8,
+      "text": "using port 80. we'll learn about port"
+    },
+    {
+      "start": 159.28,
+      "end": 163.519,
+      "text": "numbers in just a second"
+    },
+    {
+      "start": 160.8,
+      "end": 165.44,
+      "text": "one or more messages http messages are"
+    },
+    {
+      "start": 163.519,
+      "end": 166.48000000000002,
+      "text": "then exchanged between the client and"
+    },
+    {
+      "start": 165.44,
+      "end": 169.84,
+      "text": "the server"
+    },
+    {
+      "start": 166.48,
+      "end": 172.23899999999998,
+      "text": "and then the tcp connection is closed"
+    },
+    {
+      "start": 169.84,
+      "end": 174.31900000000002,
+      "text": "http is a stateless protocol"
+    },
+    {
+      "start": 172.239,
+      "end": 176.72,
+      "text": "this means that the server maintains no"
+    },
+    {
+      "start": 174.319,
+      "end": 178.64,
+      "text": "internal state about the ongoing request"
+    },
+    {
+      "start": 176.72,
+      "end": 180.8,
+      "text": "there's a single request for an object"
+    },
+    {
+      "start": 178.64,
+      "end": 182.55999999999997,
+      "text": "and a single reply that's it"
+    },
+    {
+      "start": 180.8,
+      "end": 184.48000000000002,
+      "text": "there's no worrying about something like"
+    },
+    {
+      "start": 182.56,
+      "end": 186.08,
+      "text": "well this transaction has five steps"
+    },
+    {
+      "start": 184.48,
+      "end": 188,
+      "text": "we're now in step three"
+    },
+    {
+      "start": 186.08,
+      "end": 190,
+      "text": "and if i fail i'm going to need to roll"
+    },
+    {
+      "start": 188,
+      "end": 191.599,
+      "text": "back my state to what it was"
+    },
+    {
+      "start": 190,
+      "end": 193.92,
+      "text": "before this five step transaction"
+    },
+    {
+      "start": 191.599,
+      "end": 195.92,
+      "text": "started none of that with http"
+    },
+    {
+      "start": 193.92,
+      "end": 198.23899999999998,
+      "text": "it's stateless and you might ask why"
+    },
+    {
+      "start": 195.92,
+      "end": 200.23899999999998,
+      "text": "well because of its simplicity"
+    },
+    {
+      "start": 198.239,
+      "end": 201.92000000000002,
+      "text": "as we'll see protocols that maintain"
+    },
+    {
+      "start": 200.239,
+      "end": 203.92000000000002,
+      "text": "state will need to deal with clean up"
+    },
+    {
+      "start": 201.92,
+      "end": 204.55999999999997,
+      "text": "problems when a multi-step transaction"
+    },
+    {
+      "start": 203.92,
+      "end": 206.319,
+      "text": "fails"
+    },
+    {
+      "start": 204.56,
+      "end": 209.599,
+      "text": "returning to the initial state and"
+    },
+    {
+      "start": 206.319,
+      "end": 212.23899999999998,
+      "text": "resolving inconsistent state"
+    },
+    {
+      "start": 209.599,
+      "end": 214.23899999999998,
+      "text": "there are two types of http connections"
+    },
+    {
+      "start": 212.239,
+      "end": 216.72,
+      "text": "what are called persistent connections"
+    },
+    {
+      "start": 214.239,
+      "end": 218,
+      "text": "and non-persistent connections and it's"
+    },
+    {
+      "start": 216.72,
+      "end": 221.04,
+      "text": "important to remember"
+    },
+    {
+      "start": 218,
+      "end": 224.08,
+      "text": "these http connections between a browser"
+    },
+    {
+      "start": 221.04,
+      "end": 226,
+      "text": "and a server are different than the tcp"
+    },
+    {
+      "start": 224.08,
+      "end": 228.87900000000002,
+      "text": "connection which is provided at the"
+    },
+    {
+      "start": 226,
+      "end": 231.84,
+      "text": "transport layer underneath"
+    },
+    {
+      "start": 228.879,
+      "end": 232.64,
+      "text": "in non-persistent http a tcp connection"
+    },
+    {
+      "start": 231.84,
+      "end": 234.959,
+      "text": "is opened"
+    },
+    {
+      "start": 232.64,
+      "end": 236.23899999999998,
+      "text": "at most one object is then sent over the"
+    },
+    {
+      "start": 234.959,
+      "end": 238.959,
+      "text": "tcp connection"
+    },
+    {
+      "start": 236.239,
+      "end": 240.08,
+      "text": "and the tcp connection is closed"
+    },
+    {
+      "start": 238.959,
+      "end": 242.64000000000001,
+      "text": "downloading multiple"
+    },
+    {
+      "start": 240.08,
+      "end": 244.239,
+      "text": "objects is going to require multiple tcp"
+    },
+    {
+      "start": 242.64,
+      "end": 246.159,
+      "text": "connections to be established"
+    },
+    {
+      "start": 244.239,
+      "end": 248.48000000000002,
+      "text": "and we'll see that it takes a round-trip"
+    },
+    {
+      "start": 246.159,
+      "end": 250,
+      "text": "time first to open the tcp connection"
+    },
+    {
+      "start": 248.48,
+      "end": 251.76,
+      "text": "and then another rtt"
+    },
+    {
+      "start": 250,
+      "end": 253.76,
+      "text": "to make the request and receive the"
+    },
+    {
+      "start": 251.76,
+      "end": 257.12,
+      "text": "response"
+    },
+    {
+      "start": 253.76,
+      "end": 258.799,
+      "text": "in persistent http a tcp connection is"
+    },
+    {
+      "start": 257.12,
+      "end": 261.44,
+      "text": "again open to the server"
+    },
+    {
+      "start": 258.799,
+      "end": 262.23999999999995,
+      "text": "but this time multiple objects can be"
+    },
+    {
+      "start": 261.44,
+      "end": 264.96,
+      "text": "transferred"
+    },
+    {
+      "start": 262.24,
+      "end": 266,
+      "text": "serially over the single tcp connection"
+    },
+    {
+      "start": 264.96,
+      "end": 268.63899999999995,
+      "text": "between the client"
+    },
+    {
+      "start": 266,
+      "end": 270.479,
+      "text": "and the server once those multiple"
+    },
+    {
+      "start": 268.639,
+      "end": 272.72,
+      "text": "objects have been requested and returned"
+    },
+    {
+      "start": 270.479,
+      "end": 276.24,
+      "text": "the tcp connection can be closed"
+    },
+    {
+      "start": 272.72,
+      "end": 279.04,
+      "text": "persistent http corresponds to http"
+    },
+    {
+      "start": 276.24,
+      "end": 283.36,
+      "text": "version 1.1 which is probably the most"
+    },
+    {
+      "start": 279.04,
+      "end": 286.24,
+      "text": "common form of http in use today"
+    },
+    {
+      "start": 283.36,
+      "end": 287.36,
+      "text": "here's an example of non-persistent http"
+    },
+    {
+      "start": 286.24,
+      "end": 289.68,
+      "text": "and operation"
+    },
+    {
+      "start": 287.36,
+      "end": 293.12,
+      "text": "let's assume that the user in step 1a"
+    },
+    {
+      "start": 289.68,
+      "end": 293.12,
+      "text": "here enters a url"
+    },
+    {
+      "start": 293.24,
+      "end": 296.72,
+      "text": "www.sumschool.edu"
+    },
+    {
+      "start": 294.639,
+      "end": 298.72,
+      "text": "and asks for a web page that contains"
+    },
+    {
+      "start": 296.72,
+      "end": 302.08000000000004,
+      "text": "text as well as references to"
+    },
+    {
+      "start": 298.72,
+      "end": 304,
+      "text": "10 jpeg image in that base html file"
+    },
+    {
+      "start": 302.08,
+      "end": 306.4,
+      "text": "so in step 1a we see the client"
+    },
+    {
+      "start": 304,
+      "end": 308.08,
+      "text": "initiating the tcp connection to the"
+    },
+    {
+      "start": 306.4,
+      "end": 312.79999999999995,
+      "text": "http server"
+    },
+    {
+      "start": 308.08,
+      "end": 316,
+      "text": "at port 80 at www.sumschool.edu"
+    },
+    {
+      "start": 312.8,
+      "end": 317.759,
+      "text": "in step 1b the http server at the host"
+    },
+    {
+      "start": 316,
+      "end": 320.639,
+      "text": "which has been waiting for a tcp"
+    },
+    {
+      "start": 317.759,
+      "end": 321.52000000000004,
+      "text": "connection at port 80 accepts this tcp"
+    },
+    {
+      "start": 320.639,
+      "end": 323.6,
+      "text": "connection"
+    },
+    {
+      "start": 321.52,
+      "end": 325.28,
+      "text": "and notifies the client and notice in"
+    },
+    {
+      "start": 323.6,
+      "end": 328.32000000000005,
+      "text": "steps one a and one b"
+    },
+    {
+      "start": 325.28,
+      "end": 328.71999999999997,
+      "text": "no http requests have actually flowed"
+    },
+    {
+      "start": 328.32,
+      "end": 331.36,
+      "text": "yet"
+    },
+    {
+      "start": 328.72,
+      "end": 332.47900000000004,
+      "text": "this happens in step two in step two the"
+    },
+    {
+      "start": 331.36,
+      "end": 335.759,
+      "text": "http client"
+    },
+    {
+      "start": 332.479,
+      "end": 337.52,
+      "text": "sends the http request message into the"
+    },
+    {
+      "start": 335.759,
+      "end": 338.56,
+      "text": "tcp connection that's just been"
+    },
+    {
+      "start": 337.52,
+      "end": 341.44,
+      "text": "established"
+    },
+    {
+      "start": 338.56,
+      "end": 343.199,
+      "text": "this http message indicates that the"
+    },
+    {
+      "start": 341.44,
+      "end": 346.56,
+      "text": "client wants to receive"
+    },
+    {
+      "start": 343.199,
+      "end": 349.52000000000004,
+      "text": "this base html file in step 3 the"
+    },
+    {
+      "start": 346.56,
+      "end": 350.24,
+      "text": "servers now receive this http request"
+    },
+    {
+      "start": 349.52,
+      "end": 352.479,
+      "text": "message"
+    },
+    {
+      "start": 350.24,
+      "end": 354.56,
+      "text": "and forms the response message that"
+    },
+    {
+      "start": 352.479,
+      "end": 357.44,
+      "text": "contains the requested object"
+    },
+    {
+      "start": 354.56,
+      "end": 358.16,
+      "text": "and sends this message back to the http"
+    },
+    {
+      "start": 357.44,
+      "end": 359.919,
+      "text": "client"
+    },
+    {
+      "start": 358.16,
+      "end": 362.96000000000004,
+      "text": "after sending the response message in"
+    },
+    {
+      "start": 359.919,
+      "end": 363.75899999999996,
+      "text": "step 4 the http server closes the tcp"
+    },
+    {
+      "start": 362.96,
+      "end": 366.479,
+      "text": "connection"
+    },
+    {
+      "start": 363.759,
+      "end": 368.88,
+      "text": "in step 5 the http client receives the"
+    },
+    {
+      "start": 366.479,
+      "end": 369.44,
+      "text": "response message containing the html"
+    },
+    {
+      "start": 368.88,
+      "end": 372.639,
+      "text": "file"
+    },
+    {
+      "start": 369.44,
+      "end": 373.759,
+      "text": "displays the html file parses it finds"
+    },
+    {
+      "start": 372.639,
+      "end": 376.8,
+      "text": "the 10 reference"
+    },
+    {
+      "start": 373.759,
+      "end": 378.47900000000004,
+      "text": "jpeg objects and in step 6 now"
+    },
+    {
+      "start": 376.8,
+      "end": 380,
+      "text": "it's going to have to repeat the"
+    },
+    {
+      "start": 378.479,
+      "end": 384.15999999999997,
+      "text": "preceding five steps"
+    },
+    {
+      "start": 380,
+      "end": 386.319,
+      "text": "for each of the reference jpeg objects"
+    },
+    {
+      "start": 384.16,
+      "end": 388.96000000000004,
+      "text": "now we can take a look at the response"
+    },
+    {
+      "start": 386.319,
+      "end": 390.8,
+      "text": "time for non-persistent http"
+    },
+    {
+      "start": 388.96,
+      "end": 392.79999999999995,
+      "text": "we can define the response time as the"
+    },
+    {
+      "start": 390.8,
+      "end": 395.84000000000003,
+      "text": "amount of time from when a user"
+    },
+    {
+      "start": 392.8,
+      "end": 398.72,
+      "text": "first enters a url into a browser"
+    },
+    {
+      "start": 395.84,
+      "end": 399.59999999999997,
+      "text": "until that base html file is received"
+    },
+    {
+      "start": 398.72,
+      "end": 402.8,
+      "text": "and displayed"
+    },
+    {
+      "start": 399.6,
+      "end": 404.08000000000004,
+      "text": "so let's define the rtt the round trip"
+    },
+    {
+      "start": 402.8,
+      "end": 406.56,
+      "text": "time as the amount of time"
+    },
+    {
+      "start": 404.08,
+      "end": 407.52,
+      "text": "needed for a very small packet to travel"
+    },
+    {
+      "start": 406.56,
+      "end": 410.72,
+      "text": "from the client"
+    },
+    {
+      "start": 407.52,
+      "end": 412.24,
+      "text": "to the server and back and so we can see"
+    },
+    {
+      "start": 410.72,
+      "end": 415.36,
+      "text": "that the non-persistent"
+    },
+    {
+      "start": 412.24,
+      "end": 416.56,
+      "text": "http response time per object has the"
+    },
+    {
+      "start": 415.36,
+      "end": 419.599,
+      "text": "following components"
+    },
+    {
+      "start": 416.56,
+      "end": 421.039,
+      "text": "well one rtt is needed to initiate the"
+    },
+    {
+      "start": 419.599,
+      "end": 424,
+      "text": "tcp connection"
+    },
+    {
+      "start": 421.039,
+      "end": 426.56,
+      "text": "and another rtt a second rtt is needed"
+    },
+    {
+      "start": 424,
+      "end": 427.599,
+      "text": "for the http request to be transmitted"
+    },
+    {
+      "start": 426.56,
+      "end": 430,
+      "text": "and received"
+    },
+    {
+      "start": 427.599,
+      "end": 430.8,
+      "text": "and for the first bytes of the http"
+    },
+    {
+      "start": 430,
+      "end": 433.52,
+      "text": "response"
+    },
+    {
+      "start": 430.8,
+      "end": 434.40000000000003,
+      "text": "to be returned and then finally there's"
+    },
+    {
+      "start": 433.52,
+      "end": 436.4,
+      "text": "the amount of time"
+    },
+    {
+      "start": 434.4,
+      "end": 437.67999999999995,
+      "text": "needed for the server to actually"
+    },
+    {
+      "start": 436.4,
+      "end": 441.12,
+      "text": "transmit the file"
+    },
+    {
+      "start": 437.68,
+      "end": 441.12,
+      "text": "into its internet connection"
+    },
+    {
+      "start": 441.36,
+      "end": 446.08000000000004,
+      "text": "and so overall the non-persistent http"
+    },
+    {
+      "start": 444.96,
+      "end": 448.79999999999995,
+      "text": "response time"
+    },
+    {
+      "start": 446.08,
+      "end": 452,
+      "text": "is two rtt plus whatever amount of time"
+    },
+    {
+      "start": 448.8,
+      "end": 454.72,
+      "text": "is needed to transmit the file"
+    },
+    {
+      "start": 452,
+      "end": 455.12,
+      "text": "so we've seen that two rtts are needed"
+    },
+    {
+      "start": 454.72,
+      "end": 458.639,
+      "text": "to"
+    },
+    {
+      "start": 455.12,
+      "end": 460.56,
+      "text": "fetch a web object now multiple objects"
+    },
+    {
+      "start": 458.639,
+      "end": 461.28000000000003,
+      "text": "can often be retrieved in parallel but"
+    },
+    {
+      "start": 460.56,
+      "end": 464.56,
+      "text": "still"
+    },
+    {
+      "start": 461.28,
+      "end": 466.71999999999997,
+      "text": "two rtts is well two rtts and you know"
+    },
+    {
+      "start": 464.56,
+      "end": 469.68,
+      "text": "we really want to get our information"
+    },
+    {
+      "start": 466.72,
+      "end": 471.59900000000005,
+      "text": "as fast as possible so it's possible"
+    },
+    {
+      "start": 469.68,
+      "end": 475.039,
+      "text": "using a simple technique to actually"
+    },
+    {
+      "start": 471.599,
+      "end": 476,
+      "text": "cut this latency from two rtts to one"
+    },
+    {
+      "start": 475.039,
+      "end": 477.919,
+      "text": "rtt"
+    },
+    {
+      "start": 476,
+      "end": 479.28,
+      "text": "and that's to use a technique known as"
+    },
+    {
+      "start": 477.919,
+      "end": 481.19899999999996,
+      "text": "persistent connection"
+    },
+    {
+      "start": 479.28,
+      "end": 483.039,
+      "text": "and this is the way that most web"
+    },
+    {
+      "start": 481.199,
+      "end": 486.639,
+      "text": "servers are now operating"
+    },
+    {
+      "start": 483.039,
+      "end": 488.96,
+      "text": "in persistent http http 1.1"
+    },
+    {
+      "start": 486.639,
+      "end": 491.039,
+      "text": "the server leaves the connection open"
+    },
+    {
+      "start": 488.96,
+      "end": 493.44,
+      "text": "after sending the response"
+    },
+    {
+      "start": 491.039,
+      "end": 496.24,
+      "text": "subsequent http messages between the"
+    },
+    {
+      "start": 493.44,
+      "end": 498.8,
+      "text": "same client and server can then be sent"
+    },
+    {
+      "start": 496.24,
+      "end": 499.52,
+      "text": "over this open connection without having"
+    },
+    {
+      "start": 498.8,
+      "end": 503.199,
+      "text": "to wait that"
+    },
+    {
+      "start": 499.52,
+      "end": 505.12,
+      "text": "rtt to establish a new tcp connection"
+    },
+    {
+      "start": 503.199,
+      "end": 507.44,
+      "text": "when a client has a new request to send"
+    },
+    {
+      "start": 505.12,
+      "end": 510,
+      "text": "it sends it as soon as it encounters"
+    },
+    {
+      "start": 507.44,
+      "end": 512.399,
+      "text": "a referenced object and so we can see"
+    },
+    {
+      "start": 510,
+      "end": 513.519,
+      "text": "here how persistent http cuts the"
+    },
+    {
+      "start": 512.399,
+      "end": 517.599,
+      "text": "response time"
+    },
+    {
+      "start": 513.519,
+      "end": 519.36,
+      "text": "in half to one rdt"
+    },
+    {
+      "start": 517.599,
+      "end": 521.6800000000001,
+      "text": "now that we've looked at the two styles"
+    },
+    {
+      "start": 519.36,
+      "end": 522.9590000000001,
+      "text": "of http connections we can dive down"
+    },
+    {
+      "start": 521.68,
+      "end": 526.0799999999999,
+      "text": "into the details"
+    },
+    {
+      "start": 522.959,
+      "end": 526.64,
+      "text": "of the http messages themselves and"
+    },
+    {
+      "start": 526.08,
+      "end": 529.76,
+      "text": "remember"
+    },
+    {
+      "start": 526.64,
+      "end": 532.3199999999999,
+      "text": "way back in section 1.1 we said that a"
+    },
+    {
+      "start": 529.76,
+      "end": 533.04,
+      "text": "protocol defines the format and the"
+    },
+    {
+      "start": 532.32,
+      "end": 535.0400000000001,
+      "text": "order"
+    },
+    {
+      "start": 533.04,
+      "end": 536.16,
+      "text": "of messages sent and received among"
+    },
+    {
+      "start": 535.04,
+      "end": 538.16,
+      "text": "network entities"
+    },
+    {
+      "start": 536.16,
+      "end": 540.16,
+      "text": "and the actions taken when these"
+    },
+    {
+      "start": 538.16,
+      "end": 542.48,
+      "text": "messages are sent and received"
+    },
+    {
+      "start": 540.16,
+      "end": 545.8389999999999,
+      "text": "let's take a look at the http protocol"
+    },
+    {
+      "start": 542.48,
+      "end": 548.16,
+      "text": "and let's take a look at its messages"
+    },
+    {
+      "start": 545.839,
+      "end": 550.8800000000001,
+      "text": "there are two types of http messages"
+    },
+    {
+      "start": 548.16,
+      "end": 552.7199999999999,
+      "text": "request messages and response messages"
+    },
+    {
+      "start": 550.88,
+      "end": 554.64,
+      "text": "let's take a look at a request message"
+    },
+    {
+      "start": 552.72,
+      "end": 556.8000000000001,
+      "text": "first a request message"
+    },
+    {
+      "start": 554.64,
+      "end": 558.959,
+      "text": "starts with a single request line with"
+    },
+    {
+      "start": 556.8,
+      "end": 559.76,
+      "text": "that line beginning with a method name"
+    },
+    {
+      "start": 558.959,
+      "end": 563.279,
+      "text": "for example"
+    },
+    {
+      "start": 559.76,
+      "end": 565.92,
+      "text": "get as shown here a url in this case the"
+    },
+    {
+      "start": 563.279,
+      "end": 569.36,
+      "text": "name of the html file being requested"
+    },
+    {
+      "start": 565.92,
+      "end": 571.5999999999999,
+      "text": "the version of http in this case 1.1"
+    },
+    {
+      "start": 569.36,
+      "end": 572.64,
+      "text": "and a new line that is a carriage return"
+    },
+    {
+      "start": 571.6,
+      "end": 574.72,
+      "text": "line feed"
+    },
+    {
+      "start": 572.64,
+      "end": 576.72,
+      "text": "the single request line is then followed"
+    },
+    {
+      "start": 574.72,
+      "end": 578.24,
+      "text": "by a number of header lines that provide"
+    },
+    {
+      "start": 576.72,
+      "end": 580,
+      "text": "additional information"
+    },
+    {
+      "start": 578.24,
+      "end": 581.76,
+      "text": "for example the name of the host where"
+    },
+    {
+      "start": 580,
+      "end": 583.92,
+      "text": "the request is being made"
+    },
+    {
+      "start": 581.76,
+      "end": 585.4399999999999,
+      "text": "the type of browser making a request in"
+    },
+    {
+      "start": 583.92,
+      "end": 587.04,
+      "text": "this case firefox"
+    },
+    {
+      "start": 585.44,
+      "end": 588.8800000000001,
+      "text": "the types of objects that can be"
+    },
+    {
+      "start": 587.04,
+      "end": 589.519,
+      "text": "accepted and preferred language in this"
+    },
+    {
+      "start": 588.88,
+      "end": 591.279,
+      "text": "case u.s"
+    },
+    {
+      "start": 589.519,
+      "end": 593.04,
+      "text": "english and the fact that this"
+    },
+    {
+      "start": 591.279,
+      "end": 595.2,
+      "text": "connection should be kept alive"
+    },
+    {
+      "start": 593.04,
+      "end": 596.8,
+      "text": "the request message ends with an empty"
+    },
+    {
+      "start": 595.2,
+      "end": 599.839,
+      "text": "line so as you can see"
+    },
+    {
+      "start": 596.8,
+      "end": 602.24,
+      "text": "very human readable"
+    },
+    {
+      "start": 599.839,
+      "end": 603.44,
+      "text": "here's the general format for an http"
+    },
+    {
+      "start": 602.24,
+      "end": 605.279,
+      "text": "request message"
+    },
+    {
+      "start": 603.44,
+      "end": 608.5600000000001,
+      "text": "we see the request line followed by"
+    },
+    {
+      "start": 605.279,
+      "end": 612,
+      "text": "header lines http protocol specification"
+    },
+    {
+      "start": 608.56,
+      "end": 614.079,
+      "text": "rfc 7320 is 85 pages long"
+    },
+    {
+      "start": 612,
+      "end": 616.88,
+      "text": "and has all the details about the"
+    },
+    {
+      "start": 614.079,
+      "end": 618.88,
+      "text": "methods header field names and values"
+    },
+    {
+      "start": 616.88,
+      "end": 620.32,
+      "text": "fortunately for us as networking"
+    },
+    {
+      "start": 618.88,
+      "end": 622.64,
+      "text": "students we don't need to know"
+    },
+    {
+      "start": 620.32,
+      "end": 625.0400000000001,
+      "text": "all of those details but if we were"
+    },
+    {
+      "start": 622.64,
+      "end": 626.079,
+      "text": "implementing an http client or server"
+    },
+    {
+      "start": 625.04,
+      "end": 628.24,
+      "text": "we'd have to know"
+    },
+    {
+      "start": 626.079,
+      "end": 629.8389999999999,
+      "text": "every detail when we looked at the get"
+    },
+    {
+      "start": 628.24,
+      "end": 631.36,
+      "text": "message in the previous slide there was"
+    },
+    {
+      "start": 629.839,
+      "end": 633.519,
+      "text": "no entity body"
+    },
+    {
+      "start": 631.36,
+      "end": 635.76,
+      "text": "that's needed by some request messages"
+    },
+    {
+      "start": 633.519,
+      "end": 638.24,
+      "text": "like post which we'll see in a second"
+    },
+    {
+      "start": 635.76,
+      "end": 641.04,
+      "text": "that need to send additional information"
+    },
+    {
+      "start": 638.24,
+      "end": 643.92,
+      "text": "not in the header fields to the server"
+    },
+    {
+      "start": 641.04,
+      "end": 645.76,
+      "text": "here are the four types of http request"
+    },
+    {
+      "start": 643.92,
+      "end": 647.68,
+      "text": "messages we've seen the get method"
+    },
+    {
+      "start": 645.76,
+      "end": 650.3199999999999,
+      "text": "already the post method is used to"
+    },
+    {
+      "start": 647.68,
+      "end": 652.56,
+      "text": "upload completed form data to the server"
+    },
+    {
+      "start": 650.32,
+      "end": 654.1600000000001,
+      "text": "and the put method can be used to upload"
+    },
+    {
+      "start": 652.56,
+      "end": 657.04,
+      "text": "a new object to the server"
+    },
+    {
+      "start": 654.16,
+      "end": 658.48,
+      "text": "with a given url possibly replacing an"
+    },
+    {
+      "start": 657.04,
+      "end": 660.56,
+      "text": "existing object"
+    },
+    {
+      "start": 658.48,
+      "end": 661.6,
+      "text": "and last the head method ask for a"
+    },
+    {
+      "start": 660.56,
+      "end": 664.16,
+      "text": "response that's"
+    },
+    {
+      "start": 661.6,
+      "end": 666.24,
+      "text": "identical to that of a get request but"
+    },
+    {
+      "start": 664.16,
+      "end": 667.8389999999999,
+      "text": "without the response body"
+    },
+    {
+      "start": 666.24,
+      "end": 669.6800000000001,
+      "text": "this could be used for example to"
+    },
+    {
+      "start": 667.839,
+      "end": 670.8800000000001,
+      "text": "determine the size of an object that"
+    },
+    {
+      "start": 669.68,
+      "end": 672.8389999999999,
+      "text": "would be retrieved"
+    },
+    {
+      "start": 670.88,
+      "end": 674.399,
+      "text": "but without actually retrieving that"
+    },
+    {
+      "start": 672.839,
+      "end": 675.839,
+      "text": "object"
+    },
+    {
+      "start": 674.399,
+      "end": 678.079,
+      "text": "now let's quickly take a look at the"
+    },
+    {
+      "start": 675.839,
+      "end": 680.0790000000001,
+      "text": "http response message"
+    },
+    {
+      "start": 678.079,
+      "end": 681.92,
+      "text": "the response message begins with a"
+    },
+    {
+      "start": 680.079,
+      "end": 682.7199999999999,
+      "text": "status line and the first thing on the"
+    },
+    {
+      "start": 681.92,
+      "end": 685.12,
+      "text": "status line"
+    },
+    {
+      "start": 682.72,
+      "end": 686.48,
+      "text": "is the version number of the http"
+    },
+    {
+      "start": 685.12,
+      "end": 689.92,
+      "text": "protocol being used"
+    },
+    {
+      "start": 686.48,
+      "end": 691.6800000000001,
+      "text": "in this example here 1.1 following the"
+    },
+    {
+      "start": 689.92,
+      "end": 693.279,
+      "text": "version number are the two most"
+    },
+    {
+      "start": 691.68,
+      "end": 696.079,
+      "text": "important pieces of information"
+    },
+    {
+      "start": 693.279,
+      "end": 697.76,
+      "text": "in the response message a status code"
+    },
+    {
+      "start": 696.079,
+      "end": 699.8389999999999,
+      "text": "and a short message"
+    },
+    {
+      "start": 697.76,
+      "end": 702,
+      "text": "in this case the status code shown is"
+    },
+    {
+      "start": 699.839,
+      "end": 704.8800000000001,
+      "text": "200 which means that everything went"
+    },
+    {
+      "start": 702,
+      "end": 705.6,
+      "text": "okay and a short status phrase in this"
+    },
+    {
+      "start": 704.88,
+      "end": 709.92,
+      "text": "case"
+    },
+    {
+      "start": 705.6,
+      "end": 711.6800000000001,
+      "text": "the word ok following the status line"
+    },
+    {
+      "start": 709.92,
+      "end": 714,
+      "text": "there are response header lines"
+    },
+    {
+      "start": 711.68,
+      "end": 716.399,
+      "text": "as in the case of the request message"
+    },
+    {
+      "start": 714,
+      "end": 718.8,
+      "text": "that provide additional information"
+    },
+    {
+      "start": 716.399,
+      "end": 721.36,
+      "text": "for example shown here you can see that"
+    },
+    {
+      "start": 718.8,
+      "end": 723.519,
+      "text": "the date and time the response was sent"
+    },
+    {
+      "start": 721.36,
+      "end": 725.9590000000001,
+      "text": "the type of server is also shown in this"
+    },
+    {
+      "start": 723.519,
+      "end": 729.519,
+      "text": "case an apache server version"
+    },
+    {
+      "start": 725.959,
+      "end": 732.079,
+      "text": "2.4.6 the last modified field shows the"
+    },
+    {
+      "start": 729.519,
+      "end": 734.16,
+      "text": "time when the document was last modified"
+    },
+    {
+      "start": 732.079,
+      "end": 735.519,
+      "text": "the content length field shows how long"
+    },
+    {
+      "start": 734.16,
+      "end": 737.68,
+      "text": "the document is"
+    },
+    {
+      "start": 735.519,
+      "end": 739.68,
+      "text": "and the content type field indicates the"
+    },
+    {
+      "start": 737.68,
+      "end": 742.3199999999999,
+      "text": "type of object that's being returned"
+    },
+    {
+      "start": 739.68,
+      "end": 744.079,
+      "text": "in this case an html document and"
+    },
+    {
+      "start": 742.32,
+      "end": 746.32,
+      "text": "finally the body of the object"
+    },
+    {
+      "start": 744.079,
+      "end": 748.2399999999999,
+      "text": "being returned in this case the html"
+    },
+    {
+      "start": 746.32,
+      "end": 750.8000000000001,
+      "text": "document itself"
+    },
+    {
+      "start": 748.24,
+      "end": 753.44,
+      "text": "and here are just a few of the http"
+    },
+    {
+      "start": 750.8,
+      "end": 756.24,
+      "text": "response status codes and phrases"
+    },
+    {
+      "start": 753.44,
+      "end": 758.639,
+      "text": "we've already seen the 200 okay"
+    },
+    {
+      "start": 756.24,
+      "end": 761.44,
+      "text": "indicating that a request has succeeded"
+    },
+    {
+      "start": 758.639,
+      "end": 763.04,
+      "text": "you've probably seen a 404 not found"
+    },
+    {
+      "start": 761.44,
+      "end": 765.7600000000001,
+      "text": "when a requested document"
+    },
+    {
+      "start": 763.04,
+      "end": 767.92,
+      "text": "was not found on the server all of the"
+    },
+    {
+      "start": 765.76,
+      "end": 768.639,
+      "text": "response status codes and phrases are"
+    },
+    {
+      "start": 767.92,
+      "end": 771.5999999999999,
+      "text": "contained"
+    },
+    {
+      "start": 768.639,
+      "end": 772.0790000000001,
+      "text": "in the rfc document so take a look there"
+    },
+    {
+      "start": 771.6,
+      "end": 774.48,
+      "text": "if you're"
+    },
+    {
+      "start": 772.079,
+      "end": 777.12,
+      "text": "really interested in learning about all"
+    },
+    {
+      "start": 774.48,
+      "end": 779.6800000000001,
+      "text": "of the status codes and response phrases"
+    },
+    {
+      "start": 777.12,
+      "end": 780.48,
+      "text": "so that wraps up our discussion of http"
+    },
+    {
+      "start": 779.68,
+      "end": 782.2399999999999,
+      "text": "messages"
+    },
+    {
+      "start": 780.48,
+      "end": 784.32,
+      "text": "it's pretty simple as promised and"
+    },
+    {
+      "start": 782.24,
+      "end": 786.639,
+      "text": "there's only two types of messages"
+    },
+    {
+      "start": 784.32,
+      "end": 788.72,
+      "text": "and as also promised it's pretty human"
+    },
+    {
+      "start": 786.639,
+      "end": 789.44,
+      "text": "digestible we could look at those http"
+    },
+    {
+      "start": 788.72,
+      "end": 791.839,
+      "text": "messages"
+    },
+    {
+      "start": 789.44,
+      "end": 794.5600000000001,
+      "text": "and pretty much understand them let's"
+    },
+    {
+      "start": 791.839,
+      "end": 796.9590000000001,
+      "text": "wrap up our initial study of http"
+    },
+    {
+      "start": 794.56,
+      "end": 799.76,
+      "text": "by coming back to this question of"
+    },
+    {
+      "start": 796.959,
+      "end": 802.8,
+      "text": "statelessness we said that http"
+    },
+    {
+      "start": 799.76,
+      "end": 804.72,
+      "text": "is a stateless protocol as it turns out"
+    },
+    {
+      "start": 802.8,
+      "end": 806.88,
+      "text": "it's possible for a web server to"
+    },
+    {
+      "start": 804.72,
+      "end": 809.12,
+      "text": "actually maintain some user state"
+    },
+    {
+      "start": 806.88,
+      "end": 810.32,
+      "text": "to remember what a user's done in the"
+    },
+    {
+      "start": 809.12,
+      "end": 812.24,
+      "text": "past"
+    },
+    {
+      "start": 810.32,
+      "end": 814.399,
+      "text": "and how that might influence what a user"
+    },
+    {
+      "start": 812.24,
+      "end": 817.04,
+      "text": "wants to do in a current session"
+    },
+    {
+      "start": 814.399,
+      "end": 819.36,
+      "text": "by using a technique known as cookies"
+    },
+    {
+      "start": 817.04,
+      "end": 821.519,
+      "text": "let's take a look"
+    },
+    {
+      "start": 819.36,
+      "end": 823.04,
+      "text": "websites will use cookies to maintain"
+    },
+    {
+      "start": 821.519,
+      "end": 826,
+      "text": "information about a user"
+    },
+    {
+      "start": 823.04,
+      "end": 827.4399999999999,
+      "text": "more specifically a user's browser in"
+    },
+    {
+      "start": 826,
+      "end": 829.279,
+      "text": "between transactions"
+    },
+    {
+      "start": 827.44,
+      "end": 830.72,
+      "text": "and there are four components to using"
+    },
+    {
+      "start": 829.279,
+      "end": 833.12,
+      "text": "cookies first"
+    },
+    {
+      "start": 830.72,
+      "end": 833.9200000000001,
+      "text": "a server at some point is going to send"
+    },
+    {
+      "start": 833.12,
+      "end": 836,
+      "text": "a cookie"
+    },
+    {
+      "start": 833.92,
+      "end": 838.079,
+      "text": "to a client the cookie is just a number"
+    },
+    {
+      "start": 836,
+      "end": 838.639,
+      "text": "and it's contained in a cookie header"
+    },
+    {
+      "start": 838.079,
+      "end": 841.199,
+      "text": "line"
+    },
+    {
+      "start": 838.639,
+      "end": 842.5600000000001,
+      "text": "of an http response message being sent"
+    },
+    {
+      "start": 841.199,
+      "end": 844.959,
+      "text": "to a client"
+    },
+    {
+      "start": 842.56,
+      "end": 846.56,
+      "text": "then later when the client next makes a"
+    },
+    {
+      "start": 844.959,
+      "end": 848.4799999999999,
+      "text": "request to that server it will"
+    },
+    {
+      "start": 846.56,
+      "end": 851.1199999999999,
+      "text": "send along that cookie value to the"
+    },
+    {
+      "start": 848.48,
+      "end": 853.6800000000001,
+      "text": "server in a cookie header line"
+    },
+    {
+      "start": 851.12,
+      "end": 855.519,
+      "text": "now the server is going to remember all"
+    },
+    {
+      "start": 853.68,
+      "end": 857.04,
+      "text": "of the requests that's received and the"
+    },
+    {
+      "start": 855.519,
+      "end": 859.519,
+      "text": "responses it's sent"
+    },
+    {
+      "start": 857.04,
+      "end": 860.88,
+      "text": "associated with that cookie value so"
+    },
+    {
+      "start": 859.519,
+      "end": 863.36,
+      "text": "it'll have a history"
+    },
+    {
+      "start": 860.88,
+      "end": 864.959,
+      "text": "of the interactions with that user let's"
+    },
+    {
+      "start": 863.36,
+      "end": 867.92,
+      "text": "take a look at an example"
+    },
+    {
+      "start": 864.959,
+      "end": 870.3199999999999,
+      "text": "let's take a look at an example in this"
+    },
+    {
+      "start": 867.92,
+      "end": 873.12,
+      "text": "example a client on the left here is"
+    },
+    {
+      "start": 870.32,
+      "end": 875.839,
+      "text": "going to make a couple of http requests"
+    },
+    {
+      "start": 873.12,
+      "end": 876.32,
+      "text": "to an amazon server for example on the"
+    },
+    {
+      "start": 875.839,
+      "end": 878.399,
+      "text": "right"
+    },
+    {
+      "start": 876.32,
+      "end": 880.0790000000001,
+      "text": "which has a back-end database where it's"
+    },
+    {
+      "start": 878.399,
+      "end": 881.12,
+      "text": "going to store cookie-related"
+    },
+    {
+      "start": 880.079,
+      "end": 883.199,
+      "text": "information"
+    },
+    {
+      "start": 881.12,
+      "end": 885.44,
+      "text": "the client also has cookie information"
+    },
+    {
+      "start": 883.199,
+      "end": 887.5999999999999,
+      "text": "from other websites it's visited"
+    },
+    {
+      "start": 885.44,
+      "end": 889.6,
+      "text": "in this case a cookie from ebay for"
+    },
+    {
+      "start": 887.6,
+      "end": 890.72,
+      "text": "example but it doesn't have a cookie"
+    },
+    {
+      "start": 889.6,
+      "end": 894.5600000000001,
+      "text": "from amazon"
+    },
+    {
+      "start": 890.72,
+      "end": 897.12,
+      "text": "yet the client makes a request as usual"
+    },
+    {
+      "start": 894.56,
+      "end": 898,
+      "text": "to the amazon web server initially"
+    },
+    {
+      "start": 897.12,
+      "end": 900.5600000000001,
+      "text": "without a cookie"
+    },
+    {
+      "start": 898,
+      "end": 902.32,
+      "text": "line when the amazon web server gets the"
+    },
+    {
+      "start": 900.56,
+      "end": 904.8,
+      "text": "http request"
+    },
+    {
+      "start": 902.32,
+      "end": 905.6800000000001,
+      "text": "creates a cookie stores the cookie and"
+    },
+    {
+      "start": 904.8,
+      "end": 908.3199999999999,
+      "text": "the transaction"
+    },
+    {
+      "start": 905.68,
+      "end": 910.6389999999999,
+      "text": "information in its database and sends an"
+    },
+    {
+      "start": 908.32,
+      "end": 913.7600000000001,
+      "text": "http response to the client"
+    },
+    {
+      "start": 910.639,
+      "end": 915.44,
+      "text": "including a cookie value"
+    },
+    {
+      "start": 913.76,
+      "end": 917.92,
+      "text": "now here in the second request by the"
+    },
+    {
+      "start": 915.44,
+      "end": 919.2790000000001,
+      "text": "client the client includes its cookie"
+    },
+    {
+      "start": 917.92,
+      "end": 921.199,
+      "text": "value to amazon"
+    },
+    {
+      "start": 919.279,
+      "end": 922.8,
+      "text": "allowing the amazon server to take a"
+    },
+    {
+      "start": 921.199,
+      "end": 925.3599999999999,
+      "text": "cookie specific action"
+    },
+    {
+      "start": 922.8,
+      "end": 926.7199999999999,
+      "text": "perhaps taking the first http request"
+    },
+    {
+      "start": 925.36,
+      "end": 928.88,
+      "text": "now into account"
+    },
+    {
+      "start": 926.72,
+      "end": 930.72,
+      "text": "for example maybe the first transaction"
+    },
+    {
+      "start": 928.88,
+      "end": 933.68,
+      "text": "was a request to look at one item of"
+    },
+    {
+      "start": 930.72,
+      "end": 935.44,
+      "text": "merchandise and the second http request"
+    },
+    {
+      "start": 933.68,
+      "end": 936.3199999999999,
+      "text": "wanted to look at a second item of"
+    },
+    {
+      "start": 935.44,
+      "end": 939.12,
+      "text": "merchandise"
+    },
+    {
+      "start": 936.32,
+      "end": 941.0400000000001,
+      "text": "with cookies the second reply could be"
+    },
+    {
+      "start": 939.12,
+      "end": 941.6,
+      "text": "crafted to offer the client a deal on"
+    },
+    {
+      "start": 941.04,
+      "end": 943.8389999999999,
+      "text": "buying"
+    },
+    {
+      "start": 941.6,
+      "end": 944.639,
+      "text": "both of those items of merchandise"
+    },
+    {
+      "start": 943.839,
+      "end": 946.48,
+      "text": "together"
+    },
+    {
+      "start": 944.639,
+      "end": 948.48,
+      "text": "even though the second request only"
+    },
+    {
+      "start": 946.48,
+      "end": 950.8000000000001,
+      "text": "wanted to look at one particular"
+    },
+    {
+      "start": 948.48,
+      "end": 952.5600000000001,
+      "text": "piece of merchandise the client comes"
+    },
+    {
+      "start": 950.8,
+      "end": 953.199,
+      "text": "back a week later and again provides a"
+    },
+    {
+      "start": 952.56,
+      "end": 955.1199999999999,
+      "text": "cookie"
+    },
+    {
+      "start": 953.199,
+      "end": 956.56,
+      "text": "the server can again take a cookie"
+    },
+    {
+      "start": 955.12,
+      "end": 958.72,
+      "text": "specific action"
+    },
+    {
+      "start": 956.56,
+      "end": 960.4799999999999,
+      "text": "for example it could say hey i missed"
+    },
+    {
+      "start": 958.72,
+      "end": 961.519,
+      "text": "you during the past week you sure you"
+    },
+    {
+      "start": 960.48,
+      "end": 963.6,
+      "text": "don't want to buy those"
+    },
+    {
+      "start": 961.519,
+      "end": 964.72,
+      "text": "items that you looked at during the past"
+    },
+    {
+      "start": 963.6,
+      "end": 967.0400000000001,
+      "text": "week"
+    },
+    {
+      "start": 964.72,
+      "end": 968.24,
+      "text": "so in this example we can see how"
+    },
+    {
+      "start": 967.04,
+      "end": 971.5999999999999,
+      "text": "cookies can be used"
+    },
+    {
+      "start": 968.24,
+      "end": 975.279,
+      "text": "to store state about a user at a website"
+    },
+    {
+      "start": 971.6,
+      "end": 977.6,
+      "text": "in between http interactions"
+    },
+    {
+      "start": 975.279,
+      "end": 979.92,
+      "text": "given that cookies can be used to store"
+    },
+    {
+      "start": 977.6,
+      "end": 982.32,
+      "text": "user state over multiple transactions"
+    },
+    {
+      "start": 979.92,
+      "end": 984.079,
+      "text": "they've got lots of uses remembering"
+    },
+    {
+      "start": 982.32,
+      "end": 985.0400000000001,
+      "text": "that you've authenticated yourself to a"
+    },
+    {
+      "start": 984.079,
+      "end": 986.8,
+      "text": "site before"
+    },
+    {
+      "start": 985.04,
+      "end": 988.399,
+      "text": "for remembering the contents of your"
+    },
+    {
+      "start": 986.8,
+      "end": 989.3599999999999,
+      "text": "shopping cart or for making"
+    },
+    {
+      "start": 988.399,
+      "end": 992.399,
+      "text": "recommendations"
+    },
+    {
+      "start": 989.36,
+      "end": 994.32,
+      "text": "based on past behavior you may have also"
+    },
+    {
+      "start": 992.399,
+      "end": 995.44,
+      "text": "read about the many privacy concerns"
+    },
+    {
+      "start": 994.32,
+      "end": 997.279,
+      "text": "about cookies"
+    },
+    {
+      "start": 995.44,
+      "end": 998.5600000000001,
+      "text": "cookies can allow websites to learn a"
+    },
+    {
+      "start": 997.279,
+      "end": 1000.079,
+      "text": "lot about you"
+    },
+    {
+      "start": 998.56,
+      "end": 1001.5999999999999,
+      "text": "there are what are called third-party"
+    },
+    {
+      "start": 1000.079,
+      "end": 1002.2399999999999,
+      "text": "cookies that can be put into your"
+    },
+    {
+      "start": 1001.6,
+      "end": 1004.5600000000001,
+      "text": "browser"
+    },
+    {
+      "start": 1002.24,
+      "end": 1005.6800000000001,
+      "text": "and allow websites to establish a common"
+    },
+    {
+      "start": 1004.56,
+      "end": 1007.5999999999999,
+      "text": "identity across"
+    },
+    {
+      "start": 1005.68,
+      "end": 1009.5999999999999,
+      "text": "multiple websites and you may have also"
+    },
+    {
+      "start": 1007.6,
+      "end": 1012,
+      "text": "heard about the eu's general data"
+    },
+    {
+      "start": 1009.6,
+      "end": 1014.9590000000001,
+      "text": "protection regulation gdpr"
+    },
+    {
+      "start": 1012,
+      "end": 1017.68,
+      "text": "under gdpr cookies that aren't strictly"
+    },
+    {
+      "start": 1014.959,
+      "end": 1020.4799999999999,
+      "text": "necessary for the operation of a website"
+    },
+    {
+      "start": 1017.68,
+      "end": 1022.2399999999999,
+      "text": "can only be activated after you've given"
+    },
+    {
+      "start": 1020.48,
+      "end": 1024.319,
+      "text": "your explicit consent"
+    },
+    {
+      "start": 1022.24,
+      "end": 1025.919,
+      "text": "for their use and for the collection of"
+    },
+    {
+      "start": 1024.319,
+      "end": 1027.839,
+      "text": "personal data"
+    },
+    {
+      "start": 1025.919,
+      "end": 1029.6000000000001,
+      "text": "you may have noticed recently that at a"
+    },
+    {
+      "start": 1027.839,
+      "end": 1031.36,
+      "text": "lot of sites before you're able to use"
+    },
+    {
+      "start": 1029.6,
+      "end": 1034.8799999999999,
+      "text": "that site you have to agree"
+    },
+    {
+      "start": 1031.36,
+      "end": 1034.8799999999999,
+      "text": "to a certain cookie policy"
+    },
+    {
+      "start": 1035.12,
+      "end": 1038.3999999999999,
+      "text": "well that wraps up the first part of our"
+    },
+    {
+      "start": 1037.199,
+      "end": 1041.8390000000002,
+      "text": "study of the web"
+    },
+    {
+      "start": 1038.4,
+      "end": 1044.24,
+      "text": "and http and we've learned a lot already"
+    },
+    {
+      "start": 1041.839,
+      "end": 1045.76,
+      "text": "we after a quick introduction we dove"
+    },
+    {
+      "start": 1044.24,
+      "end": 1048.4,
+      "text": "down into the different types"
+    },
+    {
+      "start": 1045.76,
+      "end": 1050.799,
+      "text": "of http connections we studied the"
+    },
+    {
+      "start": 1048.4,
+      "end": 1052.88,
+      "text": "request and the response messages"
+    },
+    {
+      "start": 1050.799,
+      "end": 1054.6399999999999,
+      "text": "and we also took a look at cookies a way"
+    },
+    {
+      "start": 1052.88,
+      "end": 1056.88,
+      "text": "to remember some state"
+    },
+    {
+      "start": 1054.64,
+      "end": 1058.64,
+      "text": "on the server side between user"
+    },
+    {
+      "start": 1056.88,
+      "end": 1060.48,
+      "text": "interactions with that server"
+    },
+    {
+      "start": 1058.64,
+      "end": 1062.5590000000002,
+      "text": "so coming up next in the second part"
+    },
+    {
+      "start": 1060.48,
+      "end": 1064.32,
+      "text": "we're going to take another deeper dive"
+    },
+    {
+      "start": 1062.559,
+      "end": 1065.6789999999999,
+      "text": "into some additional aspects of"
+    },
+    {
+      "start": 1064.32,
+      "end": 1067.6789999999999,
+      "text": "improving"
+    },
+    {
+      "start": 1065.679,
+      "end": 1068.72,
+      "text": "http performance we're going to look at"
+    },
+    {
+      "start": 1067.679,
+      "end": 1070.24,
+      "text": "web caches"
+    },
+    {
+      "start": 1068.72,
+      "end": 1072.559,
+      "text": "we're going to look at the conditional"
+    },
+    {
+      "start": 1070.24,
+      "end": 1074.799,
+      "text": "get request and then finally"
+    },
+    {
+      "start": 1072.559,
+      "end": 1077.039,
+      "text": "we're going to look at http version 2"
+    },
+    {
+      "start": 1074.799,
+      "end": 1080.32,
+      "text": "the most recent version of http"
+    },
+    {
+      "start": 1077.039,
+      "end": 1084,
+      "text": "and take a quick peek at http version 3"
+    },
+    {
+      "start": 1080.32,
+      "end": 1084,
+      "text": "which is coming within the next year or"
+    },
+    {
+      "start": 1092.84,
+      "end": 1095.84,
+      "text": "so"
+    },
+    {
+      "start": 1098.48,
+      "end": 1100.559,
+      "text": "you"
+    }
+  ],
+  "wordCount": 2898,
+  "duration": 1100.559
+}

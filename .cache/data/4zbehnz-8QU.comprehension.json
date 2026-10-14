@@ -1,0 +1,38 @@
+{
+  "version": 2,
+  "understanding": {
+    "domain": "coding",
+    "summary": "The learner will understand how to use the Python 'rich' library to enhance terminal output with colors, styles, tables, markdown, and advanced debugging tools.",
+    "keyConcepts": [
+      "Terminal Styling",
+      "Console Objects",
+      "Rich Markup",
+      "Custom Themes",
+      "Enhanced Tracebacks",
+      "Terminal Tables",
+      "Markdown Rendering",
+      "Progress Bars"
+    ],
+    "expectedVisuals": [
+      "Python code in an IDE",
+      "Terminal output showing colored and styled text",
+      "A formatted table of Star Wars movies in the terminal",
+      "A rendered Markdown document in the terminal",
+      "A dynamic progress bar updating in real-time",
+      "An HTML page displaying a formatted traceback",
+      "Terminal logs with timestamps and line numbers"
+    ],
+    "glossary": [
+      {
+        "term": "pip",
+        "say": "pip"
+      },
+      {
+        "term": "traceback",
+        "say": "trace-back"
+      }
+    ],
+    "guidance": "Focus on describing the specific colors, alignments, and formatting of the terminal output, as the narrator frequently refers to them visually (e.g., 'here we see') without detailing the exact styles.",
+    "confidence": 1
+  }
+}

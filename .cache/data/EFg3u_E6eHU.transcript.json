@@ -1,0 +1,1200 @@
+{
+  "videoId": "EFg3u_E6eHU",
+  "source": "json3",
+  "automatic": false,
+  "language": "en",
+  "cues": [
+    {
+      "start": 1.199,
+      "end": 4,
+      "text": "to understand what dykstra's algorithm"
+    },
+    {
+      "start": 3.679,
+      "end": 6.24,
+      "text": "is"
+    },
+    {
+      "start": 4,
+      "end": 7.4399999999999995,
+      "text": "and how it works let's start with a"
+    },
+    {
+      "start": 6.24,
+      "end": 9.440000000000001,
+      "text": "scenario"
+    },
+    {
+      "start": 7.44,
+      "end": 10.639,
+      "text": "let's imagine that we have a variety of"
+    },
+    {
+      "start": 9.44,
+      "end": 13.12,
+      "text": "different towns"
+    },
+    {
+      "start": 10.639,
+      "end": 15.678999999999998,
+      "text": "scattered in different locations some of"
+    },
+    {
+      "start": 13.12,
+      "end": 16.96,
+      "text": "those towns are connected to other towns"
+    },
+    {
+      "start": 15.679,
+      "end": 19.119,
+      "text": "with roads"
+    },
+    {
+      "start": 16.96,
+      "end": 22.080000000000002,
+      "text": "such that we could travel along a road"
+    },
+    {
+      "start": 19.119,
+      "end": 24.48,
+      "text": "to go from one town to another"
+    },
+    {
+      "start": 22.08,
+      "end": 25.198999999999998,
+      "text": "not all roads have the same travel time"
+    },
+    {
+      "start": 24.48,
+      "end": 26.88,
+      "text": "though"
+    },
+    {
+      "start": 25.199,
+      "end": 28.64,
+      "text": "one road might take three minutes to"
+    },
+    {
+      "start": 26.88,
+      "end": 32.8,
+      "text": "travel through while another"
+    },
+    {
+      "start": 28.64,
+      "end": 35.92,
+      "text": "might take four and our question is this"
+    },
+    {
+      "start": 32.8,
+      "end": 39.12,
+      "text": "what's the fastest way to get from town"
+    },
+    {
+      "start": 35.92,
+      "end": 41.44,
+      "text": "a to town b"
+    },
+    {
+      "start": 39.12,
+      "end": 42.399,
+      "text": "this is a specific example of a more"
+    },
+    {
+      "start": 41.44,
+      "end": 45.519999999999996,
+      "text": "general problem"
+    },
+    {
+      "start": 42.399,
+      "end": 47.52,
+      "text": "in graph theory where we have vertices"
+    },
+    {
+      "start": 45.52,
+      "end": 49.440000000000005,
+      "text": "in this case our towns that are"
+    },
+    {
+      "start": 47.52,
+      "end": 52.239000000000004,
+      "text": "connected by edges"
+    },
+    {
+      "start": 49.44,
+      "end": 53.839999999999996,
+      "text": "in this case our roads together the"
+    },
+    {
+      "start": 52.239,
+      "end": 57.12,
+      "text": "vertices and edges form"
+    },
+    {
+      "start": 53.84,
+      "end": 60.239000000000004,
+      "text": "a graph and in particular this graph is"
+    },
+    {
+      "start": 57.12,
+      "end": 63.28,
+      "text": "a weighted graph because each edge"
+    },
+    {
+      "start": 60.239,
+      "end": 65.6,
+      "text": "has some value or weight to indicate how"
+    },
+    {
+      "start": 63.28,
+      "end": 69.2,
+      "text": "costly it is to travel along that"
+    },
+    {
+      "start": 65.6,
+      "end": 71.119,
+      "text": "edge measured in either distance or time"
+    },
+    {
+      "start": 69.2,
+      "end": 73.2,
+      "text": "and with this graph we'd like to"
+    },
+    {
+      "start": 71.119,
+      "end": 76.56,
+      "text": "determine the shortest path"
+    },
+    {
+      "start": 73.2,
+      "end": 78.72,
+      "text": "from one vertex to another so"
+    },
+    {
+      "start": 76.56,
+      "end": 80.159,
+      "text": "how does dijkstra's algorithm allow us"
+    },
+    {
+      "start": 78.72,
+      "end": 82,
+      "text": "to do this"
+    },
+    {
+      "start": 80.159,
+      "end": 83.43900000000001,
+      "text": "ultimately we need to figure out how"
+    },
+    {
+      "start": 82,
+      "end": 87.119,
+      "text": "many minutes it will take"
+    },
+    {
+      "start": 83.439,
+      "end": 89.19999999999999,
+      "text": "to get to town b in doing so though"
+    },
+    {
+      "start": 87.119,
+      "end": 91.119,
+      "text": "it might be useful to figure out how"
+    },
+    {
+      "start": 89.2,
+      "end": 93.28,
+      "text": "many minutes it would take to get to the"
+    },
+    {
+      "start": 91.119,
+      "end": 96.24,
+      "text": "other towns too"
+    },
+    {
+      "start": 93.28,
+      "end": 97.36,
+      "text": "so ideally we'd want to label each town"
+    },
+    {
+      "start": 96.24,
+      "end": 99.67999999999999,
+      "text": "with a number"
+    },
+    {
+      "start": 97.36,
+      "end": 100.96,
+      "text": "representing the shortest time required"
+    },
+    {
+      "start": 99.68,
+      "end": 102.56,
+      "text": "to get there"
+    },
+    {
+      "start": 100.96,
+      "end": 104,
+      "text": "but of course we don't know that"
+    },
+    {
+      "start": 102.56,
+      "end": 107.04,
+      "text": "information yet"
+    },
+    {
+      "start": 104,
+      "end": 108.24,
+      "text": "so instead we'll label each town with"
+    },
+    {
+      "start": 107.04,
+      "end": 112.24000000000001,
+      "text": "the shortest time"
+    },
+    {
+      "start": 108.24,
+      "end": 114.64,
+      "text": "we've found so far to get to that town"
+    },
+    {
+      "start": 112.24,
+      "end": 116.399,
+      "text": "before we've started the algorithm we"
+    },
+    {
+      "start": 114.64,
+      "end": 117.28,
+      "text": "don't have any known way of getting to"
+    },
+    {
+      "start": 116.399,
+      "end": 120.32000000000001,
+      "text": "the towns"
+    },
+    {
+      "start": 117.28,
+      "end": 122.24,
+      "text": "so we'll label them all with infinity"
+    },
+    {
+      "start": 120.32,
+      "end": 124.55999999999999,
+      "text": "the only town that we can label"
+    },
+    {
+      "start": 122.24,
+      "end": 127.36,
+      "text": "correctly is our source"
+    },
+    {
+      "start": 124.56,
+      "end": 128.239,
+      "text": "town a which we can easily label we're"
+    },
+    {
+      "start": 127.36,
+      "end": 130.72,
+      "text": "starting there"
+    },
+    {
+      "start": 128.239,
+      "end": 132.239,
+      "text": "so it takes zero minutes to get to this"
+    },
+    {
+      "start": 130.72,
+      "end": 134.4,
+      "text": "town"
+    },
+    {
+      "start": 132.239,
+      "end": 136.48000000000002,
+      "text": "once we've found the shortest path to a"
+    },
+    {
+      "start": 134.4,
+      "end": 139.52,
+      "text": "town let's call that town"
+    },
+    {
+      "start": 136.48,
+      "end": 142.39999999999998,
+      "text": "explored for all other towns"
+    },
+    {
+      "start": 139.52,
+      "end": 143.28,
+      "text": "we'll consider them unexplored we don't"
+    },
+    {
+      "start": 142.4,
+      "end": 146.31900000000002,
+      "text": "yet know"
+    },
+    {
+      "start": 143.28,
+      "end": 149.12,
+      "text": "what the shortest path to them is"
+    },
+    {
+      "start": 146.319,
+      "end": 149.83999999999997,
+      "text": "so what can we do next dijkstra's"
+    },
+    {
+      "start": 149.12,
+      "end": 153.12,
+      "text": "algorithm"
+    },
+    {
+      "start": 149.84,
+      "end": 154.8,
+      "text": "repeats a two-step process first we"
+    },
+    {
+      "start": 153.12,
+      "end": 157.92000000000002,
+      "text": "update our estimates"
+    },
+    {
+      "start": 154.8,
+      "end": 159.44,
+      "text": "and second we choose the next vertex to"
+    },
+    {
+      "start": 157.92,
+      "end": 161.11999999999998,
+      "text": "explore"
+    },
+    {
+      "start": 159.44,
+      "end": 163.12,
+      "text": "so let's start with the first step"
+    },
+    {
+      "start": 161.12,
+      "end": 165.68,
+      "text": "updating our estimates"
+    },
+    {
+      "start": 163.12,
+      "end": 166.64000000000001,
+      "text": "we know we can get to town a in zero"
+    },
+    {
+      "start": 165.68,
+      "end": 169.28,
+      "text": "minutes"
+    },
+    {
+      "start": 166.64,
+      "end": 170.23899999999998,
+      "text": "and because we can get from town a to"
+    },
+    {
+      "start": 169.28,
+      "end": 172.959,
+      "text": "town c"
+    },
+    {
+      "start": 170.239,
+      "end": 173.84,
+      "text": "in three minutes we know we can get to"
+    },
+    {
+      "start": 172.959,
+      "end": 176.64000000000001,
+      "text": "town c"
+    },
+    {
+      "start": 173.84,
+      "end": 177.92000000000002,
+      "text": "in three minutes that's much better than"
+    },
+    {
+      "start": 176.64,
+      "end": 180.79999999999998,
+      "text": "our current estimate of"
+    },
+    {
+      "start": 177.92,
+      "end": 182.64,
+      "text": "infinity so we'll update our estimate to"
+    },
+    {
+      "start": 180.8,
+      "end": 184.959,
+      "text": "be three"
+    },
+    {
+      "start": 182.64,
+      "end": 185.83999999999997,
+      "text": "and we can do something similar for town"
+    },
+    {
+      "start": 184.959,
+      "end": 188.239,
+      "text": "f"
+    },
+    {
+      "start": 185.84,
+      "end": 190.159,
+      "text": "we can get there in two minutes so we'll"
+    },
+    {
+      "start": 188.239,
+      "end": 192.08,
+      "text": "update our estimate"
+    },
+    {
+      "start": 190.159,
+      "end": 193.35999999999999,
+      "text": "after we've considered all possible"
+    },
+    {
+      "start": 192.08,
+      "end": 196.56,
+      "text": "roads connected to"
+    },
+    {
+      "start": 193.36,
+      "end": 199.28,
+      "text": "town a we're done with this step"
+    },
+    {
+      "start": 196.56,
+      "end": 199.76,
+      "text": "and now the next step is choosing which"
+    },
+    {
+      "start": 199.28,
+      "end": 202.8,
+      "text": "town"
+    },
+    {
+      "start": 199.76,
+      "end": 203.76,
+      "text": "to explore next and the rule is quite"
+    },
+    {
+      "start": 202.8,
+      "end": 206.959,
+      "text": "simple"
+    },
+    {
+      "start": 203.76,
+      "end": 210.159,
+      "text": "the town we explore will always be the"
+    },
+    {
+      "start": 206.959,
+      "end": 213.28,
+      "text": "unexplored town with the smallest"
+    },
+    {
+      "start": 210.159,
+      "end": 214,
+      "text": "estimate in other words the next town we"
+    },
+    {
+      "start": 213.28,
+      "end": 216.4,
+      "text": "explore"
+    },
+    {
+      "start": 214,
+      "end": 217.28,
+      "text": "should be among all of the unexplored"
+    },
+    {
+      "start": 216.4,
+      "end": 219.20000000000002,
+      "text": "towns"
+    },
+    {
+      "start": 217.28,
+      "end": 220.56,
+      "text": "the one we know we can get to the"
+    },
+    {
+      "start": 219.2,
+      "end": 223.2,
+      "text": "quickest"
+    },
+    {
+      "start": 220.56,
+      "end": 223.68,
+      "text": "in this case that's town f which we can"
+    },
+    {
+      "start": 223.2,
+      "end": 227.04,
+      "text": "get to"
+    },
+    {
+      "start": 223.68,
+      "end": 229.04000000000002,
+      "text": "in two minutes and now the two-part"
+    },
+    {
+      "start": 227.04,
+      "end": 232,
+      "text": "process of dijkstra's algorithm"
+    },
+    {
+      "start": 229.04,
+      "end": 235.12,
+      "text": "repeats we first update our estimates by"
+    },
+    {
+      "start": 232,
+      "end": 237.599,
+      "text": "looking at the towns connected to town f"
+    },
+    {
+      "start": 235.12,
+      "end": 239.20000000000002,
+      "text": "it takes five minutes to get from town f"
+    },
+    {
+      "start": 237.599,
+      "end": 241.92,
+      "text": "to town g"
+    },
+    {
+      "start": 239.2,
+      "end": 242.95899999999997,
+      "text": "so if we can get two town f in two"
+    },
+    {
+      "start": 241.92,
+      "end": 245.67999999999998,
+      "text": "minutes"
+    },
+    {
+      "start": 242.959,
+      "end": 246.4,
+      "text": "then we can get to town g in seven"
+    },
+    {
+      "start": 245.68,
+      "end": 249.84,
+      "text": "minutes"
+    },
+    {
+      "start": 246.4,
+      "end": 251.12,
+      "text": "the sum of those two values likewise we"
+    },
+    {
+      "start": 249.84,
+      "end": 253.36,
+      "text": "can get to town b"
+    },
+    {
+      "start": 251.12,
+      "end": 255.84,
+      "text": "in eight minutes and we can get to town"
+    },
+    {
+      "start": 253.36,
+      "end": 258.40000000000003,
+      "text": "e in five minutes"
+    },
+    {
+      "start": 255.84,
+      "end": 259.199,
+      "text": "we can also get to town c in four"
+    },
+    {
+      "start": 258.4,
+      "end": 261.75899999999996,
+      "text": "minutes"
+    },
+    {
+      "start": 259.199,
+      "end": 263.36,
+      "text": "two minutes to go from a to f and then"
+    },
+    {
+      "start": 261.759,
+      "end": 266.639,
+      "text": "another two to go from f"
+    },
+    {
+      "start": 263.36,
+      "end": 269.12,
+      "text": "to c but four minutes is actually"
+    },
+    {
+      "start": 266.639,
+      "end": 270.16,
+      "text": "more than our current best estimate for"
+    },
+    {
+      "start": 269.12,
+      "end": 272.639,
+      "text": "town c"
+    },
+    {
+      "start": 270.16,
+      "end": 274.40000000000003,
+      "text": "which is three minutes so we don't want"
+    },
+    {
+      "start": 272.639,
+      "end": 277.199,
+      "text": "to update anything here"
+    },
+    {
+      "start": 274.4,
+      "end": 277.59999999999997,
+      "text": "remember for each town we want to store"
+    },
+    {
+      "start": 277.199,
+      "end": 279.84000000000003,
+      "text": "our"
+    },
+    {
+      "start": 277.6,
+      "end": 282.24,
+      "text": "best estimate for the shortest amount of"
+    },
+    {
+      "start": 279.84,
+      "end": 285.19899999999996,
+      "text": "time required to get there"
+    },
+    {
+      "start": 282.24,
+      "end": 286.56,
+      "text": "so let's keep going the second part of"
+    },
+    {
+      "start": 285.199,
+      "end": 289.84000000000003,
+      "text": "dijkstra's algorithm"
+    },
+    {
+      "start": 286.56,
+      "end": 292.72,
+      "text": "tells us to explore the unexplored town"
+    },
+    {
+      "start": 289.84,
+      "end": 293.19899999999996,
+      "text": "with the smallest value and in this case"
+    },
+    {
+      "start": 292.72,
+      "end": 295.84000000000003,
+      "text": "that's"
+    },
+    {
+      "start": 293.199,
+      "end": 297.04,
+      "text": "town c which we can get to in just three"
+    },
+    {
+      "start": 295.84,
+      "end": 299.28,
+      "text": "minutes"
+    },
+    {
+      "start": 297.04,
+      "end": 300.40000000000003,
+      "text": "and the process repeats again going"
+    },
+    {
+      "start": 299.28,
+      "end": 303.35999999999996,
+      "text": "through town c"
+    },
+    {
+      "start": 300.4,
+      "end": 305.44,
+      "text": "we can get to town d in seven minutes"
+    },
+    {
+      "start": 303.36,
+      "end": 308.32,
+      "text": "and we can also get to town e"
+    },
+    {
+      "start": 305.44,
+      "end": 309.6,
+      "text": "in four minutes three minutes to town c"
+    },
+    {
+      "start": 308.32,
+      "end": 312.8,
+      "text": "plus one minute from"
+    },
+    {
+      "start": 309.6,
+      "end": 315.12,
+      "text": "c to e that four minute estimate is"
+    },
+    {
+      "start": 312.8,
+      "end": 316,
+      "text": "better than our current estimate of five"
+    },
+    {
+      "start": 315.12,
+      "end": 318.4,
+      "text": "minutes"
+    },
+    {
+      "start": 316,
+      "end": 319.12,
+      "text": "so we'll update our estimate for town e"
+    },
+    {
+      "start": 318.4,
+      "end": 322.23999999999995,
+      "text": "from five"
+    },
+    {
+      "start": 319.12,
+      "end": 326.08,
+      "text": "to four the next town to explore"
+    },
+    {
+      "start": 322.24,
+      "end": 329.28000000000003,
+      "text": "is town e among all the unexplored towns"
+    },
+    {
+      "start": 326.08,
+      "end": 330.15999999999997,
+      "text": "it has the smallest value notice that"
+    },
+    {
+      "start": 329.28,
+      "end": 333.039,
+      "text": "each time we"
+    },
+    {
+      "start": 330.16,
+      "end": 334.8,
+      "text": "explore a new town it's guaranteed that"
+    },
+    {
+      "start": 333.039,
+      "end": 338.15999999999997,
+      "text": "we will have found the shortest"
+    },
+    {
+      "start": 334.8,
+      "end": 339.6,
+      "text": "path to get to that town since if there"
+    },
+    {
+      "start": 338.16,
+      "end": 341.52000000000004,
+      "text": "were some shorter path"
+    },
+    {
+      "start": 339.6,
+      "end": 344.08000000000004,
+      "text": "we would have explored that shorter path"
+    },
+    {
+      "start": 341.52,
+      "end": 346.08,
+      "text": "first because we prioritize exploring"
+    },
+    {
+      "start": 344.08,
+      "end": 349.52,
+      "text": "these smaller values"
+    },
+    {
+      "start": 346.08,
+      "end": 352.32,
+      "text": "and through town e we can get to town b"
+    },
+    {
+      "start": 349.52,
+      "end": 352.88,
+      "text": "in just six minutes four minutes to town"
+    },
+    {
+      "start": 352.32,
+      "end": 356.08,
+      "text": "e"
+    },
+    {
+      "start": 352.88,
+      "end": 358.08,
+      "text": "plus two minutes to go from e to b so we"
+    },
+    {
+      "start": 356.08,
+      "end": 360.15999999999997,
+      "text": "update our estimate for town b"
+    },
+    {
+      "start": 358.08,
+      "end": 362.96,
+      "text": "to be six which is better than the"
+    },
+    {
+      "start": 360.16,
+      "end": 366.16,
+      "text": "previous estimate of eight"
+    },
+    {
+      "start": 362.96,
+      "end": 369.19899999999996,
+      "text": "and now the next town to visit is town b"
+    },
+    {
+      "start": 366.16,
+      "end": 370.96000000000004,
+      "text": "our destination and that tells us"
+    },
+    {
+      "start": 369.199,
+      "end": 372.319,
+      "text": "that the shortest time needed to get"
+    },
+    {
+      "start": 370.96,
+      "end": 376.56,
+      "text": "from town a"
+    },
+    {
+      "start": 372.319,
+      "end": 378.72,
+      "text": "to town b is therefore six minutes"
+    },
+    {
+      "start": 376.56,
+      "end": 380,
+      "text": "and that's dijkstra's algorithm for"
+    },
+    {
+      "start": 378.72,
+      "end": 382.8,
+      "text": "finding the shortest path"
+    },
+    {
+      "start": 380,
+      "end": 384.319,
+      "text": "in a graph now there are a few things"
+    },
+    {
+      "start": 382.8,
+      "end": 386.319,
+      "text": "worth pointing out here"
+    },
+    {
+      "start": 384.319,
+      "end": 388.16,
+      "text": "the first is that technically our"
+    },
+    {
+      "start": 386.319,
+      "end": 391.12,
+      "text": "algorithm has only given us"
+    },
+    {
+      "start": 388.16,
+      "end": 392.319,
+      "text": "how long it will take to get from town a"
+    },
+    {
+      "start": 391.12,
+      "end": 394.88,
+      "text": "to town b"
+    },
+    {
+      "start": 392.319,
+      "end": 396.08000000000004,
+      "text": "and hasn't actually given us which path"
+    },
+    {
+      "start": 394.88,
+      "end": 398.15999999999997,
+      "text": "to follow"
+    },
+    {
+      "start": 396.08,
+      "end": 400.56,
+      "text": "in order to actually reconstruct that"
+    },
+    {
+      "start": 398.16,
+      "end": 401.68,
+      "text": "path we'll need to add a step to our"
+    },
+    {
+      "start": 400.56,
+      "end": 403.919,
+      "text": "algorithm"
+    },
+    {
+      "start": 401.68,
+      "end": 405.919,
+      "text": "every time we update our estimate for a"
+    },
+    {
+      "start": 403.919,
+      "end": 408.31899999999996,
+      "text": "town we should also keep track"
+    },
+    {
+      "start": 405.919,
+      "end": 410.96,
+      "text": "of what previous town we visited in"
+    },
+    {
+      "start": 408.319,
+      "end": 413.03900000000004,
+      "text": "order to get to this new estimate"
+    },
+    {
+      "start": 410.96,
+      "end": 414.63899999999995,
+      "text": "if we keep track of that for each of the"
+    },
+    {
+      "start": 413.039,
+      "end": 415.68,
+      "text": "towns as we progress through the"
+    },
+    {
+      "start": 414.639,
+      "end": 418.08,
+      "text": "algorithm"
+    },
+    {
+      "start": 415.68,
+      "end": 419.44,
+      "text": "then at the end we can figure out what"
+    },
+    {
+      "start": 418.08,
+      "end": 422,
+      "text": "the best path is"
+    },
+    {
+      "start": 419.44,
+      "end": 423.84,
+      "text": "just by following those arrows backwards"
+    },
+    {
+      "start": 422,
+      "end": 425.68,
+      "text": "to the beginning"
+    },
+    {
+      "start": 423.84,
+      "end": 427.84,
+      "text": "also it's worth noting that this"
+    },
+    {
+      "start": 425.68,
+      "end": 430.319,
+      "text": "algorithm only works correctly"
+    },
+    {
+      "start": 427.84,
+      "end": 431.52,
+      "text": "if the weights of all of the edges are"
+    },
+    {
+      "start": 430.319,
+      "end": 433.91900000000004,
+      "text": "non-negative"
+    },
+    {
+      "start": 431.52,
+      "end": 436,
+      "text": "since otherwise some negative length"
+    },
+    {
+      "start": 433.919,
+      "end": 438.4,
+      "text": "path might result in a shortest"
+    },
+    {
+      "start": 436,
+      "end": 440.16,
+      "text": "path that our algorithm wouldn't be able"
+    },
+    {
+      "start": 438.4,
+      "end": 441.84,
+      "text": "to find"
+    },
+    {
+      "start": 440.16,
+      "end": 443.68,
+      "text": "another thing worth thinking about is"
+    },
+    {
+      "start": 441.84,
+      "end": 446.71999999999997,
+      "text": "how we efficiently determine"
+    },
+    {
+      "start": 443.68,
+      "end": 448.88,
+      "text": "which unexplored town to visit next"
+    },
+    {
+      "start": 446.72,
+      "end": 450.24,
+      "text": "we want to always pick the unexplored"
+    },
+    {
+      "start": 448.88,
+      "end": 453.28,
+      "text": "town with the current"
+    },
+    {
+      "start": 450.24,
+      "end": 454.319,
+      "text": "smallest estimate so some kind of"
+    },
+    {
+      "start": 453.28,
+      "end": 456.23999999999995,
+      "text": "priority queue"
+    },
+    {
+      "start": 454.319,
+      "end": 457.599,
+      "text": "that gives us efficient access to the"
+    },
+    {
+      "start": 456.24,
+      "end": 460.639,
+      "text": "next town to visit"
+    },
+    {
+      "start": 457.599,
+      "end": 463.039,
+      "text": "can make our algorithm faster and"
+    },
+    {
+      "start": 460.639,
+      "end": 464,
+      "text": "that's dijkstra's algorithm for finding"
+    },
+    {
+      "start": 463.039,
+      "end": 467.36,
+      "text": "the shortest path"
+    },
+    {
+      "start": 464,
+      "end": 470.56,
+      "text": "in a graph we keep track of a distance"
+    },
+    {
+      "start": 467.36,
+      "end": 472.72,
+      "text": "and a previous town for each vertex"
+    },
+    {
+      "start": 470.56,
+      "end": 473.599,
+      "text": "the distance for all vertices starts at"
+    },
+    {
+      "start": 472.72,
+      "end": 475.36,
+      "text": "infinity"
+    },
+    {
+      "start": 473.599,
+      "end": 477.199,
+      "text": "except for the source which starts at"
+    },
+    {
+      "start": 475.36,
+      "end": 478.879,
+      "text": "zero and then"
+    },
+    {
+      "start": 477.199,
+      "end": 481.52000000000004,
+      "text": "as long as we haven't explored the"
+    },
+    {
+      "start": 478.879,
+      "end": 483.03900000000004,
+      "text": "destination yet we pick the unexplored"
+    },
+    {
+      "start": 481.52,
+      "end": 486.24,
+      "text": "vertex with the smallest"
+    },
+    {
+      "start": 483.039,
+      "end": 489.44,
+      "text": "distance to explore next we consider"
+    },
+    {
+      "start": 486.24,
+      "end": 491.84000000000003,
+      "text": "all edges connected to that vertex"
+    },
+    {
+      "start": 489.44,
+      "end": 493.759,
+      "text": "and if we can come up with a shorter"
+    },
+    {
+      "start": 491.84,
+      "end": 496.08,
+      "text": "path to a neighboring vertex"
+    },
+    {
+      "start": 493.759,
+      "end": 496.96000000000004,
+      "text": "then we'll update our distance estimate"
+    },
+    {
+      "start": 496.08,
+      "end": 499.35999999999996,
+      "text": "and remember"
+    },
+    {
+      "start": 496.96,
+      "end": 500.71999999999997,
+      "text": "which town we came from once we've"
+    },
+    {
+      "start": 499.36,
+      "end": 502.8,
+      "text": "explored the destination"
+    },
+    {
+      "start": 500.72,
+      "end": 505.12,
+      "text": "we have our answer we'll know how"
+    },
+    {
+      "start": 502.8,
+      "end": 507.12,
+      "text": "quickly we can get to the destination"
+    },
+    {
+      "start": 505.12,
+      "end": 512.8,
+      "text": "as well as what the shortest path"
+    },
+    {
+      "start": 507.12,
+      "end": 512.8,
+      "text": "actually is"
+    }
+  ],
+  "wordCount": 1328,
+  "duration": 512.8
+}

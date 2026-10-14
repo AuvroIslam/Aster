@@ -1,0 +1,83 @@
+{
+  "videoId": "cgXcmF6G7_s",
+  "title": "This Is How You Shoot Professional Video on Your iPhone",
+  "duration": 258,
+  "model": "gemma-4-31b-it",
+  "promptVersion": 4,
+  "generatedAt": "2026-08-14T13:58:15.503Z",
+  "settings": {
+    "minGapSeconds": 1.2,
+    "minSpacingSeconds": 8,
+    "forcedCandidateInterval": 45,
+    "maxCandidates": 60,
+    "confidenceHigh": 0.85,
+    "confidenceCritical": 0.6
+  },
+  "language": {
+    "code": "en",
+    "name": "English",
+    "native": "English",
+    "isEnglish": true
+  },
+  "understanding": {
+    "domain": "ui",
+    "summary": "A guide on using iPhone hardware and software settings to achieve professional video quality, covering composition, lighting, and audio.",
+    "keyConcepts": [
+      "Image Stabilization",
+      "Lighting",
+      "Lens Selection",
+      "Rule of Thirds",
+      "Exposure Locking",
+      "External Audio Capture",
+      "Cinematic Mode",
+      "File Transfer"
+    ],
+    "expectedVisuals": [
+      "Comparison of selfie vs. rear camera quality",
+      "iPhone settings menu for enabling the grid",
+      "The 3x3 grid overlay on a subject",
+      "The focus box and sun slider on the camera UI",
+      "The exposure dial/caret icon",
+      "A second iPhone on a broomstick",
+      "The background blur effect of Cinematic mode"
+    ],
+    "glossary": [
+      {
+        "term": "HDR",
+        "say": "H-D-R"
+      },
+      {
+        "term": "Airplay",
+        "say": "Air-play"
+      },
+      {
+        "term": "1x",
+        "say": "one-ex"
+      },
+      {
+        "term": "Wistia",
+        "say": "Wis-tee-ah"
+      }
+    ],
+    "guidance": "Prioritize describing the exact location of UI elements and the visual contrast between different camera modes and lenses.",
+    "confidence": 1
+  },
+  "descriptions": [],
+  "stats": {
+    "candidates": 5,
+    "naturalPauseCandidates": 1,
+    "forcedCandidates": 4,
+    "accepted": 0,
+    "rejected": 5,
+    "explanations": 0,
+    "duplicatesSuppressed": 0,
+    "byTier": {},
+    "rejectedByTier": {
+      "not_needed": 5
+    },
+    "transcriptCues": 98,
+    "automaticCaptions": false,
+    "domain": "ui"
+  },
+  "cached": false
+}

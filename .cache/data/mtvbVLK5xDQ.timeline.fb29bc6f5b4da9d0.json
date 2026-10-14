@@ -1,0 +1,96 @@
+{
+  "videoId": "mtvbVLK5xDQ",
+  "title": "Binary Search Trees (BST) Explained in Animated Demo",
+  "duration": 362,
+  "model": "gemma-4-31b-it",
+  "promptVersion": 4,
+  "generatedAt": "2026-08-14T13:40:26.012Z",
+  "settings": {
+    "minGapSeconds": 1.2,
+    "minSpacingSeconds": 8,
+    "forcedCandidateInterval": 45,
+    "maxCandidates": 60,
+    "confidenceHigh": 0.85,
+    "confidenceCritical": 0.6
+  },
+  "language": {
+    "code": "en",
+    "name": "English",
+    "native": "English",
+    "isEnglish": true
+  },
+  "understanding": {
+    "domain": "science",
+    "summary": "The learner will understand the structural properties of Binary Search Trees and the algorithmic steps for inserting, finding, and deleting nodes.",
+    "keyConcepts": [
+      "Binary Tree Anatomy",
+      "BST Ordering Property",
+      "Node Insertion",
+      "Node Search",
+      "Node Deletion Cases",
+      "Time Complexity (Big O)"
+    ],
+    "expectedVisuals": [
+      "A node-and-edge tree diagram with numerical values",
+      "Highlighted paths during search and insertion operations",
+      "Animation of node 12 being placed as a leaf",
+      "Visual restructuring of edges during the three deletion cases",
+      "A balanced tree diagram illustrating height (H)"
+    ],
+    "glossary": [
+      {
+        "term": "Big O of H",
+        "say": "Big Oh of H"
+      },
+      {
+        "term": "BST",
+        "say": "B-S-T"
+      }
+    ],
+    "guidance": "Focus on the spatial movement of nodes and the specific restructuring of edges during deletion, as the narration explains the logic but the visuals show the physical change.",
+    "confidence": 1
+  },
+  "descriptions": [
+    {
+      "time": 50.32,
+      "description": "A blue triangle highlights the right subtree, which consists of node 8 as the root, with node 6 as its left child and node 9 as its right child. An arrow labeled 'Subtree' points to this highlighted area.",
+      "mode": "explain",
+      "visualType": "diagram",
+      "confidence": 0.95,
+      "requiresPause": true,
+      "gapDuration": 0,
+      "gapEnd": 50.32,
+      "tier": "high"
+    },
+    {
+      "time": 320.32,
+      "description": "A B-S-T diagram shows root node 15. Its left child is 8, and its right child is 25. Node 8 has a highlighted left child 6 and a right child 13, which has a left child 12. The highlighted node 6 has a left child 2 and a right child 6, which has a right child 7. Node 25 has a left child 19 and a right child 28. Text reads: 'B-S-T Delete', '2 children', and 'Find the next higher node, change 4 to 6, then delete node 6'.",
+      "mode": "explain",
+      "visualType": "diagram",
+      "confidence": 0.95,
+      "requiresPause": true,
+      "gapDuration": 0,
+      "gapEnd": 320.32,
+      "tier": "high"
+    }
+  ],
+  "stats": {
+    "candidates": 7,
+    "naturalPauseCandidates": 0,
+    "forcedCandidates": 7,
+    "accepted": 2,
+    "rejected": 5,
+    "explanations": 2,
+    "duplicatesSuppressed": 0,
+    "byTier": {
+      "high": 2
+    },
+    "rejectedByTier": {
+      "not_needed": 5
+    },
+    "transcriptCues": 126,
+    "automaticCaptions": false,
+    "domain": "science"
+  },
+  "cached": false
+}

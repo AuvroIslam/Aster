@@ -1,0 +1,85 @@
+{
+  "videoId": "E9DOBLNB-aE",
+  "title": "Lec-58: Introduction to AVL Tree in Data Structure with Examples | All Imp Points of AVL",
+  "duration": 593,
+  "model": "gemini-3.6-flash",
+  "promptVersion": 4,
+  "generatedAt": "2026-09-21T11:18:48.286Z",
+  "settings": {
+    "minGapSeconds": 1.2,
+    "minSpacingSeconds": 8,
+    "forcedCandidateInterval": 45,
+    "maxCandidates": 60,
+    "confidenceHigh": 0.85,
+    "confidenceCritical": 0.6
+  },
+  "language": {
+    "code": "en",
+    "name": "English",
+    "native": "English",
+    "isEnglish": true
+  },
+  "understanding": {
+    "domain": "general",
+    "summary": "Lec-58: Introduction to AVL Tree in Data Structure with Examples | All Imp Points of AVL",
+    "keyConcepts": [],
+    "expectedVisuals": [],
+    "glossary": [],
+    "guidance": "",
+    "confidence": 1
+  },
+  "descriptions": [
+    {
+      "time": 315,
+      "description": "The whiteboard shows a diagram explaining AVL trees as balanced binary search trees. There is a sequence of numbers 10, 20, 30, 40, 50 arranged to illustrate a right-skewed tree with nodes connected in a line, labeled as O(n) height. Next to it is a balanced tree with the same nodes arranged more evenly, labeled as O(log n) height. The terms 'Left Skewed' and 'Right Skewed' are written to describe unbalanced trees, and the balanced tree is shown with a height h. The instructor is drawing circles around the terms AVL Tree, Balanced BST, and BST to show their relationship.",
+      "mode": "explain",
+      "visualType": "diagram",
+      "confidence": 0.95,
+      "requiresPause": true,
+      "gapDuration": 0,
+      "gapEnd": 315,
+      "tier": "high"
+    },
+    {
+      "time": 360,
+      "description": "The whiteboard shows a diagram illustrating an AVL tree as a balanced binary search tree. It includes nodes with values 10, 20, 30, 40, and 50 arranged to demonstrate balance. There are arrows and annotations indicating the height of left and right subtrees, labeled 'Left subtree h' and 'Right subtree h'. The height is shown to be logarithmic, circled as 'log n'. This visual explains how the AVL tree maintains balance to keep height proportional to log n, ensuring efficient search, insertion, and deletion times.",
+      "mode": "explain",
+      "visualType": "diagram",
+      "confidence": 0.95,
+      "requiresPause": true,
+      "gapDuration": 0,
+      "gapEnd": 360,
+      "tier": "high"
+    },
+    {
+      "time": 405,
+      "description": "The whiteboard shows a series of diagrams and notes explaining AVL trees. On the left, three concentric circles label AVL Tree, Balanced BST, and BST. To the right, a binary search tree is drawn with nodes labeled 10, 20, 30, 40, 50, showing the structure of a balanced BST. Below that, two small trees illustrate the balance factor concept, labeled BF, with one tree showing a left-heavy subtree and the other a right-heavy subtree. The balance factor formula is written as BF equals height of left subtree minus height of right subtree. Additional notes mention left skewed and right skewed trees with their heights and time complexity O of n, and a circled logarithm notation log n, emphasizing the balance property of AVL trees.",
+      "mode": "explain",
+      "visualType": "diagram",
+      "confidence": 0.95,
+      "requiresPause": true,
+      "gapDuration": 0,
+      "gapEnd": 405,
+      "tier": "high"
+    }
+  ],
+  "stats": {
+    "candidates": 12,
+    "naturalPauseCandidates": 0,
+    "forcedCandidates": 12,
+    "accepted": 3,
+    "rejected": 9,
+    "explanations": 3,
+    "duplicatesSuppressed": 0,
+    "byTier": {
+      "high": 3
+    },
+    "rejectedByTier": {
+      "not_needed": 9
+    },
+    "transcriptCues": 215,
+    "automaticCaptions": false,
+    "domain": "general"
+  },
+  "cached": false
+}

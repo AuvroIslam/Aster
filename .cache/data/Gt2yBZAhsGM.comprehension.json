@@ -1,0 +1,62 @@
+{
+  "version": 2,
+  "understanding": {
+    "domain": "coding",
+    "summary": "The learner will understand what binary search trees are, how they differ from binary trees, and how to implement, insert, display, search, and remove nodes in a binary search tree using Java code with recursion.",
+    "keyConcepts": [
+      "binary tree",
+      "binary search tree",
+      "node class",
+      "insert method",
+      "in-order traversal",
+      "search method",
+      "remove method",
+      "successor and predecessor"
+    ],
+    "expectedVisuals": [
+      "diagram of binary tree structure with nodes and children",
+      "diagram illustrating binary search tree ordering rules",
+      "Java code defining Node and BinarySearchTree classes",
+      "code snippets showing insert method with recursion",
+      "code snippets showing in-order traversal display method",
+      "code snippets showing search method logic",
+      "code snippets showing remove method with successor and predecessor logic"
+    ],
+    "glossary": [
+      {
+        "term": "node",
+        "say": "node"
+      },
+      {
+        "term": "binary search tree",
+        "say": "binary search tree"
+      },
+      {
+        "term": "recursion",
+        "say": "ree-kur-shun"
+      },
+      {
+        "term": "successor",
+        "say": "suhk-ses-er"
+      },
+      {
+        "term": "predecessor",
+        "say": "pree-deh-ses-er"
+      },
+      {
+        "term": "root node",
+        "say": "root node"
+      },
+      {
+        "term": "left child",
+        "say": "left child"
+      },
+      {
+        "term": "right child",
+        "say": "right child"
+      }
+    ],
+    "guidance": "Focus on clearly describing the structure and layout of the tree diagrams and the key parts of the code, especially recursive calls and node relationships, while leaving detailed code logic explanations to the narration.",
+    "confidence": 1
+  }
+}

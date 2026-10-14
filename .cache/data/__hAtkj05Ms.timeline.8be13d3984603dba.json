@@ -1,0 +1,200 @@
+{
+  "videoId": "__hAtkj05Ms",
+  "title": "অধ্যায় ৮ - পর্যায়বৃত্ত গতি: পর্যাবৃত্তিক গতি ও স্পন্দন গতি",
+  "duration": 802,
+  "model": "gemma-4-31b-it",
+  "promptVersion": 4,
+  "generatedAt": "2026-08-13T09:40:12.057Z",
+  "settings": {
+    "minGapSeconds": 1.2,
+    "minSpacingSeconds": 8,
+    "forcedCandidateInterval": 45,
+    "maxCandidates": 60,
+    "confidenceHigh": 0.85,
+    "confidenceCritical": 0.6
+  },
+  "language": {
+    "code": "bn",
+    "name": "Bangla",
+    "native": "বাংলা",
+    "isEnglish": false
+  },
+  "understanding": {
+    "domain": "science",
+    "summary": "The learner will understand the definitions of periodic and oscillatory motion, the specific criteria that distinguish them (time interval and direction), and how to identify them in real-world examples.",
+    "keyConcepts": [
+      "Periodic Motion",
+      "Period",
+      "Oscillatory Motion",
+      "To-and-Fro Motion",
+      "Simple Harmonic Motion (SHM)",
+      "Damped Harmonic Motion"
+    ],
+    "expectedVisuals": [
+      "A flow chart showing the classification of motion from periodic to oscillatory to SHM/Damped",
+      "Animation of a blue ball orbiting a red ball with a marker/box to illustrate periodicity",
+      "Visuals of clock hands, planetary orbits, and electrons orbiting a nucleus",
+      "Animation of a simple pendulum swinging to demonstrate to-and-fro motion",
+      "A cross-section diagram of a beating heart",
+      "Footage of open-heart surgery showing the physical beating of the heart"
+    ],
+    "glossary": [
+      {
+        "term": "SHM",
+        "say": "S-H-M"
+      },
+      {
+        "term": "HSC",
+        "say": "H-S-C"
+      },
+      {
+        "term": "to and fro",
+        "say": "to and fro"
+      }
+    ],
+    "guidance": "Prioritize describing the direction of movement and the crossing of the 'marker' or 'box' as these are the primary visual proofs used to explain the physics concepts.",
+    "confidence": 1
+  },
+  "descriptions": [
+    {
+      "time": 47.96,
+      "description": "একটি ফ্লো-চার্ট দেখানো হয়েছে যার শিরোনাম 'গতির প্রকারভেদ (পুনরাবৃত্তি হচ্ছে কিনা সে ভিত্তিতে)'। এখানে 'গতি'-কে প্রথমে দুই ভাগে ভাগ করা হয়েছে: 'পর্যাবৃত্তিক গতি' এবং 'পর্যাবৃত্তিক নয় এরূপ'। এরপর 'পর্যাবৃত্তিক গতি'-কে আবার দুই ভাগে ভাগ করা হয়েছে: 'স্পন্দন' এবং 'স্পন্দন নয় এরূপ'। সবশেষে, 'স্পন্দন'-কে আরও দুই ভাগে ভাগ করা হয়েছে: 'S-H-M (সরল ছন্দিত স্পন্দন)' এবং 'D-H-M (দমিত স্পন্দন)'।",
+      "mode": "explain",
+      "visualType": "diagram",
+      "confidence": 1,
+      "requiresPause": true,
+      "gapDuration": 0,
+      "gapEnd": 47.96,
+      "tier": "high"
+    },
+    {
+      "time": 92.96,
+      "description": "স্ক্রিনে হলুদ বক্সে লেখা 'পর্যাবৃত্তিক গতি (PERIODIC MOTION)'। নিচে একটি চিত্র আছে যেখানে একটি বৃত্তের কেন্দ্রে একটি লাল বিন্দু এবং পরিধিতে একটি নীল বিন্দু রয়েছে, এবং তার পাশে একটি নীল রঙের আয়তাকার বক্স আছে। সবশেষে 'CONDITON' শিরোনামে দুটি শর্ত লেখা আছে: এক, নির্দিষ্ট সময় পর পর; দুই, একই দিক হতে গতির পুনরাবৃত্তি হবে।",
+      "mode": "explain",
+      "visualType": "diagram",
+      "confidence": 1,
+      "requiresPause": true,
+      "gapDuration": 0,
+      "gapEnd": 92.96,
+      "tier": "high"
+    },
+    {
+      "time": 137.96,
+      "description": "একটি বৃত্তের কেন্দ্রে একটি লাল বল এবং পরিধিতে একটি নীল বল আছে। নীল বলটির ডানপাশে পরিধির ওপর একটি ছোট লাল রঙের আয়তাকার বক্স বা মার্ক দেওয়া আছে। নিচে 'CONDITON' লেখা এবং দুটি শর্ত দেওয়া আছে: এক, নির্দিষ্ট সময় পর পর; দুই, একই দিক হতে গতির পুনরাবৃত্তি হবে।",
+      "mode": "explain",
+      "visualType": "diagram",
+      "confidence": 0.95,
+      "requiresPause": true,
+      "gapDuration": 0,
+      "gapEnd": 137.96,
+      "tier": "high"
+    },
+    {
+      "time": 227.96,
+      "description": "নীল আয়তাকার গতিপথের বাম পাশে একটি লাল বিন্দু এবং নিচের দিকে একটি ছোট কালো মার্কার বা বক্স রয়েছে।",
+      "mode": "brief",
+      "visualType": "diagram",
+      "confidence": 0.95,
+      "requiresPause": true,
+      "gapDuration": 0,
+      "gapEnd": 227.96,
+      "tier": "high"
+    },
+    {
+      "time": 272.96,
+      "description": "উপরে কমলা বক্সে লেখা \"LETS SEE WHETHER IT IS PERIODIC OR NOT?\"। নিচে ইনফিনিটি চিহ্নের মতো একটি আট-এর আকৃতির পথ দেখানো হয়েছে। এই পথের ওপর একটি নীল বল এবং একটি ছোট কালো বক্স রয়েছে। নীল বলটি বর্তমানে ওই বক্সের ভেতর দিয়ে যাচ্ছে।",
+      "mode": "explain",
+      "visualType": "diagram",
+      "confidence": 0.95,
+      "requiresPause": true,
+      "gapDuration": 0,
+      "gapEnd": 272.96,
+      "tier": "high"
+    },
+    {
+      "time": 317.96,
+      "description": "হলুদ বক্সে লেখা \"EXAMPLES OF PERIODIC MOTION\"। নিচে তিনটি চিত্র আছে: বামপাশে একটি পেন্ডুলাম ঘড়ি যার কাঁটা এবং পেন্ডুলাম দেখা যাচ্ছে; উপরে ডানপাশে একটি উপবৃত্তাকার পথে সূর্যের চারদিকে একটি গ্রহের ঘূর্ণন; এবং নিচে ডানপাশে একটি পরমাণুর নিউক্লিয়াসের চারদিকে ইলেকট্রনের কক্ষপথের চিত্র।",
+      "mode": "explain",
+      "visualType": "diagram",
+      "confidence": 0.95,
+      "requiresPause": true,
+      "gapDuration": 0,
+      "gapEnd": 317.96,
+      "tier": "high"
+    },
+    {
+      "time": 362.96,
+      "description": "হলুদ বক্সে লেখা 'EXAMPLES OF PERIODIC MOTION'। নিচে চারটি উদাহরণ দেওয়া হয়েছে: প্রথমত, একটি বড় ঘড়ির কাঁটার গতি; দ্বিতীয়ত, ওই ঘড়ির পেন্ডুলামের দোলন; তৃতীয়ত, সূর্যের চারদিকে একটি গ্রহের উপবৃত্তাকার কক্ষপথে ঘূর্ণন; এবং চতুর্থত, পরমাণুর নিউক্লিয়াসের চারদিকে ইলেকট্রনের ঘূর্ণন।",
+      "mode": "explain",
+      "visualType": "diagram",
+      "confidence": 1,
+      "requiresPause": true,
+      "gapDuration": 0,
+      "gapEnd": 362.96,
+      "tier": "high"
+    },
+    {
+      "time": 452.96,
+      "description": "উপরে হলুদ বক্সে লেখা \"স্পন্দন গতি (OSCILLATION)\"। নিচে লেখা আছে, \"যে সকল পর্যায়বৃত্ত গতি TO & FRO (এদিক-ওদিক) condition মেনে চলে\", যেখানে \"পর্যায়বৃত্ত গতি\" কথাটি লাল বৃত্ত দিয়ে চিহ্নিত করা হয়েছে। নিচে একটি নীল রঙের আনুভূমিক রেখা আছে যার মাঝখানে একটি সবুজ রঙের আয়তাকার বক্স রয়েছে। বক্সটির নিচে তিনটি তীর চিহ্ন আছে: প্রথমটি লাল রঙের এবং ডান দিকে মুখ করা, দ্বিতীয়টি লাল রঙের এবং বাম দিকে মুখ করা, এবং তৃতীয়টি কালো রঙের এবং বাম দিকে মুখ করা। প্রথম দুটি লাল তীর চিহ্নকে একটি লাল রঙের কার্লি ব্র্যাকেট দিয়ে একসাথে রাখা হয়েছে। রেখাটির একদম ডান প্রান্তে একটি লাল বিন্দু আছে।",
+      "mode": "explain",
+      "visualType": "diagram",
+      "confidence": 1,
+      "requiresPause": true,
+      "gapDuration": 0,
+      "gapEnd": 452.96,
+      "tier": "high"
+    },
+    {
+      "time": 497.96,
+      "description": "উপরে হলুদ বক্সে লেখা 'স্পন্দন গতি (OSCILLATION)'। নিচে লেখা আছে, \"যে সকল পর্যাবৃত্ত গতি TO & FRO (এদিক-ওদিক) condition মেনে চলে\", যেখানে 'পর্যাবৃত্ত গতি' কথাটি লাল বৃত্ত দিয়ে চিহ্নিত করা হয়েছে। নিচে একটি নীল রঙের সরলরেখা আছে যার মাঝখানে একটি সবুজ রঙের আয়তাকার বক্স এবং তার ভেতরে একটি ছোট লাল বিন্দু রয়েছে। বক্সটির নিচে তিনটি লাল তীর চিহ্ন দেওয়া আছে—প্রথমটি বাম দিকে, দ্বিতীয়টি ডান দিকে এবং তৃতীয়টি পুনরায় বাম দিকে নির্দেশ করছে, যা 'to and fro' বা এদিক-ওদিক গতি বোঝায়। রেখাটির একদম ডান প্রান্তে একটি বড় লাল বিন্দু রয়েছে।",
+      "mode": "explain",
+      "visualType": "diagram",
+      "confidence": 1,
+      "requiresPause": true,
+      "gapDuration": 0,
+      "gapEnd": 497.96,
+      "tier": "high"
+    },
+    {
+      "time": 542.96,
+      "description": "হলুদ বক্সে লেখা 'স্পন্দন গতি (OSCILLATION)'। নিচে লেখা, \"যে সকল পর্যাবৃত্ত গতি TO & FRO (এদিক-ওদিক) condition মেনে চলে\", যেখানে 'পর্যাবৃত্ত গতি' অংশটি লাল বৃত্ত দিয়ে চিহ্নিত করা হয়েছে। নিচে একটি নীল রঙের সরলরেখা আছে। রেখাটির মাঝখানে একটি সবুজ রঙের আয়তাকার বক্স এবং তার ভেতরে একটি ছোট লাল বিন্দু রয়েছে। বক্সটির নিচে তিনটি লাল তীর চিহ্ন দেওয়া আছে, যা একবার ডানে, তারপর বামে এবং পুনরায় ডানে গতির দিক নির্দেশ করছে। রেখাটির একদম ডান প্রান্তে একটি বড় লাল বিন্দু রয়েছে।",
+      "mode": "explain",
+      "visualType": "diagram",
+      "confidence": 1,
+      "requiresPause": true,
+      "gapDuration": 0,
+      "gapEnd": 542.96,
+      "tier": "high"
+    },
+    {
+      "time": 767.96,
+      "description": "উপরে কমলা বক্সে লেখা 'EXAMPLES OF OSCILLATION MOTION'। নিচে বামপাশে একটি ড্যাশড বক্সে লেখা 'REAL LIFE VIEW FROM AN OPEN HEART SURGERY FOOTAGE', যার নিচে ওপেন হার্ট সার্জারির একটি ফুটেজে হৃদপিণ্ডের স্পন্দনের দৃশ্য দেখা যাচ্ছে। ডানপাশে হৃদপিণ্ডের একটি ব্যবচ্ছেদ করা চিত্র এবং তার নিচে হৃদস্পন্দনের একটি গ্রাফ দেখানো হয়েছে। একদম নিচে ডানপাশে একটি হলুদ বক্সে লেখা 'HEART BEAT' এবং তার নিচে বাংলাতে লেখা 'হৃদ স্পন্দন'।",
+      "mode": "explain",
+      "visualType": "diagram",
+      "confidence": 1,
+      "requiresPause": true,
+      "gapDuration": 0,
+      "gapEnd": 767.96,
+      "tier": "high"
+    }
+  ],
+  "stats": {
+    "candidates": 17,
+    "naturalPauseCandidates": 0,
+    "forcedCandidates": 17,
+    "accepted": 11,
+    "rejected": 6,
+    "explanations": 10,
+    "duplicatesSuppressed": 0,
+    "byTier": {
+      "high": 11
+    },
+    "rejectedByTier": {
+      "not_needed": 6
+    },
+    "transcriptCues": 328,
+    "automaticCaptions": false,
+    "domain": "science"
+  },
+  "cached": false
+}

@@ -32,7 +32,13 @@ next-env.d.ts
 *.tsbuildinfo
 
 # --- Runtime cache (downloaded media, extracted frames, timelines) ---------
-.cache/
+# The described lessons ship inside the image: they are what makes /learn work
+# on a host with no persistent disk, with no YouTube call at all. Only the
+# scratch space is excluded.
+.cache/*
+!.cache/data/
+!.cache/frames/
+!.cache/videos/
 
 # --- Logs ------------------------------------------------------------------
 *.log

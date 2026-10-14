@@ -1,0 +1,56 @@
+{
+  "version": 2,
+  "understanding": {
+    "domain": "science",
+    "summary": "The learner will understand how HTTP facilitates communication between clients and servers, the difference between persistent and non-persistent connections, the structure of HTTP request and response messages, and how cookies enable state management in a stateless protocol.",
+    "keyConcepts": [
+      "Client-Server Model",
+      "HTTP (Hypertext Transfer Protocol)",
+      "Persistent vs. Non-persistent Connections",
+      "Round Trip Time (RTT)",
+      "HTTP Request and Response Messages",
+      "Statelessness",
+      "Cookies"
+    ],
+    "expectedVisuals": [
+      "Animation of a PC and iPhone making requests to a web server",
+      "Sequence diagrams showing the TCP handshake and HTTP request/response flow",
+      "Timeline comparison of RTTs for non-persistent vs. persistent connections",
+      "Textual examples of HTTP request messages showing methods and headers",
+      "Textual examples of HTTP response messages showing status codes and headers",
+      "Diagram of the cookie exchange process between a browser and a server database"
+    ],
+    "glossary": [
+      {
+        "term": "HTTP",
+        "say": "H-T-T-P"
+      },
+      {
+        "term": "URL",
+        "say": "U-R-L"
+      },
+      {
+        "term": "TCP",
+        "say": "T-C-P"
+      },
+      {
+        "term": "RTT",
+        "say": "R-T-T"
+      },
+      {
+        "term": "RFC 7230",
+        "say": "R-F-C seven two thirty"
+      },
+      {
+        "term": "GDPR",
+        "say": "G-D-P-R"
+      },
+      {
+        "term": "HTML",
+        "say": "H-T-M-L"
+      }
+    ],
+    "guidance": "Focus on the timing and sequence of the connection diagrams and the specific text fields in the HTTP message examples, leaving the conceptual explanations to the narration.",
+    "confidence": 1
+  }
+}

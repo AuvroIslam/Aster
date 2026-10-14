@@ -1,0 +1,640 @@
+{
+  "videoId": "mtvbVLK5xDQ",
+  "source": "json3",
+  "automatic": false,
+  "language": "en",
+  "cues": [
+    {
+      "start": 5.319,
+      "end": 10.36,
+      "text": "hi I'm Joe James and this video is going"
+    },
+    {
+      "start": 7,
+      "end": 12.879999999999999,
+      "text": "to cover binary search trees so a tree"
+    },
+    {
+      "start": 10.36,
+      "end": 15.678999999999998,
+      "text": "is a collection of nodes with edges that"
+    },
+    {
+      "start": 12.88,
+      "end": 18.560000000000002,
+      "text": "connect them the nodes are organized"
+    },
+    {
+      "start": 15.679,
+      "end": 22.16,
+      "text": "into levels and the top level is called"
+    },
+    {
+      "start": 18.56,
+      "end": 25.24,
+      "text": "the root node each node can have child"
+    },
+    {
+      "start": 22.16,
+      "end": 28.32,
+      "text": "nodes in this case the three is a parent"
+    },
+    {
+      "start": 25.24,
+      "end": 30.4,
+      "text": "node and it has a left child and a right"
+    },
+    {
+      "start": 28.32,
+      "end": 32.36,
+      "text": "child and the left and right child are"
+    },
+    {
+      "start": 30.4,
+      "end": 35.719,
+      "text": "called siblings because they share the"
+    },
+    {
+      "start": 32.36,
+      "end": 37.76,
+      "text": "same parents the 1 4 6 and nine nodes"
+    },
+    {
+      "start": 35.719,
+      "end": 40.719,
+      "text": "here are called Leaf nodes because they"
+    },
+    {
+      "start": 37.76,
+      "end": 43.039,
+      "text": "don't have any child nodes in a binary"
+    },
+    {
+      "start": 40.719,
+      "end": 46.160000000000004,
+      "text": "tree each node can have up to two child"
+    },
+    {
+      "start": 43.039,
+      "end": 48.079,
+      "text": "nodes a left child and a right child"
+    },
+    {
+      "start": 46.16,
+      "end": 50.44,
+      "text": "node five's right sub tree includes"
+    },
+    {
+      "start": 48.079,
+      "end": 51.719,
+      "text": "everything in this triangle which is a"
+    },
+    {
+      "start": 50.44,
+      "end": 56.12,
+      "text": "tree in"
+    },
+    {
+      "start": 51.719,
+      "end": 60.64,
+      "text": "itself under node five node 5's left sub"
+    },
+    {
+      "start": 56.12,
+      "end": 64.119,
+      "text": "tree includes noes 3 1 and four"
+    },
+    {
+      "start": 60.64,
+      "end": 67.52,
+      "text": "node four has ancestors which are simply"
+    },
+    {
+      "start": 64.119,
+      "end": 71.2,
+      "text": "every node between itself and the root"
+    },
+    {
+      "start": 67.52,
+      "end": 73.72,
+      "text": "node and node five has descendants but"
+    },
+    {
+      "start": 71.2,
+      "end": 75.36,
+      "text": "basically every node below it all of"
+    },
+    {
+      "start": 73.72,
+      "end": 78.79899999999999,
+      "text": "this children node and their children's"
+    },
+    {
+      "start": 75.36,
+      "end": 81.36,
+      "text": "nodes and so on in a binary search tree"
+    },
+    {
+      "start": 78.799,
+      "end": 84.60000000000001,
+      "text": "each node is greater than every node in"
+    },
+    {
+      "start": 81.36,
+      "end": 86.96,
+      "text": "its left sub tree so for example 15 is"
+    },
+    {
+      "start": 84.6,
+      "end": 89.759,
+      "text": "greater than every node in the left sub"
+    },
+    {
+      "start": 86.96,
+      "end": 92.479,
+      "text": "tree node 8 is greater than every node"
+    },
+    {
+      "start": 89.759,
+      "end": 94.32,
+      "text": "in in its left sub tree node 5 is"
+    },
+    {
+      "start": 92.479,
+      "end": 97.96,
+      "text": "greater than the two in its left sub"
+    },
+    {
+      "start": 94.32,
+      "end": 101.439,
+      "text": "tree node 24 is greater than 19 in its"
+    },
+    {
+      "start": 97.96,
+      "end": 103.96,
+      "text": "left sub tree and so on and each node is"
+    },
+    {
+      "start": 101.439,
+      "end": 107.55999999999999,
+      "text": "less than every node in its right sub"
+    },
+    {
+      "start": 103.96,
+      "end": 109.6,
+      "text": "tree so here we can see that node 15 is"
+    },
+    {
+      "start": 107.56,
+      "end": 112.68,
+      "text": "less than all the members of its right"
+    },
+    {
+      "start": 109.6,
+      "end": 114.759,
+      "text": "sub tree 24 is less than the members of"
+    },
+    {
+      "start": 112.68,
+      "end": 117.119,
+      "text": "its right sub tree 8 is less than the"
+    },
+    {
+      "start": 114.759,
+      "end": 119.24,
+      "text": "members of its right sub tree and so on"
+    },
+    {
+      "start": 117.119,
+      "end": 120.68,
+      "text": "these two characteristics make a binary"
+    },
+    {
+      "start": 119.24,
+      "end": 122.64,
+      "text": "search tree"
+    },
+    {
+      "start": 120.68,
+      "end": 126.64,
+      "text": "binary search tree operations we have"
+    },
+    {
+      "start": 122.64,
+      "end": 128.8,
+      "text": "insert find and delete so for a binary"
+    },
+    {
+      "start": 126.64,
+      "end": 132.12,
+      "text": "search tree insertion we start at the"
+    },
+    {
+      "start": 128.8,
+      "end": 135,
+      "text": "root which is node 15 let's say we want"
+    },
+    {
+      "start": 132.12,
+      "end": 138,
+      "text": "to insert a 12 we're always going to"
+    },
+    {
+      "start": 135,
+      "end": 141.44,
+      "text": "insert a node as a leaf so our first"
+    },
+    {
+      "start": 138,
+      "end": 144.319,
+      "text": "comparison will compare 12 to 15 12 is"
+    },
+    {
+      "start": 141.44,
+      "end": 147.239,
+      "text": "less than 15 we take the left child We"
+    },
+    {
+      "start": 144.319,
+      "end": 150.11999999999998,
+      "text": "compare 12 to 8 12 is greater than 8 so"
+    },
+    {
+      "start": 147.239,
+      "end": 153.59900000000002,
+      "text": "we take the right child We compare 12 12"
+    },
+    {
+      "start": 150.12,
+      "end": 157.28,
+      "text": "to 11 12 is greater than 11 so we take"
+    },
+    {
+      "start": 153.599,
+      "end": 160.72,
+      "text": "the right child we'll compare 12 to 13"
+    },
+    {
+      "start": 157.28,
+      "end": 164.08,
+      "text": "and 12 is less than 13 13 has no"
+    },
+    {
+      "start": 160.72,
+      "end": 166.319,
+      "text": "children so we add 12 as a new left"
+    },
+    {
+      "start": 164.08,
+      "end": 169.44000000000003,
+      "text": "child for note 13 so we can see that"
+    },
+    {
+      "start": 166.319,
+      "end": 172.11999999999998,
+      "text": "node 12 is inserted as a leaf node for"
+    },
+    {
+      "start": 169.44,
+      "end": 174.959,
+      "text": "the binary search tree find operation we"
+    },
+    {
+      "start": 172.12,
+      "end": 178.28,
+      "text": "also start at the root let's say we want"
+    },
+    {
+      "start": 174.959,
+      "end": 181,
+      "text": "to find node 19 our first comparison is"
+    },
+    {
+      "start": 178.28,
+      "end": 183,
+      "text": "19 less than 15"
+    },
+    {
+      "start": 181,
+      "end": 186.76,
+      "text": "no it is not so we take the right sub"
+    },
+    {
+      "start": 183,
+      "end": 188.64,
+      "text": "tree is 19 less than 24 yes it is and"
+    },
+    {
+      "start": 186.76,
+      "end": 191.239,
+      "text": "there we found 19"
+    },
+    {
+      "start": 188.64,
+      "end": 194.11999999999998,
+      "text": "already so find operation is pretty"
+    },
+    {
+      "start": 191.239,
+      "end": 196.84,
+      "text": "simple and the binary search tree delete"
+    },
+    {
+      "start": 194.12,
+      "end": 198.68,
+      "text": "operation there are three possible cases"
+    },
+    {
+      "start": 196.84,
+      "end": 202.48,
+      "text": "either the node you want to delete is a"
+    },
+    {
+      "start": 198.68,
+      "end": 204.36,
+      "text": "leaf node it has one child or it has two"
+    },
+    {
+      "start": 202.48,
+      "end": 206.64,
+      "text": "children and we'll look at each case"
+    },
+    {
+      "start": 204.36,
+      "end": 208.56,
+      "text": "separately so first let's say we want to"
+    },
+    {
+      "start": 206.64,
+      "end": 210.879,
+      "text": "delete a node that is a leaf"
+    },
+    {
+      "start": 208.56,
+      "end": 215.439,
+      "text": "node now in this tree we can see that"
+    },
+    {
+      "start": 210.879,
+      "end": 218.79899999999998,
+      "text": "nodes 2 6 12 19 and 25 are all Leaf"
+    },
+    {
+      "start": 215.439,
+      "end": 220.4,
+      "text": "nodes so if we want to delete one we can"
+    },
+    {
+      "start": 218.799,
+      "end": 222.36,
+      "text": "simply delete it without affecting the"
+    },
+    {
+      "start": 220.4,
+      "end": 225.48000000000002,
+      "text": "rest of the tree now if we want to"
+    },
+    {
+      "start": 222.36,
+      "end": 227.12,
+      "text": "delete a node that has one child and in"
+    },
+    {
+      "start": 225.48,
+      "end": 230.879,
+      "text": "our tree example here we can see that"
+    },
+    {
+      "start": 227.12,
+      "end": 233.20000000000002,
+      "text": "nodes 11 13 28 all have one child if we"
+    },
+    {
+      "start": 230.879,
+      "end": 236.56,
+      "text": "want to delete for example node 11 we"
+    },
+    {
+      "start": 233.2,
+      "end": 240.319,
+      "text": "can see that 11 is node 8's right child"
+    },
+    {
+      "start": 236.56,
+      "end": 244.12,
+      "text": "so we make 11's only child 13 e right"
+    },
+    {
+      "start": 240.319,
+      "end": 246.599,
+      "text": "child in other words 13 takes 11's place"
+    },
+    {
+      "start": 244.12,
+      "end": 249.56,
+      "text": "and then we can delete node"
+    },
+    {
+      "start": 246.599,
+      "end": 251.319,
+      "text": "11 now note here that node 12 stays"
+    },
+    {
+      "start": 249.56,
+      "end": 253.92000000000002,
+      "text": "attached to this 13's left child and"
+    },
+    {
+      "start": 251.319,
+      "end": 256.32,
+      "text": "that does not change it does move up a"
+    },
+    {
+      "start": 253.92,
+      "end": 259.56,
+      "text": "level in the tree but it stays attached"
+    },
+    {
+      "start": 256.32,
+      "end": 260.359,
+      "text": "as 13's left child so 13's sub tree is"
+    },
+    {
+      "start": 259.56,
+      "end": 262.56,
+      "text": "not"
+    },
+    {
+      "start": 260.359,
+      "end": 265.63899999999995,
+      "text": "affected now if we want to do a delete"
+    },
+    {
+      "start": 262.56,
+      "end": 268.4,
+      "text": "operation with two children let's say we"
+    },
+    {
+      "start": 265.639,
+      "end": 271.84000000000003,
+      "text": "want to delete node 24 which we can see"
+    },
+    {
+      "start": 268.4,
+      "end": 274.56,
+      "text": "has a left child and a right child we"
+    },
+    {
+      "start": 271.84,
+      "end": 277.919,
+      "text": "find the next higher node so we do that"
+    },
+    {
+      "start": 274.56,
+      "end": 282.12,
+      "text": "we look at node 24 we follow the right"
+    },
+    {
+      "start": 277.919,
+      "end": 284.039,
+      "text": "subtree node 28 and then we look at left"
+    },
+    {
+      "start": 282.12,
+      "end": 286.24,
+      "text": "child and left child continue down the"
+    },
+    {
+      "start": 284.039,
+      "end": 288.88,
+      "text": "leftmost path until we get to the bottom"
+    },
+    {
+      "start": 286.24,
+      "end": 292.68,
+      "text": "in this case there's only one Edge to"
+    },
+    {
+      "start": 288.88,
+      "end": 295.479,
+      "text": "node 25 so that is the next highest node"
+    },
+    {
+      "start": 292.68,
+      "end": 300.039,
+      "text": "from 24 so in this case we can change"
+    },
+    {
+      "start": 295.479,
+      "end": 302,
+      "text": "the 24 to 25 and delete note 25 and last"
+    },
+    {
+      "start": 300.039,
+      "end": 303.84,
+      "text": "case let's say we want to delete a node"
+    },
+    {
+      "start": 302,
+      "end": 306.8,
+      "text": "that has two children in this case node"
+    },
+    {
+      "start": 303.84,
+      "end": 309,
+      "text": "four so four has left child and a right"
+    },
+    {
+      "start": 306.8,
+      "end": 313.12,
+      "text": "child so first we're going to find the"
+    },
+    {
+      "start": 309,
+      "end": 315.8,
+      "text": "next higher node which is six we changed"
+    },
+    {
+      "start": 313.12,
+      "end": 319.639,
+      "text": "a four to a six and then we can delete"
+    },
+    {
+      "start": 315.8,
+      "end": 322,
+      "text": "node 6 and since the delete operation is"
+    },
+    {
+      "start": 319.639,
+      "end": 325.44,
+      "text": "done recursively the seven basically"
+    },
+    {
+      "start": 322,
+      "end": 328.12,
+      "text": "takes six's place and the six is"
+    },
+    {
+      "start": 325.44,
+      "end": 330.08,
+      "text": "gone so the advantage of binary search"
+    },
+    {
+      "start": 328.12,
+      "end": 333.44,
+      "text": "trees"
+    },
+    {
+      "start": 330.08,
+      "end": 336.75899999999996,
+      "text": "speed we can insert delete and find in"
+    },
+    {
+      "start": 333.44,
+      "end": 339.039,
+      "text": "Big O of H speed which is the Big O of"
+    },
+    {
+      "start": 336.759,
+      "end": 341.91900000000004,
+      "text": "the height of the tree that means that"
+    },
+    {
+      "start": 339.039,
+      "end": 344.28,
+      "text": "in a balanced binary search tree with 10"
+    },
+    {
+      "start": 341.919,
+      "end": 346.919,
+      "text": "million nodes find in certain delete"
+    },
+    {
+      "start": 344.28,
+      "end": 349.96,
+      "text": "operations take only on the order of 30"
+    },
+    {
+      "start": 346.919,
+      "end": 352.039,
+      "text": "comparisons which is incredibly fast"
+    },
+    {
+      "start": 349.96,
+      "end": 353.919,
+      "text": "that wraps up our introduction to binary"
+    },
+    {
+      "start": 352.039,
+      "end": 356.919,
+      "text": "search trees I'm Joe James thanks for"
+    },
+    {
+      "start": 353.919,
+      "end": 356.919,
+      "text": "watching"
+    }
+  ],
+  "wordCount": 987,
+  "duration": 356.919
+}

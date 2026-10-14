@@ -1,0 +1,1220 @@
+{
+  "videoId": "bZkzH5x0SKU",
+  "source": "json3",
+  "automatic": false,
+  "language": "en",
+  "cues": [
+    {
+      "start": 0.24,
+      "end": 5.12,
+      "text": "hey everyone and welcome to this video"
+    },
+    {
+      "start": 2,
+      "end": 6.799,
+      "text": "on dijkstra's shortest path algorithm"
+    },
+    {
+      "start": 5.12,
+      "end": 8.8,
+      "text": "suppose you have a graph connected by"
+    },
+    {
+      "start": 6.799,
+      "end": 11.36,
+      "text": "weighted edges like this one"
+    },
+    {
+      "start": 8.8,
+      "end": 13.519000000000002,
+      "text": "then dijkstra's algorithm allows you to"
+    },
+    {
+      "start": 11.36,
+      "end": 15.2,
+      "text": "calculate the shortest path from a fixed"
+    },
+    {
+      "start": 13.519,
+      "end": 16.88,
+      "text": "node to every other node"
+    },
+    {
+      "start": 15.2,
+      "end": 18.64,
+      "text": "this can be applied for example in"
+    },
+    {
+      "start": 16.88,
+      "end": 21.599999999999998,
+      "text": "digital mappings so suppose"
+    },
+    {
+      "start": 18.64,
+      "end": 22.880000000000003,
+      "text": "those nodes are cities and the edges are"
+    },
+    {
+      "start": 21.6,
+      "end": 24.64,
+      "text": "routes between them"
+    },
+    {
+      "start": 22.88,
+      "end": 27.519,
+      "text": "then dijkstra's algorithm will allow you"
+    },
+    {
+      "start": 24.64,
+      "end": 27.84,
+      "text": "to calculate the distance from one city"
+    },
+    {
+      "start": 27.519,
+      "end": 30,
+      "text": "to"
+    },
+    {
+      "start": 27.84,
+      "end": 31.198999999999998,
+      "text": "every other city let's take a closer"
+    },
+    {
+      "start": 30,
+      "end": 33.2,
+      "text": "look at this graph"
+    },
+    {
+      "start": 31.199,
+      "end": 34.719,
+      "text": "and suppose we want to calculate the"
+    },
+    {
+      "start": 33.2,
+      "end": 36.719,
+      "text": "shortest distance from a"
+    },
+    {
+      "start": 34.719,
+      "end": 38.800000000000004,
+      "text": "to every other node in this graph this"
+    },
+    {
+      "start": 36.719,
+      "end": 40.32,
+      "text": "can be easily done with dijkstra"
+    },
+    {
+      "start": 38.8,
+      "end": 42.718999999999994,
+      "text": "we just have to keep track of some"
+    },
+    {
+      "start": 40.32,
+      "end": 45.2,
+      "text": "information while iterating through"
+    },
+    {
+      "start": 42.719,
+      "end": 46.559,
+      "text": "this algorithm the first information we"
+    },
+    {
+      "start": 45.2,
+      "end": 49.36,
+      "text": "need to keep track of is"
+    },
+    {
+      "start": 46.559,
+      "end": 50.32,
+      "text": "which nodes we have not visited yet so"
+    },
+    {
+      "start": 49.36,
+      "end": 53.12,
+      "text": "in the first step"
+    },
+    {
+      "start": 50.32,
+      "end": 53.92,
+      "text": "we mark all nodes as unvisited so"
+    },
+    {
+      "start": 53.12,
+      "end": 56.32,
+      "text": "therefore we"
+    },
+    {
+      "start": 53.92,
+      "end": 57.039,
+      "text": "create two lists a list of unvisited"
+    },
+    {
+      "start": 56.32,
+      "end": 59.199,
+      "text": "nodes"
+    },
+    {
+      "start": 57.039,
+      "end": 61.199,
+      "text": "that contains every node in the graph"
+    },
+    {
+      "start": 59.199,
+      "end": 62.8,
+      "text": "and also visited nodes that is empty in"
+    },
+    {
+      "start": 61.199,
+      "end": 64.96,
+      "text": "the beginning"
+    },
+    {
+      "start": 62.8,
+      "end": 66.96,
+      "text": "in the second step we assign to all"
+    },
+    {
+      "start": 64.96,
+      "end": 69.439,
+      "text": "nodes a tentative distance value"
+    },
+    {
+      "start": 66.96,
+      "end": 71.119,
+      "text": "that will be changed over time so"
+    },
+    {
+      "start": 69.439,
+      "end": 72.479,
+      "text": "therefore we can use this table on the"
+    },
+    {
+      "start": 71.119,
+      "end": 74.32,
+      "text": "right which consists of"
+    },
+    {
+      "start": 72.479,
+      "end": 75.67999999999999,
+      "text": "three columns in the first column we"
+    },
+    {
+      "start": 74.32,
+      "end": 77.6,
+      "text": "have the node"
+    },
+    {
+      "start": 75.68,
+      "end": 79.36000000000001,
+      "text": "in the second column we have the current"
+    },
+    {
+      "start": 77.6,
+      "end": 82.24,
+      "text": "shortest distance from a"
+    },
+    {
+      "start": 79.36,
+      "end": 84.08,
+      "text": "to this node so in the beginning of this"
+    },
+    {
+      "start": 82.24,
+      "end": 85.119,
+      "text": "algorithm we know nothing of any"
+    },
+    {
+      "start": 84.08,
+      "end": 87.439,
+      "text": "distances to"
+    },
+    {
+      "start": 85.119,
+      "end": 89.439,
+      "text": "any other node then a so we set a to"
+    },
+    {
+      "start": 87.439,
+      "end": 91.75899999999999,
+      "text": "zero because the distance from a to"
+    },
+    {
+      "start": 89.439,
+      "end": 92.96,
+      "text": "a is zero and every other distance we"
+    },
+    {
+      "start": 91.759,
+      "end": 94.96,
+      "text": "set to infinity"
+    },
+    {
+      "start": 92.96,
+      "end": 96.079,
+      "text": "and in the last column we store the"
+    },
+    {
+      "start": 94.96,
+      "end": 98.88,
+      "text": "previous node"
+    },
+    {
+      "start": 96.079,
+      "end": 100,
+      "text": "that leads us to the shortest distance"
+    },
+    {
+      "start": 98.88,
+      "end": 101.28,
+      "text": "and this column will"
+    },
+    {
+      "start": 100,
+      "end": 103.2,
+      "text": "be empty in the beginning because"
+    },
+    {
+      "start": 101.28,
+      "end": 105.04,
+      "text": "currently we have no information about"
+    },
+    {
+      "start": 103.2,
+      "end": 107.28,
+      "text": "this"
+    },
+    {
+      "start": 105.04,
+      "end": 108.24000000000001,
+      "text": "so those are the things we need to keep"
+    },
+    {
+      "start": 107.28,
+      "end": 109.68,
+      "text": "track of and"
+    },
+    {
+      "start": 108.24,
+      "end": 112.64,
+      "text": "now we can start with the first"
+    },
+    {
+      "start": 109.68,
+      "end": 115.759,
+      "text": "iteration since we start at node a"
+    },
+    {
+      "start": 112.64,
+      "end": 118.07900000000001,
+      "text": "we start by calculating the distance to"
+    },
+    {
+      "start": 115.759,
+      "end": 120.479,
+      "text": "all unvisited neighbors of a"
+    },
+    {
+      "start": 118.079,
+      "end": 121.27999999999999,
+      "text": "the distance from a to b is 2 and the"
+    },
+    {
+      "start": 120.479,
+      "end": 124.479,
+      "text": "distance from a"
+    },
+    {
+      "start": 121.28,
+      "end": 125.43900000000001,
+      "text": "to d is 8. and now we can update our"
+    },
+    {
+      "start": 124.479,
+      "end": 128.239,
+      "text": "table on the right"
+    },
+    {
+      "start": 125.439,
+      "end": 130.959,
+      "text": "if we have found a new shorter distance"
+    },
+    {
+      "start": 128.239,
+      "end": 133.84,
+      "text": "to one of the unvisited nodes"
+    },
+    {
+      "start": 130.959,
+      "end": 136,
+      "text": "so b and d are unvisited and the current"
+    },
+    {
+      "start": 133.84,
+      "end": 138.72,
+      "text": "distance is infinity"
+    },
+    {
+      "start": 136,
+      "end": 140.48,
+      "text": "so we can update the distance from a to"
+    },
+    {
+      "start": 138.72,
+      "end": 143.2,
+      "text": "b to 2"
+    },
+    {
+      "start": 140.48,
+      "end": 144.39999999999998,
+      "text": "and store a as the previous node in our"
+    },
+    {
+      "start": 143.2,
+      "end": 147.2,
+      "text": "table"
+    },
+    {
+      "start": 144.4,
+      "end": 149.44,
+      "text": "and the same applies to the node d we"
+    },
+    {
+      "start": 147.2,
+      "end": 151.599,
+      "text": "can update the shortest distance to d"
+    },
+    {
+      "start": 149.44,
+      "end": 153.76,
+      "text": "to the value of 8 and with the previous"
+    },
+    {
+      "start": 151.599,
+      "end": 155.67999999999998,
+      "text": "node a"
+    },
+    {
+      "start": 153.76,
+      "end": 157.28,
+      "text": "and now our iteration ends here and we"
+    },
+    {
+      "start": 155.68,
+      "end": 159.92000000000002,
+      "text": "can mark a as visited"
+    },
+    {
+      "start": 157.28,
+      "end": 160.56,
+      "text": "remove it from our unvisited nodes and"
+    },
+    {
+      "start": 159.92,
+      "end": 163.2,
+      "text": "put it"
+    },
+    {
+      "start": 160.56,
+      "end": 164.8,
+      "text": "in our visited nodes list the last step"
+    },
+    {
+      "start": 163.2,
+      "end": 165.44,
+      "text": "we didn't talk about yet is to pick a"
+    },
+    {
+      "start": 164.8,
+      "end": 167.76000000000002,
+      "text": "new node"
+    },
+    {
+      "start": 165.44,
+      "end": 169.519,
+      "text": "as a current node to explore this graph"
+    },
+    {
+      "start": 167.76,
+      "end": 172.07999999999998,
+      "text": "further"
+    },
+    {
+      "start": 169.519,
+      "end": 174.239,
+      "text": "and therefore we always choose note with"
+    },
+    {
+      "start": 172.08,
+      "end": 176.08,
+      "text": "the current minimal distance in all our"
+    },
+    {
+      "start": 174.239,
+      "end": 178.31900000000002,
+      "text": "unvisited nodes"
+    },
+    {
+      "start": 176.08,
+      "end": 180.15900000000002,
+      "text": "so when you look at our table we have a"
+    },
+    {
+      "start": 178.319,
+      "end": 180.95899999999997,
+      "text": "with a distance of 0 but a is already"
+    },
+    {
+      "start": 180.159,
+      "end": 182.959,
+      "text": "visited"
+    },
+    {
+      "start": 180.959,
+      "end": 184,
+      "text": "we have b as an unvisited node with a"
+    },
+    {
+      "start": 182.959,
+      "end": 186.239,
+      "text": "distance of 2"
+    },
+    {
+      "start": 184,
+      "end": 188.159,
+      "text": "and we have d with a distance of 8 all"
+    },
+    {
+      "start": 186.239,
+      "end": 191.12,
+      "text": "the other nodes have distance infinity"
+    },
+    {
+      "start": 188.159,
+      "end": 191.35999999999999,
+      "text": "so b has the current shortest distance"
+    },
+    {
+      "start": 191.12,
+      "end": 194.4,
+      "text": "of"
+    },
+    {
+      "start": 191.36,
+      "end": 196.56,
+      "text": "all unvisited nodes this means that b"
+    },
+    {
+      "start": 194.4,
+      "end": 198,
+      "text": "becomes our current node for our node b"
+    },
+    {
+      "start": 196.56,
+      "end": 200.8,
+      "text": "we can now go back"
+    },
+    {
+      "start": 198,
+      "end": 203.28,
+      "text": "to our step 3 to calculate the distance"
+    },
+    {
+      "start": 200.8,
+      "end": 206.87900000000002,
+      "text": "of all unvisited neighbors of b"
+    },
+    {
+      "start": 203.28,
+      "end": 209.2,
+      "text": "so unvisited neighbors of b are e and d"
+    },
+    {
+      "start": 206.879,
+      "end": 210.959,
+      "text": "and the distance calculation works as"
+    },
+    {
+      "start": 209.2,
+      "end": 213.83999999999997,
+      "text": "follows"
+    },
+    {
+      "start": 210.959,
+      "end": 215.12,
+      "text": "since b has a current distance of 2 we"
+    },
+    {
+      "start": 213.84,
+      "end": 218,
+      "text": "need to add this 2"
+    },
+    {
+      "start": 215.12,
+      "end": 219.28,
+      "text": "to the weight of the edges to e and d so"
+    },
+    {
+      "start": 218,
+      "end": 222.08,
+      "text": "now let's first look"
+    },
+    {
+      "start": 219.28,
+      "end": 223.2,
+      "text": "at the node e node e will have the"
+    },
+    {
+      "start": 222.08,
+      "end": 226.72,
+      "text": "current distance"
+    },
+    {
+      "start": 223.2,
+      "end": 229.67999999999998,
+      "text": "8 from a over b and now"
+    },
+    {
+      "start": 226.72,
+      "end": 231.519,
+      "text": "we need to check if a8 is less than the"
+    },
+    {
+      "start": 229.68,
+      "end": 232.48000000000002,
+      "text": "current shortest distance that we stored"
+    },
+    {
+      "start": 231.519,
+      "end": 234,
+      "text": "in our table"
+    },
+    {
+      "start": 232.48,
+      "end": 236.319,
+      "text": "and the current shortest distance we"
+    },
+    {
+      "start": 234,
+      "end": 239.439,
+      "text": "sort in our table is infinity"
+    },
+    {
+      "start": 236.319,
+      "end": 242.159,
+      "text": "and 8 is certainly less than infinity"
+    },
+    {
+      "start": 239.439,
+      "end": 242.959,
+      "text": "so we update our shortest distance to e"
+    },
+    {
+      "start": 242.159,
+      "end": 246.319,
+      "text": "and set b"
+    },
+    {
+      "start": 242.959,
+      "end": 249.519,
+      "text": "as a previous node now let's look at"
+    },
+    {
+      "start": 246.319,
+      "end": 253.04,
+      "text": "the node d d will now have a distance of"
+    },
+    {
+      "start": 249.519,
+      "end": 255.92000000000002,
+      "text": "7 2 plus 5 from a over b"
+    },
+    {
+      "start": 253.04,
+      "end": 257.44,
+      "text": "this means we need to compare this 7 to"
+    },
+    {
+      "start": 255.92,
+      "end": 260.71999999999997,
+      "text": "our current value"
+    },
+    {
+      "start": 257.44,
+      "end": 263.6,
+      "text": "8 in the table and since 7"
+    },
+    {
+      "start": 260.72,
+      "end": 265.36,
+      "text": "is less than 8 we set the current value"
+    },
+    {
+      "start": 263.6,
+      "end": 268.88,
+      "text": "for the shortest distance to 7"
+    },
+    {
+      "start": 265.36,
+      "end": 272,
+      "text": "and we set the previous node to b"
+    },
+    {
+      "start": 268.88,
+      "end": 275.04,
+      "text": "now we are finished with b because we"
+    },
+    {
+      "start": 272,
+      "end": 277.919,
+      "text": "visited all unvisited neighbors of b"
+    },
+    {
+      "start": 275.04,
+      "end": 279.6,
+      "text": "and we can mark b itself as visited in"
+    },
+    {
+      "start": 277.919,
+      "end": 280.4,
+      "text": "the next step we choose a new current"
+    },
+    {
+      "start": 279.6,
+      "end": 282.40000000000003,
+      "text": "node from all"
+    },
+    {
+      "start": 280.4,
+      "end": 284.4,
+      "text": "unvisited nodes again and we choose the"
+    },
+    {
+      "start": 282.4,
+      "end": 286.56,
+      "text": "node with the minimal distance"
+    },
+    {
+      "start": 284.4,
+      "end": 287.75899999999996,
+      "text": "the node with the minimum distance in"
+    },
+    {
+      "start": 286.56,
+      "end": 290.8,
+      "text": "this case is d"
+    },
+    {
+      "start": 287.759,
+      "end": 292.40000000000003,
+      "text": "because it has a distance of seven we"
+    },
+    {
+      "start": 290.8,
+      "end": 294.08,
+      "text": "now calculate the distance to all"
+    },
+    {
+      "start": 292.4,
+      "end": 295.84,
+      "text": "unvisited neighbors of d"
+    },
+    {
+      "start": 294.08,
+      "end": 297.59999999999997,
+      "text": "and in this case we need to add seven to"
+    },
+    {
+      "start": 295.84,
+      "end": 299.52,
+      "text": "this distance because"
+    },
+    {
+      "start": 297.6,
+      "end": 301.03900000000004,
+      "text": "currently the shortest distance from a"
+    },
+    {
+      "start": 299.52,
+      "end": 303.12,
+      "text": "to d is seven"
+    },
+    {
+      "start": 301.039,
+      "end": 304.479,
+      "text": "when we look at our table so now we need"
+    },
+    {
+      "start": 303.12,
+      "end": 306.56,
+      "text": "to consider if we"
+    },
+    {
+      "start": 304.479,
+      "end": 308,
+      "text": "need to update the distance to e or we"
+    },
+    {
+      "start": 306.56,
+      "end": 309.36,
+      "text": "need to update the distance to f so"
+    },
+    {
+      "start": 308,
+      "end": 312.96,
+      "text": "let's start with e"
+    },
+    {
+      "start": 309.36,
+      "end": 315.36,
+      "text": "the distance from a to e over d is ten"
+    },
+    {
+      "start": 312.96,
+      "end": 316.23999999999995,
+      "text": "seven plus three but ten is not less"
+    },
+    {
+      "start": 315.36,
+      "end": 318.24,
+      "text": "than our current"
+    },
+    {
+      "start": 316.24,
+      "end": 320,
+      "text": "distance eight that we have stored in"
+    },
+    {
+      "start": 318.24,
+      "end": 321.199,
+      "text": "our table so we won't update our"
+    },
+    {
+      "start": 320,
+      "end": 323.12,
+      "text": "distance to e"
+    },
+    {
+      "start": 321.199,
+      "end": 325.36,
+      "text": "when we look at the node f on the other"
+    },
+    {
+      "start": 323.12,
+      "end": 326,
+      "text": "hand the current distance we have in our"
+    },
+    {
+      "start": 325.36,
+      "end": 329.44,
+      "text": "table is"
+    },
+    {
+      "start": 326,
+      "end": 333.12,
+      "text": "infinity but now we get a distance of 9"
+    },
+    {
+      "start": 329.44,
+      "end": 335.68,
+      "text": "from a to f over the node d so we update"
+    },
+    {
+      "start": 333.12,
+      "end": 338.88,
+      "text": "our shortest distance in the row f set"
+    },
+    {
+      "start": 335.68,
+      "end": 342,
+      "text": "it to 9 and set the previous note to d"
+    },
+    {
+      "start": 338.88,
+      "end": 343.759,
+      "text": "we can now mark d as visited and we can"
+    },
+    {
+      "start": 342,
+      "end": 345.919,
+      "text": "go on with the next note in the"
+    },
+    {
+      "start": 343.759,
+      "end": 347.91900000000004,
+      "text": "unvisited note lists with the current"
+    },
+    {
+      "start": 345.919,
+      "end": 350.15999999999997,
+      "text": "minimal distance"
+    },
+    {
+      "start": 347.919,
+      "end": 351.59999999999997,
+      "text": "and this will be e because e has a"
+    },
+    {
+      "start": 350.16,
+      "end": 355.28000000000003,
+      "text": "distance of 8 and f"
+    },
+    {
+      "start": 351.6,
+      "end": 358.639,
+      "text": "has a distance of 9 and c of infinity"
+    },
+    {
+      "start": 355.28,
+      "end": 361.67999999999995,
+      "text": "so we calculate the distance from e to c"
+    },
+    {
+      "start": 358.639,
+      "end": 362.08,
+      "text": "and e to f in this case we need to get"
+    },
+    {
+      "start": 361.68,
+      "end": 364.8,
+      "text": "at"
+    },
+    {
+      "start": 362.08,
+      "end": 367.75899999999996,
+      "text": "8 to the distance because 8 is the"
+    },
+    {
+      "start": 364.8,
+      "end": 370.24,
+      "text": "current distance from a to e"
+    },
+    {
+      "start": 367.759,
+      "end": 371.84000000000003,
+      "text": "let's start with the node c we now have"
+    },
+    {
+      "start": 370.24,
+      "end": 374.88,
+      "text": "a distance of 17"
+    },
+    {
+      "start": 371.84,
+      "end": 377.28,
+      "text": "from a to c over the node e"
+    },
+    {
+      "start": 374.88,
+      "end": 379.12,
+      "text": "and this is certainly less than infinity"
+    },
+    {
+      "start": 377.28,
+      "end": 381.52,
+      "text": "so we can update our distance to c"
+    },
+    {
+      "start": 379.12,
+      "end": 385.44,
+      "text": "in our table set the shortest distance"
+    },
+    {
+      "start": 381.52,
+      "end": 387.28,
+      "text": "to 17 and the previous note to e"
+    },
+    {
+      "start": 385.44,
+      "end": 390.639,
+      "text": "when we now look at f we see that we"
+    },
+    {
+      "start": 387.28,
+      "end": 392.96,
+      "text": "have a new distance of 9 to f"
+    },
+    {
+      "start": 390.639,
+      "end": 394.40000000000003,
+      "text": "which is exact exactly the same as our"
+    },
+    {
+      "start": 392.96,
+      "end": 397.19899999999996,
+      "text": "old distance to f"
+    },
+    {
+      "start": 394.4,
+      "end": 399.919,
+      "text": "so we don't update anything and we are"
+    },
+    {
+      "start": 397.199,
+      "end": 402.08000000000004,
+      "text": "finished with our node e"
+    },
+    {
+      "start": 399.919,
+      "end": 403.039,
+      "text": "now we have f and c left as unvisited"
+    },
+    {
+      "start": 402.08,
+      "end": 404.88,
+      "text": "nodes and"
+    },
+    {
+      "start": 403.039,
+      "end": 406.479,
+      "text": "f has a distance of 9 and c has a"
+    },
+    {
+      "start": 404.88,
+      "end": 408.479,
+      "text": "distance of 17."
+    },
+    {
+      "start": 406.479,
+      "end": 410.639,
+      "text": "we always start with the one with the"
+    },
+    {
+      "start": 408.479,
+      "end": 413.68,
+      "text": "minimal distance so we start with f"
+    },
+    {
+      "start": 410.639,
+      "end": 414.8,
+      "text": "and the only unvisited neighbor is c and"
+    },
+    {
+      "start": 413.68,
+      "end": 417.84000000000003,
+      "text": "now we see that we"
+    },
+    {
+      "start": 414.8,
+      "end": 418.16,
+      "text": "have a distance of 12 from a to c if we"
+    },
+    {
+      "start": 417.84,
+      "end": 420.479,
+      "text": "go"
+    },
+    {
+      "start": 418.16,
+      "end": 422.24,
+      "text": "over the node f so we can update the"
+    },
+    {
+      "start": 420.479,
+      "end": 425.44,
+      "text": "shortest distance to c212"
+    },
+    {
+      "start": 422.24,
+      "end": 429.44,
+      "text": "set the previous node as f and mark f"
+    },
+    {
+      "start": 425.44,
+      "end": 431.84,
+      "text": "as visited this leaves us with node c"
+    },
+    {
+      "start": 429.44,
+      "end": 432.71999999999997,
+      "text": "since c has no unvisited neighbors we're"
+    },
+    {
+      "start": 431.84,
+      "end": 434.88,
+      "text": "done here and"
+    },
+    {
+      "start": 432.72,
+      "end": 436.319,
+      "text": "we can mark c as finished and now we're"
+    },
+    {
+      "start": 434.88,
+      "end": 438.4,
+      "text": "done with the algorithm"
+    },
+    {
+      "start": 436.319,
+      "end": 440,
+      "text": "and in our table we have some important"
+    },
+    {
+      "start": 438.4,
+      "end": 442.88,
+      "text": "information about this graph"
+    },
+    {
+      "start": 440,
+      "end": 444.88,
+      "text": "we have now the shortest distance from a"
+    },
+    {
+      "start": 442.88,
+      "end": 447.919,
+      "text": "to every other node in this graph"
+    },
+    {
+      "start": 444.88,
+      "end": 449.599,
+      "text": "and we have the previous node which"
+    },
+    {
+      "start": 447.919,
+      "end": 452.15999999999997,
+      "text": "helps us to reconstruct the shortest"
+    },
+    {
+      "start": 449.599,
+      "end": 454.71999999999997,
+      "text": "path so for example if we want to"
+    },
+    {
+      "start": 452.16,
+      "end": 456.8,
+      "text": "reconstruct the path from a to c"
+    },
+    {
+      "start": 454.72,
+      "end": 458.8,
+      "text": "the first thing we see is that the"
+    },
+    {
+      "start": 456.8,
+      "end": 460.96000000000004,
+      "text": "shortest distance is 12."
+    },
+    {
+      "start": 458.8,
+      "end": 462.08,
+      "text": "to find the shortest path now we start"
+    },
+    {
+      "start": 460.96,
+      "end": 464,
+      "text": "at the node c"
+    },
+    {
+      "start": 462.08,
+      "end": 465.28,
+      "text": "look at this at its previous node which"
+    },
+    {
+      "start": 464,
+      "end": 468.72,
+      "text": "is f in the table"
+    },
+    {
+      "start": 465.28,
+      "end": 471.19899999999996,
+      "text": "so we mark this node from f to c"
+    },
+    {
+      "start": 468.72,
+      "end": 472.319,
+      "text": "and now we look at f and see that it has"
+    },
+    {
+      "start": 471.199,
+      "end": 475.52000000000004,
+      "text": "the previous node"
+    },
+    {
+      "start": 472.319,
+      "end": 478,
+      "text": "d so we marked this edge from d to f we"
+    },
+    {
+      "start": 475.52,
+      "end": 478.639,
+      "text": "now just need to look at the node d in"
+    },
+    {
+      "start": 478,
+      "end": 480.56,
+      "text": "our table"
+    },
+    {
+      "start": 478.639,
+      "end": 482.879,
+      "text": "we see that it has the previous node b"
+    },
+    {
+      "start": 480.56,
+      "end": 485.199,
+      "text": "so we mark the edge from b to d"
+    },
+    {
+      "start": 482.879,
+      "end": 486.8,
+      "text": "and when we look at the node b in our"
+    },
+    {
+      "start": 485.199,
+      "end": 487.759,
+      "text": "table we see that it has the previous"
+    },
+    {
+      "start": 486.8,
+      "end": 489.91900000000004,
+      "text": "node a"
+    },
+    {
+      "start": 487.759,
+      "end": 491.12,
+      "text": "and now we have found a connection from"
+    },
+    {
+      "start": 489.919,
+      "end": 493.28,
+      "text": "a to c"
+    },
+    {
+      "start": 491.12,
+      "end": 494.96,
+      "text": "that has the length 12 and is the"
+    },
+    {
+      "start": 493.28,
+      "end": 496.31899999999996,
+      "text": "shortest path"
+    },
+    {
+      "start": 494.96,
+      "end": 498.08,
+      "text": "i hope this video helped you to"
+    },
+    {
+      "start": 496.319,
+      "end": 500.72,
+      "text": "understand the dijkstra algorithm"
+    },
+    {
+      "start": 498.08,
+      "end": 502.15999999999997,
+      "text": "if so please leave a like and subscribe"
+    },
+    {
+      "start": 500.72,
+      "end": 505.44000000000005,
+      "text": "for more computer science and"
+    },
+    {
+      "start": 502.16,
+      "end": 505.44,
+      "text": "programming videos"
+    }
+  ],
+  "wordCount": 1540,
+  "duration": 505.44
+}

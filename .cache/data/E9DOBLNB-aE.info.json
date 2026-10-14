@@ -1,0 +1,38 @@
+{
+  "videoId": "E9DOBLNB-aE",
+  "title": "Lec-58: Introduction to AVL Tree in Data Structure with Examples | All Imp Points of AVL",
+  "description": "🔹 Gate Smashers Shorts: \n     Watch quick concepts & short videos here:\n      https://www.youtube.com/@GSetgoofficial\n\n🔹 Subscribe for more shorts and motivational content:  \n      https://www.youtube.com/@varunainashots\n\n0:00 - Introduction\n0:56 -Order for data insertion in binary tree\n3:11 -Problem in Binary Search Tree\n4:47 -Balanced Binary Search Tree\n6:37 -Balanced factor \n\nAVL tree is a self-balanced binary search tree. That means, an AVL tree is a binary search tree but it is a balanced tree. A binary tree is said to be balanced, if the difference between the heights of left and right subtrees of every node in the tree is either -1, 0 or +1.\n\n►Data Structure (Complete Playlist):\nhttps://www.youtube.com/playlist?list=PLxCzCOWd7aiEwaANNt3OqJPVIxwp2ebiT\n\nOther subject-wise playlist Links:\n--------------------------------------------------------------------------------------------------------------------------------------\n► Operating System : \nhttps://www.youtube.com/playlist?list=PLxCzCOWd7aiGz9donHRrE9I3Mwn6XdP8p\n►Database Management System:\nhttps://www.youtube.com/playlist?list=PLxCzCOWd7aiFAN6I8CuViBuCdJgiOkT2Y\n► Theory of Computation\nhttps://www.youtube.com/playlist?list=PLxCzCOWd7aiFM9Lj5G9G_76adtyb4ef7i\n►Artificial Intelligence:\nhttps://www.youtube.com/playlist?list=PLxCzCOWd7aiHGhOHV-nwb0HR5US5GFKFI\n►Computer Networks (Complete Playlist):\nhttps://www.youtube.com/playlist?list=PLxCzCOWd7aiGFBD2-2joCpWOLUrDLvVV_\n►Computer Architecture (Complete Playlist):\nhttps://www.youtube.com/playlist?list=PLxCzCOWd7aiHMonh3G6QNKq53C6oNXGrX\n►Structured Query Language (SQL):\nhttps://www.youtube.com/playlist?list=PLxCzCOWd7aiHqU4HKL7-SITyuSIcD93id \n►Discrete Mathematics:\nhttps://www.youtube.com/playlist?list=PLxCzCOWd7aiH2wwES9vPWsEL6ipTaUSl3\n►Compiler Design:\nhttps://www.youtube.com/playlist?list=PLxCzCOWd7aiEKtKSIHYusizkESC42diyc\n►Number System:\nhttps://www.youtube.com/playlist?list=PLxCzCOWd7aiFOet6KEEqDff1aXEGLdUzn\n►Cloud Computing & BIG Data:\nhttps://www.youtube.com",
+  "channel": "Gate Smashers",
+  "duration": 593,
+  "thumbnail": "https://i.ytimg.com/vi/E9DOBLNB-aE/maxresdefault.jpg",
+  "uploadDate": "20200207",
+  "viewCount": 1687647,
+  "isLive": false,
+  "language": "en",
+  "availableSubtitles": [
+    "en"
+  ],
+  "availableAutoCaptions": [
+    "ab",
+    "aa",
+    "af",
+    "ak",
+    "sq",
+    "am",
+    "ar",
+    "hy",
+    "as",
+    "ay",
+    "az",
+    "bn",
+    "ba",
+    "eu",
+    "be",
+    "bho",
+    "bs",
+    "br",
+    "bg",
+    "my"
+  ],
+  "webpageUrl": "https://www.youtube.com/watch?v=E9DOBLNB-aE"
+}

@@ -1,0 +1,46 @@
+{
+  "version": 2,
+  "understanding": {
+    "domain": "ui",
+    "summary": "A guide on using iPhone hardware and software settings to achieve professional video quality, covering composition, lighting, and audio.",
+    "keyConcepts": [
+      "Image Stabilization",
+      "Lighting",
+      "Lens Selection",
+      "Rule of Thirds",
+      "Exposure Locking",
+      "External Audio Capture",
+      "Cinematic Mode",
+      "File Transfer"
+    ],
+    "expectedVisuals": [
+      "Comparison of selfie vs. rear camera quality",
+      "iPhone settings menu for enabling the grid",
+      "The 3x3 grid overlay on a subject",
+      "The focus box and sun slider on the camera UI",
+      "The exposure dial/caret icon",
+      "A second iPhone on a broomstick",
+      "The background blur effect of Cinematic mode"
+    ],
+    "glossary": [
+      {
+        "term": "HDR",
+        "say": "H-D-R"
+      },
+      {
+        "term": "Airplay",
+        "say": "Air-play"
+      },
+      {
+        "term": "1x",
+        "say": "one-ex"
+      },
+      {
+        "term": "Wistia",
+        "say": "Wis-tee-ah"
+      }
+    ],
+    "guidance": "Prioritize describing the exact location of UI elements and the visual contrast between different camera modes and lenses.",
+    "confidence": 1
+  }
+}

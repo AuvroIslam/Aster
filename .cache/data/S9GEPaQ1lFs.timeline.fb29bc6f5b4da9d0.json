@@ -1,0 +1,228 @@
+{
+  "videoId": "S9GEPaQ1lFs",
+  "title": "2.2 The Web and HTTP (part 1)",
+  "duration": 1099,
+  "model": "gemma-4-31b-it",
+  "promptVersion": 4,
+  "generatedAt": "2026-08-14T05:54:10.030Z",
+  "settings": {
+    "minGapSeconds": 1.2,
+    "minSpacingSeconds": 8,
+    "forcedCandidateInterval": 45,
+    "maxCandidates": 60,
+    "confidenceHigh": 0.85,
+    "confidenceCritical": 0.6
+  },
+  "language": {
+    "code": "en",
+    "name": "English",
+    "native": "English",
+    "isEnglish": true
+  },
+  "understanding": {
+    "domain": "science",
+    "summary": "The learner will understand how HTTP facilitates communication between clients and servers, the difference between persistent and non-persistent connections, the structure of HTTP request and response messages, and how cookies enable state management in a stateless protocol.",
+    "keyConcepts": [
+      "Client-Server Model",
+      "HTTP (Hypertext Transfer Protocol)",
+      "Persistent vs. Non-persistent Connections",
+      "Round Trip Time (RTT)",
+      "HTTP Request and Response Messages",
+      "Statelessness",
+      "Cookies"
+    ],
+    "expectedVisuals": [
+      "Animation of a PC and iPhone making requests to a web server",
+      "Sequence diagrams showing the TCP handshake and HTTP request/response flow",
+      "Timeline comparison of RTTs for non-persistent vs. persistent connections",
+      "Textual examples of HTTP request messages showing methods and headers",
+      "Textual examples of HTTP response messages showing status codes and headers",
+      "Diagram of the cookie exchange process between a browser and a server database"
+    ],
+    "glossary": [
+      {
+        "term": "HTTP",
+        "say": "H-T-T-P"
+      },
+      {
+        "term": "URL",
+        "say": "U-R-L"
+      },
+      {
+        "term": "TCP",
+        "say": "T-C-P"
+      },
+      {
+        "term": "RTT",
+        "say": "R-T-T"
+      },
+      {
+        "term": "RFC 7230",
+        "say": "R-F-C seven two thirty"
+      },
+      {
+        "term": "GDPR",
+        "say": "G-D-P-R"
+      },
+      {
+        "term": "HTML",
+        "say": "H-T-M-L"
+      }
+    ],
+    "guidance": "Focus on the timing and sequence of the connection diagrams and the specific text fields in the HTTP message examples, leaving the conceptual explanations to the narration.",
+    "confidence": 1
+  },
+  "descriptions": [
+    {
+      "time": 190.72,
+      "description": "H-T-T-P overview continued. Under 'H-T-T-P uses T-C-P', the steps are: client initiates T-C-P connection, creating a socket to server port 80; server accepts T-C-P connection; H-T-T-P messages are exchanged between browser and web server; and T-C-P connection is closed. Under 'H-T-T-P is stateless', it states the server maintains no information about past client requests.",
+      "mode": "explain",
+      "visualType": "text",
+      "confidence": 1,
+      "requiresPause": true,
+      "gapDuration": 0,
+      "gapEnd": 190.72,
+      "tier": "high"
+    },
+    {
+      "time": 280.72,
+      "description": "A comparison of two H-T-T-P connection types. Non-persistent H-T-T-P involves three steps: first, T-C-P connection opened; second, at most one object sent over T-C-P connection; third, T-C-P connection closed. Downloading multiple objects requires multiple connections. Persistent H-T-T-P involves opening a T-C-P connection to a server, sending multiple objects over a single T-C-P connection between client and server, and then closing the T-C-P connection.",
+      "mode": "explain",
+      "visualType": "text",
+      "confidence": 1,
+      "requiresPause": true,
+      "gapDuration": 0,
+      "gapEnd": 280.72,
+      "tier": "high"
+    },
+    {
+      "time": 325.72,
+      "description": "The example U-R-L contains text and references to 10 jpeg images.",
+      "mode": "brief",
+      "visualType": "diagram",
+      "confidence": 0.9,
+      "requiresPause": true,
+      "gapDuration": 0,
+      "gapEnd": 325.72,
+      "tier": "high"
+    },
+    {
+      "time": 415.72,
+      "description": "A sequence diagram shows a client on the left and a server on the right, with time flowing downwards. The first round trip, labeled \"initiate T-C-P connection,\" takes one R-T-T. A second round trip, labeled \"request file,\" takes another R-T-T. Finally, a thick blue diagonal bar from the server to the client represents the \"time to transmit file,\" ending when the \"file received\" label is reached.",
+      "mode": "explain",
+      "visualType": "diagram",
+      "confidence": 0.9,
+      "requiresPause": true,
+      "gapDuration": 0,
+      "gapEnd": 415.72,
+      "tier": "high"
+    },
+    {
+      "time": 460.72,
+      "description": "Additional issue listed: OS overhead for each T-C-P connection.",
+      "mode": "brief",
+      "visualType": "text",
+      "confidence": 0.9,
+      "requiresPause": true,
+      "gapDuration": 0,
+      "gapEnd": 460.72,
+      "tier": "high"
+    },
+    {
+      "time": 595.72,
+      "description": "The empty line is represented by backslash r backslash n, circled in red.",
+      "mode": "brief",
+      "visualType": "text",
+      "confidence": 1,
+      "requiresPause": true,
+      "gapDuration": 0,
+      "gapEnd": 595.72,
+      "tier": "high"
+    },
+    {
+      "time": 640.72,
+      "description": "A diagram of an H-T-T-P request message consists of three parts. The request line contains the method, a space, the U-R-L, another space, the version, and carriage return line feed characters. Below are header lines, each with a header field name, a value, and carriage return line feed characters. The message ends with a body section. For the G-E-T method, an example U-R-L is shown: www dot somesite dot com slash animalsearch question mark monkeys ampersand banana.",
+      "mode": "explain",
+      "visualType": "diagram",
+      "confidence": 0.95,
+      "requiresPause": true,
+      "gapDuration": 0,
+      "gapEnd": 640.72,
+      "tier": "high"
+    },
+    {
+      "time": 775.72,
+      "description": "H-T-T-P response status codes. The status code appears in the first line of the server-to-client response message. Sample codes include: 200 OK, meaning the request succeeded and the requested object is later in the message; 301 Moved Permanently, meaning the requested object moved and the new location is specified in the Location field; 400 Bad Request, meaning the request message was not understood by the server; 404 Not Found, meaning the requested document was not found on this server; and 505 H-T-T-P Version Not Supported.",
+      "mode": "explain",
+      "visualType": "text",
+      "confidence": 1,
+      "requiresPause": true,
+      "gapDuration": 0,
+      "gapEnd": 775.72,
+      "tier": "high"
+    },
+    {
+      "time": 865.72,
+      "description": "Maintaining user/server state: cookies. Web sites and client browser use cookies to maintain some state between transactions. There are four components: one, cookie header line of H-T-T-P response message; two, cookie header line in next H-T-T-P request message; three, cookie file kept on user's host, managed by user's browser; and four, back-end database at Web site.",
+      "mode": "explain",
+      "visualType": "text",
+      "confidence": 1,
+      "requiresPause": true,
+      "gapDuration": 0,
+      "gapEnd": 865.72,
+      "tier": "high"
+    },
+    {
+      "time": 910.72,
+      "description": "A sequence diagram shows a client on the left, a server in the center, and a backend database on the right. The client sends a 'usual H-T-T-P request msg' to the server. The server creates 'ID 1678 for user' and sends a 'create entry' to the backend database. The server then sends a 'usual H-T-T-P response' to the client; a red arrow points to the line 'set-cookie: 1678' inside this response.",
+      "mode": "explain",
+      "visualType": "diagram",
+      "confidence": 0.95,
+      "requiresPause": true,
+      "gapDuration": 0,
+      "gapEnd": 910.72,
+      "tier": "high"
+    },
+    {
+      "time": 955.72,
+      "description": "A sequence diagram shows a client on the left, a server in the center, and a backend database on the right, with time flowing downwards. First, the client sends a request, and the server responds with 'set-cookie: 1678' after creating a database entry. The client stores this cookie and includes 'cookie: 1678' in its next request, allowing the server to access the database and perform a 'cookie-specific action'. Finally, one week later, the client sends another request with 'cookie: 1678', triggering another 'cookie-specific action' from the server.",
+      "mode": "explain",
+      "visualType": "diagram",
+      "confidence": 1,
+      "requiresPause": true,
+      "gapDuration": 0,
+      "gapEnd": 955.72,
+      "tier": "high"
+    },
+    {
+      "time": 1000.72,
+      "description": "A section titled 'Challenge: How to keep state?' lists two options. First, 'at protocol endpoints: maintain state at sender/receiver over multiple transactions'. Second, 'in messages: cookies in H-T-T-P messages carry state'.",
+      "mode": "explain",
+      "visualType": "text",
+      "confidence": 0.9,
+      "requiresPause": true,
+      "gapDuration": 0,
+      "gapEnd": 1000.72,
+      "tier": "high"
+    }
+  ],
+  "stats": {
+    "candidates": 25,
+    "naturalPauseCandidates": 2,
+    "forcedCandidates": 23,
+    "accepted": 12,
+    "rejected": 13,
+    "explanations": 9,
+    "duplicatesSuppressed": 0,
+    "byTier": {
+      "high": 12
+    },
+    "rejectedByTier": {
+      "not_needed": 13
+    },
+    "transcriptCues": 515,
+    "automaticCaptions": false,
+    "domain": "science"
+  },
+  "cached": false
+}

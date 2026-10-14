@@ -1,0 +1,156 @@
+{
+  "videoId": "__hAtkj05Ms",
+  "title": "অধ্যায় ৮ - পর্যায়বৃত্ত গতি: পর্যাবৃত্তিক গতি ও স্পন্দন গতি",
+  "duration": 802,
+  "model": "gemini-3.6-flash",
+  "promptVersion": 4,
+  "generatedAt": "2026-09-21T11:15:08.641Z",
+  "settings": {
+    "minGapSeconds": 1.2,
+    "minSpacingSeconds": 8,
+    "forcedCandidateInterval": 45,
+    "maxCandidates": 60,
+    "confidenceHigh": 0.85,
+    "confidenceCritical": 0.6
+  },
+  "language": {
+    "code": "bn",
+    "name": "Bangla",
+    "native": "বাংলা",
+    "isEnglish": false
+  },
+  "understanding": {
+    "domain": "science",
+    "summary": "The learner will understand the definitions of periodic and oscillatory motion, the specific criteria that distinguish them (time interval and direction), and how to identify them in real-world examples.",
+    "keyConcepts": [
+      "Periodic Motion",
+      "Period",
+      "Oscillatory Motion",
+      "To-and-Fro Motion",
+      "Simple Harmonic Motion (SHM)",
+      "Damped Harmonic Motion"
+    ],
+    "expectedVisuals": [
+      "A flow chart showing the classification of motion from periodic to oscillatory to SHM/Damped",
+      "Animation of a blue ball orbiting a red ball with a marker/box to illustrate periodicity",
+      "Visuals of clock hands, planetary orbits, and electrons orbiting a nucleus",
+      "Animation of a simple pendulum swinging to demonstrate to-and-fro motion",
+      "A cross-section diagram of a beating heart",
+      "Footage of open-heart surgery showing the physical beating of the heart"
+    ],
+    "glossary": [
+      {
+        "term": "SHM",
+        "say": "S-H-M"
+      },
+      {
+        "term": "HSC",
+        "say": "H-S-C"
+      },
+      {
+        "term": "to and fro",
+        "say": "to and fro"
+      }
+    ],
+    "guidance": "Prioritize describing the direction of movement and the crossing of the 'marker' or 'box' as these are the primary visual proofs used to explain the physics concepts.",
+    "confidence": 1
+  },
+  "descriptions": [
+    {
+      "time": 47.96,
+      "description": "স্ক্রিনে 'গতির প্রকারভেদ' শিরোনামে একটি ফ্লোচার্ট দেখানো হয়েছে। 'গতি' থেকে দুটি শাখা বেরিয়েছে: 'পর্যাবৃত্তিক গতি' এবং 'পর্যাবৃত্তিক নয় এরূপ'। 'পর্যাবৃত্তিক গতি' আবার দুটি শাখায় বিভক্ত: 'স্পন্দন' এবং 'স্পন্দন নয় এরূপ'। সবশেষে 'স্পন্দন' বিভক্ত হয়েছে 'S-H-M (সরল ছন্দিত স্পন্দন)' এবং 'D-H-M (দমিত স্পন্দন)'—এই দুই ভাগে।",
+      "mode": "explain",
+      "visualType": "diagram",
+      "confidence": 0.95,
+      "requiresPause": true,
+      "gapDuration": 0,
+      "gapEnd": 47.96,
+      "tier": "high"
+    },
+    {
+      "time": 92.96,
+      "description": "পর্দায় শর্ত ১: নির্দিষ্ট সময় পর পর, শর্ত ২: একই দিক হতে পুনরাবৃত্তি।",
+      "mode": "brief",
+      "visualType": "text",
+      "confidence": 0.85,
+      "requiresPause": true,
+      "gapDuration": 0,
+      "gapEnd": 92.96,
+      "tier": "high"
+    },
+    {
+      "time": 317.96,
+      "description": "স্ক্রিনে তিনটি ছবি আছে। বামে একটি ঘড়ির ছবি, যার নিচে একটি দোলনা ঝুলছে। ঘড়ির কাটাগুলো স্পষ্ট, এবং একটি লাল বক্স বা মার্কার ঘড়ির ডায়ালের উপরে আছে। ডানদিকে উপরে একটি সূর্যের চারপাশে নীল বলের কক্ষপথের অর্ধবৃত্তাকার চিত্র, যেখানে বলটি একটি নির্দিষ্ট পয়েন্ট অতিক্রম করছে। ডানদিকে নিচে একটি পারমাণবিক কক্ষপথের চিত্র, যেখানে ইলেকট্রনগুলি কেন্দ্রীয় নিউক্লিয়াসের চারপাশে নির্দিষ্ট পথ ধরে ঘুরছে। এই তিনটি ছবি পর্যাবৃত্তিক গতির উদাহরণ হিসেবে দেখানো হয়েছে।",
+      "mode": "explain",
+      "visualType": "diagram",
+      "confidence": 0.95,
+      "requiresPause": true,
+      "gapDuration": 0,
+      "gapEnd": 317.96,
+      "tier": "high"
+    },
+    {
+      "time": 362.96,
+      "description": "স্ক্রিনে 'EXAMPLES OF PERIODIC MOTION' শিরোনামে তিনটি উদাহরণ দেখানো হয়েছে: একটি পেন্ডুলাম ঘড়ি, সূর্যের চারপাশে পৃথিবীর আবর্তন, এবং নিউক্লিয়াসের চারপাশে ইলেকট্রনের ঘূর্ণন।",
+      "mode": "explain",
+      "visualType": "diagram",
+      "confidence": 0.95,
+      "requiresPause": true,
+      "gapDuration": 0,
+      "gapEnd": 362.96,
+      "tier": "high"
+    },
+    {
+      "time": 452.96,
+      "description": "স্ক্রিনে স্পন্দন গতির সংজ্ঞায় 'পর্যাবৃত্ত গতি' লেখাটি লাল বৃত্তে চিহ্নিত করা।",
+      "mode": "brief",
+      "visualType": "text",
+      "confidence": 0.9,
+      "requiresPause": true,
+      "gapDuration": 0,
+      "gapEnd": 452.96,
+      "tier": "high"
+    },
+    {
+      "time": 497.96,
+      "description": "স্ক্রিনে লেখা: 'স্পন্দন গতি (OSCILLATION)'—'যে সকল পর্যাবৃত্ত গতি TO & FRO (এদিক-ওদিক) condition মেনে চলে'। সংজ্ঞায় 'পর্যাবৃত্ত গতি' কথাটি লাল গোল দাগে ঘেরা। নিচে একটি অনুভূমিক রেখার মাঝে একটি সবুজ বক্স একে ডানে-বামে গতির দিক বোঝাতে লাল তীরচিহ্ন আঁকা হয়েছে।",
+      "mode": "explain",
+      "visualType": "text",
+      "confidence": 0.95,
+      "requiresPause": true,
+      "gapDuration": 0,
+      "gapEnd": 497.96,
+      "tier": "high"
+    },
+    {
+      "time": 542.96,
+      "description": "স্ক্রিনে 'পর্যাবৃত্ত গতি' গোল চিহ্নিত এবং নিচে ডানে-বামে তীরচিহ্ন আঁকা।",
+      "mode": "brief",
+      "visualType": "text",
+      "confidence": 0.85,
+      "requiresPause": true,
+      "gapDuration": 0,
+      "gapEnd": 542.96,
+      "tier": "high"
+    }
+  ],
+  "stats": {
+    "candidates": 17,
+    "naturalPauseCandidates": 0,
+    "forcedCandidates": 17,
+    "accepted": 7,
+    "rejected": 10,
+    "explanations": 4,
+    "duplicatesSuppressed": 0,
+    "byTier": {
+      "high": 7
+    },
+    "rejectedByTier": {
+      "not_needed": 10
+    },
+    "transcriptCues": 328,
+    "automaticCaptions": false,
+    "domain": "science"
+  },
+  "cached": false
+}

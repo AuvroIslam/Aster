@@ -1,0 +1,149 @@
+{
+  "videoId": "mtvbVLK5xDQ",
+  "title": "Binary Search Trees (BST) Explained in Animated Demo",
+  "duration": 362,
+  "model": "gemini-3.6-flash",
+  "promptVersion": 4,
+  "generatedAt": "2026-09-21T11:25:28.734Z",
+  "settings": {
+    "minGapSeconds": 1.2,
+    "minSpacingSeconds": 8,
+    "forcedCandidateInterval": 45,
+    "maxCandidates": 60,
+    "confidenceHigh": 0.85,
+    "confidenceCritical": 0.6
+  },
+  "language": {
+    "code": "en",
+    "name": "English",
+    "native": "English",
+    "isEnglish": true
+  },
+  "understanding": {
+    "domain": "science",
+    "summary": "The learner will understand the structural properties of Binary Search Trees and the algorithmic steps for inserting, finding, and deleting nodes.",
+    "keyConcepts": [
+      "Binary Tree Anatomy",
+      "BST Ordering Property",
+      "Node Insertion",
+      "Node Search",
+      "Node Deletion Cases",
+      "Time Complexity (Big O)"
+    ],
+    "expectedVisuals": [
+      "A node-and-edge tree diagram with numerical values",
+      "Highlighted paths during search and insertion operations",
+      "Animation of node 12 being placed as a leaf",
+      "Visual restructuring of edges during the three deletion cases",
+      "A balanced tree diagram illustrating height (H)"
+    ],
+    "glossary": [
+      {
+        "term": "Big O of H",
+        "say": "Big Oh of H"
+      },
+      {
+        "term": "BST",
+        "say": "B-S-T"
+      }
+    ],
+    "guidance": "Focus on the spatial movement of nodes and the specific restructuring of edges during deletion, as the narration explains the logic but the visuals show the physical change.",
+    "confidence": 1
+  },
+  "descriptions": [
+    {
+      "time": 50.32,
+      "description": "A triangle highlights the subtree under node 8, which is the right subtree of node 5, containing nodes 8, 6, and 9.",
+      "mode": "brief",
+      "visualType": "diagram",
+      "confidence": 0.95,
+      "requiresPause": true,
+      "gapDuration": 0,
+      "gapEnd": 50.32,
+      "tier": "high"
+    },
+    {
+      "time": 95.32,
+      "description": "A binary search tree diagram shows nodes connected by edges. The root node is 15. To its left is node 8, which has children 5 and 11. Node 5 further branches to 2 and 6. Node 11 has a right child 13. To the right of 15 is node 24, which has children 19 and 28. Node 19 has a left child 25. The node 19 is highlighted with a translucent blue triangle behind it, emphasizing its position in the tree. The diagram visually supports the narration about each node being greater than every node in its left subtree.",
+      "mode": "explain",
+      "visualType": "diagram",
+      "confidence": 0.95,
+      "requiresPause": true,
+      "gapDuration": 0,
+      "gapEnd": 95.32,
+      "tier": "high"
+    },
+    {
+      "time": 140.32,
+      "description": "A binary search tree diagram is shown with nodes labeled 15 at the root, branching left to 8 and right to 24. The left subtree of 8 includes nodes 5 with children 2 and 6, and 11 with child 13. The right subtree of 24 includes nodes 19 and 28, with 28 having a child 25. The node 12 is highlighted separately in black at the top left, with a red comparison text '12 less than 15 ?' next to the root node 15, indicating the start of the insertion process. On the left side, bullet points read: 'BST Insert', 'Start at root', and 'Always insert as a leaf.' This visual sets up the step-by-step insertion path for node 12 starting at the root 15.",
+      "mode": "explain",
+      "visualType": "diagram",
+      "confidence": 0.95,
+      "requiresPause": true,
+      "gapDuration": 0,
+      "gapEnd": 140.32,
+      "tier": "high"
+    },
+    {
+      "time": 185.32,
+      "description": "The edge from node 15 to node 24 is highlighted in red, showing the path taken after comparing 19 with 15 and deciding to go right.",
+      "mode": "brief",
+      "visualType": "diagram",
+      "confidence": 0.95,
+      "requiresPause": true,
+      "gapDuration": 0,
+      "gapEnd": 185.32,
+      "tier": "high"
+    },
+    {
+      "time": 230.32,
+      "description": "A binary search tree diagram shows nodes connected by edges. The root node is 15. To its left is node 8, which has children 5 and 11. Node 5 has children 2 and 6. Node 11 has a right child 13, which itself has a left child 12. To the right of 15 is node 24, which has children 19 and 28. Node 19 has a left child 25. Nodes 11, 13, and 28 are highlighted in black, indicating they each have exactly one child, as the narration states. This setup visually supports the explanation of deleting nodes with one child by showing their positions and connections in the tree.",
+      "mode": "explain",
+      "visualType": "diagram",
+      "confidence": 0.95,
+      "requiresPause": true,
+      "gapDuration": 0,
+      "gapEnd": 230.32,
+      "tier": "high"
+    },
+    {
+      "time": 275.32,
+      "description": "A binary search tree diagram shows the root node 15 at the top. To the left of 15 is node 8, which has children 5 and 13. Node 5 has children 2 and 6, and node 13 has a left child 12. To the right of 15 is node 24, which has two children: 19 on the left and 28 on the right. Node 28 has a left child 25. The node 24 is highlighted in black at the top left with the text 'BST Delete' and bullet points '2 children' and 'Find the next higher node' on the left side. This diagram visually supports the explanation of deleting node 24, which has two children, by finding its next higher node in the right subtree, specifically moving to node 28 and then down to its leftmost child 25.",
+      "mode": "explain",
+      "visualType": "diagram",
+      "confidence": 0.95,
+      "requiresPause": true,
+      "gapDuration": 0,
+      "gapEnd": 275.32,
+      "tier": "high"
+    },
+    {
+      "time": 320.32,
+      "description": "A binary search tree diagram shows the root node 15 at the top. To the left of 15 is node 8, which has children 2 and 6. Node 6 has children 6 and 7, with the left child 6 highlighted in black. To the right of 15 is node 25, which has children 19 and 28. The text on the left reads: 'B-S-T Delete', bullet point '2 children', and instructions: 'Find the next higher node, change 4 to 6, then delete node 6.' This illustrates the deletion process where node 4 is replaced by node 6, and then node 6 is deleted, showing the restructuring of the tree.",
+      "mode": "explain",
+      "visualType": "diagram",
+      "confidence": 0.95,
+      "requiresPause": true,
+      "gapDuration": 0,
+      "gapEnd": 320.32,
+      "tier": "high"
+    }
+  ],
+  "stats": {
+    "candidates": 7,
+    "naturalPauseCandidates": 0,
+    "forcedCandidates": 7,
+    "accepted": 7,
+    "rejected": 0,
+    "explanations": 5,
+    "duplicatesSuppressed": 0,
+    "byTier": {
+      "high": 7
+    },
+    "rejectedByTier": {},
+    "transcriptCues": 126,
+    "automaticCaptions": false,
+    "domain": "science"
+  },
+  "cached": false
+}

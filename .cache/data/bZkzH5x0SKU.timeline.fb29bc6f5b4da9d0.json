@@ -1,0 +1,104 @@
+{
+  "videoId": "bZkzH5x0SKU",
+  "title": "Dijkstras Shortest Path Algorithm Explained | With Example | Graph Theory",
+  "duration": 504,
+  "model": "gemma-4-31b-it",
+  "promptVersion": 4,
+  "generatedAt": "2026-08-14T05:58:37.399Z",
+  "settings": {
+    "minGapSeconds": 1.2,
+    "minSpacingSeconds": 8,
+    "forcedCandidateInterval": 45,
+    "maxCandidates": 60,
+    "confidenceHigh": 0.85,
+    "confidenceCritical": 0.6
+  },
+  "language": {
+    "code": "en",
+    "name": "English",
+    "native": "English",
+    "isEnglish": true
+  },
+  "understanding": {
+    "domain": "science",
+    "summary": "Understand the step-by-step execution of Dijkstra's algorithm to find the shortest path from a starting node to all other nodes in a weighted graph.",
+    "keyConcepts": [
+      "Weighted Graph",
+      "Nodes and Edges",
+      "Shortest Path",
+      "Tentative Distance",
+      "Visited vs. Unvisited Nodes",
+      "Path Reconstruction"
+    ],
+    "expectedVisuals": [
+      "A weighted graph diagram with nodes A through F and labeled edges",
+      "A three-column table tracking Node, Current Shortest Distance, and Previous Node",
+      "Visual highlighting of the current node being explored",
+      "Real-time updates of distance values and previous nodes in the table",
+      "Visual tracing of the final shortest path from node A to node C"
+    ],
+    "glossary": [
+      {
+        "term": "Dijkstra's",
+        "say": "Dike-stra's"
+      }
+    ],
+    "guidance": "Focus on the synchronization between the distance table updates and the highlighting of edges on the graph, as the narration explains the logic while the visuals provide the specific data.",
+    "confidence": 1
+  },
+  "descriptions": [
+    {
+      "time": 45.24,
+      "description": "A weighted graph with nodes A through F. Node A is green, and the others are blue. Edges and their weights are: A to B is 2, A to D is 8, B to E is 6, B to D is 5, D to E is 3, D to F is 2, E to F is 1, E to C is 9, and F to C is 3.",
+      "mode": "explain",
+      "visualType": "graph",
+      "confidence": 1,
+      "requiresPause": true,
+      "gapDuration": 0,
+      "gapEnd": 45.24,
+      "tier": "high"
+    },
+    {
+      "time": 270.24,
+      "description": "The table shows node D with a shortest distance of 7 and previous node B, and node E with a shortest distance of 8 and previous node B. Nodes C and F have a distance of infinity. Visited nodes are A and B; unvisited nodes are C, D, E, and F.",
+      "mode": "explain",
+      "visualType": "diagram",
+      "confidence": 0.95,
+      "requiresPause": true,
+      "gapDuration": 0,
+      "gapEnd": 270.24,
+      "tier": "high"
+    },
+    {
+      "time": 495.24,
+      "description": "The shortest path from A to C is highlighted in red, following the sequence A to B, B to D, D to F, and F to C. The table lists the final shortest distances: A is 0, B is 2, C is 12, D is 7, E is 8, and F is 9. The previous nodes are: B's is A, C's is F, D's is B, E's is B, and F's is D.",
+      "mode": "explain",
+      "visualType": "graph",
+      "confidence": 1,
+      "requiresPause": true,
+      "gapDuration": 0,
+      "gapEnd": 495.24,
+      "tier": "high"
+    }
+  ],
+  "stats": {
+    "candidates": 11,
+    "naturalPauseCandidates": 0,
+    "forcedCandidates": 11,
+    "accepted": 3,
+    "rejected": 8,
+    "explanations": 3,
+    "duplicatesSuppressed": 2,
+    "byTier": {
+      "high": 3
+    },
+    "rejectedByTier": {
+      "duplicate": 2,
+      "not_needed": 6
+    },
+    "transcriptCues": 242,
+    "automaticCaptions": false,
+    "domain": "science"
+  },
+  "cached": false
+}

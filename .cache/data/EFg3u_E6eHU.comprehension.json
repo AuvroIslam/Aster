@@ -1,0 +1,31 @@
+{
+  "version": 2,
+  "understanding": {
+    "domain": "science",
+    "summary": "The learner will understand how Dijkstra's algorithm finds the shortest path between nodes in a weighted graph by iteratively updating distance estimates and exploring the closest unexplored vertex.",
+    "keyConcepts": [
+      "Weighted Graph",
+      "Vertices and Edges",
+      "Shortest Path",
+      "Distance Estimates",
+      "Explored vs Unexplored",
+      "Priority Queue",
+      "Path Reconstruction"
+    ],
+    "expectedVisuals": [
+      "A network graph of towns (A-G) connected by weighted edges",
+      "Numerical distance labels updating next to each town",
+      "Color-coding to distinguish explored from unexplored towns",
+      "Arrows indicating the current path being evaluated",
+      "A final highlighted shortest path from town A to town B"
+    ],
+    "glossary": [
+      {
+        "term": "Dijkstra's",
+        "say": "Dike-stra's"
+      }
+    ],
+    "guidance": "Focus on the changing numerical labels and the visual state of the nodes (explored vs. unexplored), as these track the algorithm's progress more precisely than the narration alone.",
+    "confidence": 1
+  }
+}

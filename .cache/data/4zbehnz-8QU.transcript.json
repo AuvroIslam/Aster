@@ -1,0 +1,1820 @@
+{
+  "videoId": "4zbehnz-8QU",
+  "source": "json3",
+  "automatic": false,
+  "language": "en",
+  "cues": [
+    {
+      "start": 0.08,
+      "end": 3.6,
+      "text": "in this video we are going to have a"
+    },
+    {
+      "start": 1.52,
+      "end": 4,
+      "text": "look at the rich library and how we can"
+    },
+    {
+      "start": 3.6,
+      "end": 6.24,
+      "text": "create"
+    },
+    {
+      "start": 4,
+      "end": 8.16,
+      "text": "beautiful text in the terminal with it"
+    },
+    {
+      "start": 6.24,
+      "end": 10.16,
+      "text": "this is a great library that is really"
+    },
+    {
+      "start": 8.16,
+      "end": 11.599,
+      "text": "fun to work with and it can even help"
+    },
+    {
+      "start": 10.16,
+      "end": 14.16,
+      "text": "you debugging your code"
+    },
+    {
+      "start": 11.599,
+      "end": 15.759,
+      "text": "so now we will go over the main features"
+    },
+    {
+      "start": 14.16,
+      "end": 17.92,
+      "text": "rich is by the way an open source"
+    },
+    {
+      "start": 15.759,
+      "end": 20.560000000000002,
+      "text": "library available on github and it's"
+    },
+    {
+      "start": 17.92,
+      "end": 21.359,
+      "text": "currently very popular with over 25k"
+    },
+    {
+      "start": 20.56,
+      "end": 23.919999999999998,
+      "text": "stars"
+    },
+    {
+      "start": 21.359,
+      "end": 24.96,
+      "text": "you can simply install it by saying pip"
+    },
+    {
+      "start": 23.92,
+      "end": 26.8,
+      "text": "install rich"
+    },
+    {
+      "start": 24.96,
+      "end": 30.080000000000002,
+      "text": "and then to have a first look at the"
+    },
+    {
+      "start": 26.8,
+      "end": 32.559,
+      "text": "main features we can say python python-m"
+    },
+    {
+      "start": 30.08,
+      "end": 34.719,
+      "text": "rich this will give us a great overview"
+    },
+    {
+      "start": 32.559,
+      "end": 36.64,
+      "text": "of the different features for example we"
+    },
+    {
+      "start": 34.719,
+      "end": 38.879000000000005,
+      "text": "can see the different colors"
+    },
+    {
+      "start": 36.64,
+      "end": 40.559,
+      "text": "the different text styles the different"
+    },
+    {
+      "start": 38.879,
+      "end": 43.68,
+      "text": "text properties"
+    },
+    {
+      "start": 40.559,
+      "end": 46.718999999999994,
+      "text": "different language support markup styles"
+    },
+    {
+      "start": 43.68,
+      "end": 47.28,
+      "text": "tables syntax highlighting markdown"
+    },
+    {
+      "start": 46.719,
+      "end": 49.92,
+      "text": "support"
+    },
+    {
+      "start": 47.28,
+      "end": 52.719,
+      "text": "and much more so now we will go over the"
+    },
+    {
+      "start": 49.92,
+      "end": 52.719,
+      "text": "main features"
+    },
+    {
+      "start": 53.039,
+      "end": 57.36,
+      "text": "the first example is the simple rich"
+    },
+    {
+      "start": 55.039,
+      "end": 59.28,
+      "text": "print statement so here we have a simple"
+    },
+    {
+      "start": 57.36,
+      "end": 61.519999999999996,
+      "text": "code that prints some information"
+    },
+    {
+      "start": 59.28,
+      "end": 62.559,
+      "text": "and let's first run it normally by"
+    },
+    {
+      "start": 61.52,
+      "end": 65.28,
+      "text": "saying python"
+    },
+    {
+      "start": 62.559,
+      "end": 68,
+      "text": "and then the name of the file so here we"
+    },
+    {
+      "start": 65.28,
+      "end": 70.159,
+      "text": "can see we have just the normal text"
+    },
+    {
+      "start": 68,
+      "end": 71.76,
+      "text": "now in order to improve this a little"
+    },
+    {
+      "start": 70.159,
+      "end": 75.68,
+      "text": "bit we can simply say"
+    },
+    {
+      "start": 71.76,
+      "end": 77.92,
+      "text": "from rich import and then print"
+    },
+    {
+      "start": 75.68,
+      "end": 80.24000000000001,
+      "text": "this will overwrite the built-in print"
+    },
+    {
+      "start": 77.92,
+      "end": 82.799,
+      "text": "statement so now if we use the"
+    },
+    {
+      "start": 80.24,
+      "end": 84.88,
+      "text": "rich print let's see what happens so"
+    },
+    {
+      "start": 82.799,
+      "end": 86.08000000000001,
+      "text": "here we can see we get colors for the"
+    },
+    {
+      "start": 84.88,
+      "end": 88.64,
+      "text": "numbers and also"
+    },
+    {
+      "start": 86.08,
+      "end": 91.28,
+      "text": "for the strings and this already looks"
+    },
+    {
+      "start": 88.64,
+      "end": 91.28,
+      "text": "much better"
+    },
+    {
+      "start": 91.36,
+      "end": 95.759,
+      "text": "but instead of using the print statement"
+    },
+    {
+      "start": 93.28,
+      "end": 98.07900000000001,
+      "text": "i recommend to use the console this will"
+    },
+    {
+      "start": 95.759,
+      "end": 98.88,
+      "text": "give us even more features to style our"
+    },
+    {
+      "start": 98.079,
+      "end": 101.91999999999999,
+      "text": "text"
+    },
+    {
+      "start": 98.88,
+      "end": 102.79899999999999,
+      "text": "so we say from rich.console import"
+    },
+    {
+      "start": 101.92,
+      "end": 105.36,
+      "text": "console"
+    },
+    {
+      "start": 102.799,
+      "end": 106.159,
+      "text": "and then create a console object and"
+    },
+    {
+      "start": 105.36,
+      "end": 110.32,
+      "text": "then we can"
+    },
+    {
+      "start": 106.159,
+      "end": 112.399,
+      "text": "use console.print so let's run this file"
+    },
+    {
+      "start": 110.32,
+      "end": 114,
+      "text": "and here we see this is just a normal"
+    },
+    {
+      "start": 112.399,
+      "end": 116.56,
+      "text": "text now in order to"
+    },
+    {
+      "start": 114,
+      "end": 117.36,
+      "text": "style this we can give it the argument"
+    },
+    {
+      "start": 116.56,
+      "end": 119.759,
+      "text": "style"
+    },
+    {
+      "start": 117.36,
+      "end": 120.88,
+      "text": "and then for example say the text should"
+    },
+    {
+      "start": 119.759,
+      "end": 123.6,
+      "text": "be bold"
+    },
+    {
+      "start": 120.88,
+      "end": 124.64,
+      "text": "so here we can see the text font is bold"
+    },
+    {
+      "start": 123.6,
+      "end": 127.36,
+      "text": "but we can add"
+    },
+    {
+      "start": 124.64,
+      "end": 128,
+      "text": "more style features to this bold string"
+    },
+    {
+      "start": 127.36,
+      "end": 131.12,
+      "text": "for example"
+    },
+    {
+      "start": 128,
+      "end": 131.44,
+      "text": "we can say bold underline and now we get"
+    },
+    {
+      "start": 131.12,
+      "end": 133.68,
+      "text": "an"
+    },
+    {
+      "start": 131.44,
+      "end": 136.07999999999998,
+      "text": "underlined string we can also give it"
+    },
+    {
+      "start": 133.68,
+      "end": 137.28,
+      "text": "that color in the string so we can say"
+    },
+    {
+      "start": 136.08,
+      "end": 140.31900000000002,
+      "text": "bold underline"
+    },
+    {
+      "start": 137.28,
+      "end": 143.68,
+      "text": "green now we get a green underlined"
+    },
+    {
+      "start": 140.319,
+      "end": 144.48,
+      "text": "text we can even go further and say bold"
+    },
+    {
+      "start": 143.68,
+      "end": 147.76000000000002,
+      "text": "underline"
+    },
+    {
+      "start": 144.48,
+      "end": 148.79999999999998,
+      "text": "red on white so now we should get red"
+    },
+    {
+      "start": 147.76,
+      "end": 151.28,
+      "text": "text on white"
+    },
+    {
+      "start": 148.8,
+      "end": 152.16000000000003,
+      "text": "background and there we have it now in"
+    },
+    {
+      "start": 151.28,
+      "end": 154.4,
+      "text": "order to apply"
+    },
+    {
+      "start": 152.16,
+      "end": 155.519,
+      "text": "style just to a few parts of the"
+    },
+    {
+      "start": 154.4,
+      "end": 158.959,
+      "text": "sentence we"
+    },
+    {
+      "start": 155.519,
+      "end": 161.68,
+      "text": "can apply the brackets and then start"
+    },
+    {
+      "start": 158.959,
+      "end": 164.08,
+      "text": "the style and this will go until the"
+    },
+    {
+      "start": 161.68,
+      "end": 167.20000000000002,
+      "text": "closing bracket like this"
+    },
+    {
+      "start": 164.08,
+      "end": 171.04000000000002,
+      "text": "so now in this example all the text is"
+    },
+    {
+      "start": 167.2,
+      "end": 174.959,
+      "text": "bold and only this part gets the color"
+    },
+    {
+      "start": 171.04,
+      "end": 177.599,
+      "text": "cyan so let's run this and here we see"
+    },
+    {
+      "start": 174.959,
+      "end": 178.08,
+      "text": "this is some text where this part is"
+    },
+    {
+      "start": 177.599,
+      "end": 181.2,
+      "text": "blue"
+    },
+    {
+      "start": 178.08,
+      "end": 183.44000000000003,
+      "text": "and the rest is all bold so yeah this is"
+    },
+    {
+      "start": 181.2,
+      "end": 186.48,
+      "text": "how we can use the console and apply"
+    },
+    {
+      "start": 183.44,
+      "end": 186.48,
+      "text": "different stylings"
+    },
+    {
+      "start": 186.879,
+      "end": 192.39999999999998,
+      "text": "now instead of using the console.print"
+    },
+    {
+      "start": 189.92,
+      "end": 193.599,
+      "text": "statement with the style command we can"
+    },
+    {
+      "start": 192.4,
+      "end": 197.28,
+      "text": "also create a"
+    },
+    {
+      "start": 193.599,
+      "end": 200.56,
+      "text": "rich text object and style only this"
+    },
+    {
+      "start": 197.28,
+      "end": 203.599,
+      "text": "so we can say from rich.text import"
+    },
+    {
+      "start": 200.56,
+      "end": 205.12,
+      "text": "text then we create a text object and"
+    },
+    {
+      "start": 203.599,
+      "end": 208.23899999999998,
+      "text": "give it a string"
+    },
+    {
+      "start": 205.12,
+      "end": 210.48000000000002,
+      "text": "and then we can apply text.stylize and"
+    },
+    {
+      "start": 208.239,
+      "end": 212.31900000000002,
+      "text": "define the styling and we can also"
+    },
+    {
+      "start": 210.48,
+      "end": 214.879,
+      "text": "define the start and stop"
+    },
+    {
+      "start": 212.319,
+      "end": 216.07999999999998,
+      "text": "index so now it will apply the styling"
+    },
+    {
+      "start": 214.879,
+      "end": 219.35999999999999,
+      "text": "only to the first"
+    },
+    {
+      "start": 216.08,
+      "end": 220.799,
+      "text": "six characters so let's run this file"
+    },
+    {
+      "start": 219.36,
+      "end": 223.59900000000002,
+      "text": "and see what happens"
+    },
+    {
+      "start": 220.799,
+      "end": 225.76000000000002,
+      "text": "so here we get the first console.print"
+    },
+    {
+      "start": 223.599,
+      "end": 228.72,
+      "text": "statements and here we get console"
+    },
+    {
+      "start": 225.76,
+      "end": 230.319,
+      "text": "print text which is hello world and only"
+    },
+    {
+      "start": 228.72,
+      "end": 232.959,
+      "text": "the first six characters"
+    },
+    {
+      "start": 230.319,
+      "end": 233.76,
+      "text": "are in bold magenta so this is how we"
+    },
+    {
+      "start": 232.959,
+      "end": 236.64000000000001,
+      "text": "use the"
+    },
+    {
+      "start": 233.76,
+      "end": 236.64,
+      "text": "text object"
+    },
+    {
+      "start": 236.799,
+      "end": 241.36,
+      "text": "we can also define a theme for our"
+    },
+    {
+      "start": 239.36,
+      "end": 244.799,
+      "text": "console object by saying"
+    },
+    {
+      "start": 241.36,
+      "end": 247.92000000000002,
+      "text": "from rich.theme import theme"
+    },
+    {
+      "start": 244.799,
+      "end": 248.56,
+      "text": "then we create a custom theme and this"
+    },
+    {
+      "start": 247.92,
+      "end": 251.599,
+      "text": "is a"
+    },
+    {
+      "start": 248.56,
+      "end": 254.799,
+      "text": "dictionary where we can give it a name"
+    },
+    {
+      "start": 251.599,
+      "end": 255.28,
+      "text": "as a key and then different styling as a"
+    },
+    {
+      "start": 254.799,
+      "end": 258.40000000000003,
+      "text": "string"
+    },
+    {
+      "start": 255.28,
+      "end": 260.239,
+      "text": "for example the success theme gets only"
+    },
+    {
+      "start": 258.4,
+      "end": 262.71999999999997,
+      "text": "the styling green"
+    },
+    {
+      "start": 260.239,
+      "end": 263.28,
+      "text": "and the error theme gets the styling"
+    },
+    {
+      "start": 262.72,
+      "end": 266.40000000000003,
+      "text": "bold"
+    },
+    {
+      "start": 263.28,
+      "end": 268.32,
+      "text": "and red then we create our console"
+    },
+    {
+      "start": 266.4,
+      "end": 271.23999999999995,
+      "text": "object by giving it this"
+    },
+    {
+      "start": 268.32,
+      "end": 272.4,
+      "text": "custom theme and then when we say"
+    },
+    {
+      "start": 271.24,
+      "end": 276.32,
+      "text": "console.print"
+    },
+    {
+      "start": 272.4,
+      "end": 279.12,
+      "text": "we can apply the different stylings from"
+    },
+    {
+      "start": 276.32,
+      "end": 280,
+      "text": "our theme so here we use this key"
+    },
+    {
+      "start": 279.12,
+      "end": 283.199,
+      "text": "success"
+    },
+    {
+      "start": 280,
+      "end": 285.68,
+      "text": "and here the key error and we can also"
+    },
+    {
+      "start": 283.199,
+      "end": 287.04,
+      "text": "just apply to different parts of the"
+    },
+    {
+      "start": 285.68,
+      "end": 289.759,
+      "text": "text like so"
+    },
+    {
+      "start": 287.04,
+      "end": 290.56,
+      "text": "so let's run this and then we get this"
+    },
+    {
+      "start": 289.759,
+      "end": 293.6,
+      "text": "statement"
+    },
+    {
+      "start": 290.56,
+      "end": 296.24,
+      "text": "in the success theme so it is green"
+    },
+    {
+      "start": 293.6,
+      "end": 298.96000000000004,
+      "text": "and this one in the error theme so it is"
+    },
+    {
+      "start": 296.24,
+      "end": 298.96000000000004,
+      "text": "bold red"
+    },
+    {
+      "start": 299.12,
+      "end": 304,
+      "text": "then i also want to show you that we can"
+    },
+    {
+      "start": 300.88,
+      "end": 306.24,
+      "text": "very easily use emojis by using emoji"
+    },
+    {
+      "start": 304,
+      "end": 309.84,
+      "text": "markup language so we can use"
+    },
+    {
+      "start": 306.24,
+      "end": 310.88,
+      "text": "this thumbs up markup for the thumbs up"
+    },
+    {
+      "start": 309.84,
+      "end": 313.67999999999995,
+      "text": "emoji"
+    },
+    {
+      "start": 310.88,
+      "end": 314.479,
+      "text": "or here we get an apple and a bug but we"
+    },
+    {
+      "start": 313.68,
+      "end": 317.199,
+      "text": "can also"
+    },
+    {
+      "start": 314.479,
+      "end": 318.96,
+      "text": "paste them directly in here so let's run"
+    },
+    {
+      "start": 317.199,
+      "end": 321.52000000000004,
+      "text": "this and see what happens"
+    },
+    {
+      "start": 318.96,
+      "end": 323.039,
+      "text": "so yeah here we see we get our thumbs up"
+    },
+    {
+      "start": 321.52,
+      "end": 324.88,
+      "text": "and here we have our apple"
+    },
+    {
+      "start": 323.039,
+      "end": 329.039,
+      "text": "and our bug so yeah i think this is"
+    },
+    {
+      "start": 324.88,
+      "end": 329.039,
+      "text": "pretty handy to define emojis quickly"
+    },
+    {
+      "start": 329.28,
+      "end": 334.039,
+      "text": "now instead of using the console.print"
+    },
+    {
+      "start": 331.84,
+      "end": 335.19899999999996,
+      "text": "statement we can also use the"
+    },
+    {
+      "start": 334.039,
+      "end": 337.59999999999997,
+      "text": "console.log"
+    },
+    {
+      "start": 335.199,
+      "end": 338.96000000000004,
+      "text": "statement and then we get a few more"
+    },
+    {
+      "start": 337.6,
+      "end": 341.91900000000004,
+      "text": "information"
+    },
+    {
+      "start": 338.96,
+      "end": 343.35999999999996,
+      "text": "so here we have a simple for loop so 10"
+    },
+    {
+      "start": 341.919,
+      "end": 345.44,
+      "text": "times we lock this"
+    },
+    {
+      "start": 343.36,
+      "end": 348.8,
+      "text": "information and then we sleep for a"
+    },
+    {
+      "start": 345.44,
+      "end": 351.039,
+      "text": "little bit so let's run this"
+    },
+    {
+      "start": 348.8,
+      "end": 353.759,
+      "text": "so now in the terminal we see that in"
+    },
+    {
+      "start": 351.039,
+      "end": 355.12,
+      "text": "addition to just this text we also get"
+    },
+    {
+      "start": 353.759,
+      "end": 358.40000000000003,
+      "text": "the timestamp"
+    },
+    {
+      "start": 355.12,
+      "end": 359.6,
+      "text": "on the left and on the right side we get"
+    },
+    {
+      "start": 358.4,
+      "end": 363.44,
+      "text": "the file name"
+    },
+    {
+      "start": 359.6,
+      "end": 364.16,
+      "text": "and the line number for this console.log"
+    },
+    {
+      "start": 363.44,
+      "end": 365.919,
+      "text": "statement"
+    },
+    {
+      "start": 364.16,
+      "end": 367.84000000000003,
+      "text": "so this can be really useful if you want"
+    },
+    {
+      "start": 365.919,
+      "end": 370.88,
+      "text": "to have more information about what's"
+    },
+    {
+      "start": 367.84,
+      "end": 370.88,
+      "text": "happening in your code"
+    },
+    {
+      "start": 371.12,
+      "end": 374.8,
+      "text": "now let's have a look at some more"
+    },
+    {
+      "start": 372.56,
+      "end": 377.44,
+      "text": "options how we can lock information"
+    },
+    {
+      "start": 374.8,
+      "end": 379.28000000000003,
+      "text": "and how we can deal with tracebacks here"
+    },
+    {
+      "start": 377.44,
+      "end": 380,
+      "text": "i have a little function that simply"
+    },
+    {
+      "start": 379.28,
+      "end": 383.19899999999996,
+      "text": "adds two"
+    },
+    {
+      "start": 380,
+      "end": 385.759,
+      "text": "numbers x and y and it also locks"
+    },
+    {
+      "start": 383.199,
+      "end": 386.96000000000004,
+      "text": "a information here and then down here i"
+    },
+    {
+      "start": 385.759,
+      "end": 389.36,
+      "text": "call this function"
+    },
+    {
+      "start": 386.96,
+      "end": 390.08,
+      "text": "and at the very end i call it with an"
+    },
+    {
+      "start": 389.36,
+      "end": 393.12,
+      "text": "integer"
+    },
+    {
+      "start": 390.08,
+      "end": 395.75899999999996,
+      "text": "and a string and now this will produce a"
+    },
+    {
+      "start": 393.12,
+      "end": 396.479,
+      "text": "error so let's run this and see what"
+    },
+    {
+      "start": 395.759,
+      "end": 398.56,
+      "text": "happens"
+    },
+    {
+      "start": 396.479,
+      "end": 399.84,
+      "text": "so yeah here we get the logging"
+    },
+    {
+      "start": 398.56,
+      "end": 402.479,
+      "text": "statements and then"
+    },
+    {
+      "start": 399.84,
+      "end": 402.96,
+      "text": "at the end we get the trace back with"
+    },
+    {
+      "start": 402.479,
+      "end": 405.28,
+      "text": "this"
+    },
+    {
+      "start": 402.96,
+      "end": 407.919,
+      "text": "type error now this is already helpful"
+    },
+    {
+      "start": 405.28,
+      "end": 409.599,
+      "text": "but it can be formatted in a nicer way"
+    },
+    {
+      "start": 407.919,
+      "end": 412.71999999999997,
+      "text": "so the first thing we can do"
+    },
+    {
+      "start": 409.599,
+      "end": 414.8,
+      "text": "is in the console.log statement we can"
+    },
+    {
+      "start": 412.72,
+      "end": 417.91900000000004,
+      "text": "add an additional argument"
+    },
+    {
+      "start": 414.8,
+      "end": 420.8,
+      "text": "log locals and set this to true"
+    },
+    {
+      "start": 417.919,
+      "end": 422,
+      "text": "this will also additionally lock all the"
+    },
+    {
+      "start": 420.8,
+      "end": 425.52000000000004,
+      "text": "available local"
+    },
+    {
+      "start": 422,
+      "end": 428.08,
+      "text": "variables in this case x and y"
+    },
+    {
+      "start": 425.52,
+      "end": 429.52,
+      "text": "or for example if let's add another"
+    },
+    {
+      "start": 428.08,
+      "end": 432.479,
+      "text": "dummy variable here"
+    },
+    {
+      "start": 429.52,
+      "end": 434.08,
+      "text": "this is also a local variable let's give"
+    },
+    {
+      "start": 432.479,
+      "end": 435.68,
+      "text": "it a string hello"
+    },
+    {
+      "start": 434.08,
+      "end": 437.28,
+      "text": "so now let's run this and see what"
+    },
+    {
+      "start": 435.68,
+      "end": 440,
+      "text": "happens so we still have"
+    },
+    {
+      "start": 437.28,
+      "end": 440.71999999999997,
+      "text": "our trace back here and now if we scroll"
+    },
+    {
+      "start": 440,
+      "end": 443.12,
+      "text": "up"
+    },
+    {
+      "start": 440.72,
+      "end": 443.91900000000004,
+      "text": "then we see we still get our logging"
+    },
+    {
+      "start": 443.12,
+      "end": 446.8,
+      "text": "statement"
+    },
+    {
+      "start": 443.919,
+      "end": 448.479,
+      "text": "and now each time we additionally lock"
+    },
+    {
+      "start": 446.8,
+      "end": 451.039,
+      "text": "the local variables"
+    },
+    {
+      "start": 448.479,
+      "end": 452.8,
+      "text": "in a nice formatted way so this already"
+    },
+    {
+      "start": 451.039,
+      "end": 455.759,
+      "text": "can give us helpful information"
+    },
+    {
+      "start": 452.8,
+      "end": 458.08,
+      "text": "to find out where the error is but this"
+    },
+    {
+      "start": 455.759,
+      "end": 459.68,
+      "text": "trace back here still doesn't look that"
+    },
+    {
+      "start": 458.08,
+      "end": 462.96,
+      "text": "nice so what we can do"
+    },
+    {
+      "start": 459.68,
+      "end": 466.56,
+      "text": "is we can say from rich dot"
+    },
+    {
+      "start": 462.96,
+      "end": 470.23999999999995,
+      "text": "and then trace back we want to import"
+    },
+    {
+      "start": 466.56,
+      "end": 471.599,
+      "text": "install and then we can simply execute"
+    },
+    {
+      "start": 470.24,
+      "end": 474.56,
+      "text": "this so this is a"
+    },
+    {
+      "start": 471.599,
+      "end": 475.759,
+      "text": "function that will install the rich"
+    },
+    {
+      "start": 474.56,
+      "end": 479.12,
+      "text": "trace back and"
+    },
+    {
+      "start": 475.759,
+      "end": 482,
+      "text": "overwrite the built in trace back so now"
+    },
+    {
+      "start": 479.12,
+      "end": 483.12,
+      "text": "let's run this code and with this little"
+    },
+    {
+      "start": 482,
+      "end": 486.56,
+      "text": "change here"
+    },
+    {
+      "start": 483.12,
+      "end": 487.759,
+      "text": "we see we get a much nicer trace back at"
+    },
+    {
+      "start": 486.56,
+      "end": 491.599,
+      "text": "the end with some"
+    },
+    {
+      "start": 487.759,
+      "end": 492,
+      "text": "colors and also the exact line where the"
+    },
+    {
+      "start": 491.599,
+      "end": 494.08,
+      "text": "error"
+    },
+    {
+      "start": 492,
+      "end": 496.16,
+      "text": "is happening so i think this is really"
+    },
+    {
+      "start": 494.08,
+      "end": 498.639,
+      "text": "helpful when you want to debug the code"
+    },
+    {
+      "start": 496.16,
+      "end": 501.03900000000004,
+      "text": "but now instead of just having this"
+    },
+    {
+      "start": 498.639,
+      "end": 504.96000000000004,
+      "text": "trace back in our console i will show"
+    },
+    {
+      "start": 501.039,
+      "end": 504.96,
+      "text": "you another great feature of rich"
+    },
+    {
+      "start": 505.199,
+      "end": 509.36,
+      "text": "now instead of just printing the"
+    },
+    {
+      "start": 507.039,
+      "end": 511.039,
+      "text": "exception in our terminal we can also"
+    },
+    {
+      "start": 509.36,
+      "end": 513.279,
+      "text": "save it to an html"
+    },
+    {
+      "start": 511.039,
+      "end": 516,
+      "text": "file which gives us a nice way to have a"
+    },
+    {
+      "start": 513.279,
+      "end": 518.159,
+      "text": "look at the whole code and the exception"
+    },
+    {
+      "start": 516,
+      "end": 519.519,
+      "text": "so now what we do here is we create the"
+    },
+    {
+      "start": 518.159,
+      "end": 522.56,
+      "text": "console object"
+    },
+    {
+      "start": 519.519,
+      "end": 525.04,
+      "text": "with the record equals true argument"
+    },
+    {
+      "start": 522.56,
+      "end": 525.68,
+      "text": "then we do a little try accept block so"
+    },
+    {
+      "start": 525.04,
+      "end": 528.48,
+      "text": "that our"
+    },
+    {
+      "start": 525.68,
+      "end": 531.3599999999999,
+      "text": "python script won't crash and in the"
+    },
+    {
+      "start": 528.48,
+      "end": 533.6,
+      "text": "accept statement we say console.print"
+    },
+    {
+      "start": 531.36,
+      "end": 534.88,
+      "text": "exception and then at the very end we"
+    },
+    {
+      "start": 533.6,
+      "end": 538.32,
+      "text": "say console"
+    },
+    {
+      "start": 534.88,
+      "end": 539.2,
+      "text": "save html and then a file name so let's"
+    },
+    {
+      "start": 538.32,
+      "end": 540.88,
+      "text": "run this"
+    },
+    {
+      "start": 539.2,
+      "end": 543.519,
+      "text": "so now we see we still get the"
+    },
+    {
+      "start": 540.88,
+      "end": 545.72,
+      "text": "information in our console but it also"
+    },
+    {
+      "start": 543.519,
+      "end": 548.32,
+      "text": "saved all the information in this"
+    },
+    {
+      "start": 545.72,
+      "end": 550.64,
+      "text": "demo.html file that we can open"
+    },
+    {
+      "start": 548.32,
+      "end": 552.8000000000001,
+      "text": "and here we can open this html file in"
+    },
+    {
+      "start": 550.64,
+      "end": 553.8389999999999,
+      "text": "our browser and then have a nice way to"
+    },
+    {
+      "start": 552.8,
+      "end": 556.88,
+      "text": "have a look at this"
+    },
+    {
+      "start": 553.839,
+      "end": 558.8800000000001,
+      "text": "and we can even say command f and then"
+    },
+    {
+      "start": 556.88,
+      "end": 560,
+      "text": "search for things so let's search for"
+    },
+    {
+      "start": 558.88,
+      "end": 562.16,
+      "text": "the trace back"
+    },
+    {
+      "start": 560,
+      "end": 563.76,
+      "text": "and then we can have a look at this so"
+    },
+    {
+      "start": 562.16,
+      "end": 566.3199999999999,
+      "text": "yeah this is also pretty useful for"
+    },
+    {
+      "start": 563.76,
+      "end": 566.3199999999999,
+      "text": "debugging"
+    },
+    {
+      "start": 566.72,
+      "end": 570.24,
+      "text": "now let's have a look at how we can"
+    },
+    {
+      "start": 568.08,
+      "end": 573.279,
+      "text": "display tables with rich"
+    },
+    {
+      "start": 570.24,
+      "end": 576.399,
+      "text": "so for this we say from rich.table"
+    },
+    {
+      "start": 573.279,
+      "end": 578.16,
+      "text": "import table then we create a table"
+    },
+    {
+      "start": 576.399,
+      "end": 581.04,
+      "text": "object and we can give it a"
+    },
+    {
+      "start": 578.16,
+      "end": 582.3199999999999,
+      "text": "title so in this example we plot some"
+    },
+    {
+      "start": 581.04,
+      "end": 584.959,
+      "text": "star wars movies"
+    },
+    {
+      "start": 582.32,
+      "end": 585.519,
+      "text": "and information then we can add"
+    },
+    {
+      "start": 584.959,
+      "end": 588.7199999999999,
+      "text": "different"
+    },
+    {
+      "start": 585.519,
+      "end": 591.04,
+      "text": "columns by saying table dot add column"
+    },
+    {
+      "start": 588.72,
+      "end": 593.279,
+      "text": "and we give it the name of the column"
+    },
+    {
+      "start": 591.04,
+      "end": 594,
+      "text": "and then we can use again this style"
+    },
+    {
+      "start": 593.279,
+      "end": 596.48,
+      "text": "object"
+    },
+    {
+      "start": 594,
+      "end": 598.08,
+      "text": "and use different stylings for example"
+    },
+    {
+      "start": 596.48,
+      "end": 601.2,
+      "text": "here we use a different"
+    },
+    {
+      "start": 598.08,
+      "end": 603.12,
+      "text": "color for each column and in this column"
+    },
+    {
+      "start": 601.2,
+      "end": 605.0400000000001,
+      "text": "we also give it justifier"
+    },
+    {
+      "start": 603.12,
+      "end": 606.9590000000001,
+      "text": "right so you will see what this will do"
+    },
+    {
+      "start": 605.04,
+      "end": 607.68,
+      "text": "in a second and then we can add"
+    },
+    {
+      "start": 606.959,
+      "end": 610.8,
+      "text": "different"
+    },
+    {
+      "start": 607.68,
+      "end": 612.959,
+      "text": "rows by saying table dot add row and"
+    },
+    {
+      "start": 610.8,
+      "end": 615.1999999999999,
+      "text": "then in this example we have to use"
+    },
+    {
+      "start": 612.959,
+      "end": 616.3199999999999,
+      "text": "three different arguments for the three"
+    },
+    {
+      "start": 615.2,
+      "end": 618.1600000000001,
+      "text": "different columns"
+    },
+    {
+      "start": 616.32,
+      "end": 621.0400000000001,
+      "text": "and then at the end again we have our"
+    },
+    {
+      "start": 618.16,
+      "end": 623.92,
+      "text": "console object and say console.print"
+    },
+    {
+      "start": 621.04,
+      "end": 626.399,
+      "text": "table so let's run this so this is how"
+    },
+    {
+      "start": 623.92,
+      "end": 628.56,
+      "text": "our table looks like we have the title"
+    },
+    {
+      "start": 626.399,
+      "end": 630.839,
+      "text": "we have the different columns and then"
+    },
+    {
+      "start": 628.56,
+      "end": 632.16,
+      "text": "we have all the rows with the different"
+    },
+    {
+      "start": 630.839,
+      "end": 635.36,
+      "text": "styling and"
+    },
+    {
+      "start": 632.16,
+      "end": 635.8389999999999,
+      "text": "note that the styling does not apply to"
+    },
+    {
+      "start": 635.36,
+      "end": 638.72,
+      "text": "the"
+    },
+    {
+      "start": 635.839,
+      "end": 639.6,
+      "text": "column name but then only to the column"
+    },
+    {
+      "start": 638.72,
+      "end": 642.32,
+      "text": "values"
+    },
+    {
+      "start": 639.6,
+      "end": 642.88,
+      "text": "and also note that for the last column"
+    },
+    {
+      "start": 642.32,
+      "end": 645.839,
+      "text": "we set"
+    },
+    {
+      "start": 642.88,
+      "end": 646.24,
+      "text": "justify equals right and this is why"
+    },
+    {
+      "start": 645.839,
+      "end": 648.6400000000001,
+      "text": "these"
+    },
+    {
+      "start": 646.24,
+      "end": 650,
+      "text": "numbers here are formatted to the right"
+    },
+    {
+      "start": 648.64,
+      "end": 652.88,
+      "text": "side of this column"
+    },
+    {
+      "start": 650,
+      "end": 654.24,
+      "text": "so for example we can also say justify"
+    },
+    {
+      "start": 652.88,
+      "end": 656.48,
+      "text": "equals left"
+    },
+    {
+      "start": 654.24,
+      "end": 659.04,
+      "text": "and then let's have a look at this table"
+    },
+    {
+      "start": 656.48,
+      "end": 661.36,
+      "text": "again and then we see these numbers here"
+    },
+    {
+      "start": 659.04,
+      "end": 663.76,
+      "text": "are formatted to the left side of this"
+    },
+    {
+      "start": 661.36,
+      "end": 663.76,
+      "text": "column"
+    },
+    {
+      "start": 663.92,
+      "end": 668,
+      "text": "rich can also render a markdown so we"
+    },
+    {
+      "start": 666.24,
+      "end": 670.88,
+      "text": "can say from rich dot"
+    },
+    {
+      "start": 668,
+      "end": 673.6,
+      "text": "markdown import markdown then here we"
+    },
+    {
+      "start": 670.88,
+      "end": 675.04,
+      "text": "have a string in markdown format so here"
+    },
+    {
+      "start": 673.6,
+      "end": 678.24,
+      "text": "for example this is an"
+    },
+    {
+      "start": 675.04,
+      "end": 679.68,
+      "text": "h1 tag with this hashtag and here we"
+    },
+    {
+      "start": 678.24,
+      "end": 681.92,
+      "text": "have a list item"
+    },
+    {
+      "start": 679.68,
+      "end": 684.4799999999999,
+      "text": "and then we create our console object"
+    },
+    {
+      "start": 681.92,
+      "end": 686.8389999999999,
+      "text": "and then our markdown object with this"
+    },
+    {
+      "start": 684.48,
+      "end": 688.16,
+      "text": "markdown string and then we can say"
+    },
+    {
+      "start": 686.839,
+      "end": 690.8800000000001,
+      "text": "console.print"
+    },
+    {
+      "start": 688.16,
+      "end": 693.36,
+      "text": "markdown so let's run this and then here"
+    },
+    {
+      "start": 690.88,
+      "end": 695.68,
+      "text": "we can see we have a beautiful rendering"
+    },
+    {
+      "start": 693.36,
+      "end": 698.32,
+      "text": "of the markdown here we have our"
+    },
+    {
+      "start": 695.68,
+      "end": 699.1999999999999,
+      "text": "h1 heading and here we have our list"
+    },
+    {
+      "start": 698.32,
+      "end": 700.8000000000001,
+      "text": "items"
+    },
+    {
+      "start": 699.2,
+      "end": 703.839,
+      "text": "and this by the way also works with"
+    },
+    {
+      "start": 700.8,
+      "end": 706.399,
+      "text": "files so here i have a readme.md"
+    },
+    {
+      "start": 703.839,
+      "end": 707.12,
+      "text": "file with this content in it and then we"
+    },
+    {
+      "start": 706.399,
+      "end": 710.639,
+      "text": "can say"
+    },
+    {
+      "start": 707.12,
+      "end": 713.839,
+      "text": "python minus m rich dot markdown"
+    },
+    {
+      "start": 710.639,
+      "end": 714.639,
+      "text": "and then the file name readme.md and"
+    },
+    {
+      "start": 713.839,
+      "end": 717.839,
+      "text": "then if we"
+    },
+    {
+      "start": 714.639,
+      "end": 718.32,
+      "text": "run this then it renders this markdown"
+    },
+    {
+      "start": 717.839,
+      "end": 720.399,
+      "text": "file"
+    },
+    {
+      "start": 718.32,
+      "end": 723.36,
+      "text": "in our terminal so yeah this is how"
+    },
+    {
+      "start": 720.399,
+      "end": 723.36,
+      "text": "markdown works"
+    },
+    {
+      "start": 723.68,
+      "end": 727.12,
+      "text": "and the last feature i want to show you"
+    },
+    {
+      "start": 725.6,
+      "end": 729.76,
+      "text": "is the progress bar"
+    },
+    {
+      "start": 727.12,
+      "end": 730.639,
+      "text": "we can say from which the progress"
+    },
+    {
+      "start": 729.76,
+      "end": 733.36,
+      "text": "import"
+    },
+    {
+      "start": 730.639,
+      "end": 734.32,
+      "text": "track and then we import time and then"
+    },
+    {
+      "start": 733.36,
+      "end": 737.12,
+      "text": "we do a little"
+    },
+    {
+      "start": 734.32,
+      "end": 737.519,
+      "text": "for loop and instead of just saying for"
+    },
+    {
+      "start": 737.12,
+      "end": 744.079,
+      "text": "in range we additionally wrap this range"
+    },
+    {
+      "start": 741.279,
+      "end": 745.36,
+      "text": "in this track function and we can give"
+    },
+    {
+      "start": 744.079,
+      "end": 747.4399999999999,
+      "text": "it a description"
+    },
+    {
+      "start": 745.36,
+      "end": 749.6800000000001,
+      "text": "then we do a little print statement and"
+    },
+    {
+      "start": 747.44,
+      "end": 751.7600000000001,
+      "text": "then we sleep for half a second"
+    },
+    {
+      "start": 749.68,
+      "end": 754.6389999999999,
+      "text": "so let's run this and see how this looks"
+    },
+    {
+      "start": 751.76,
+      "end": 756.959,
+      "text": "like so we see we get the progress bar"
+    },
+    {
+      "start": 754.639,
+      "end": 758.5600000000001,
+      "text": "which is being updated with each step"
+    },
+    {
+      "start": 756.959,
+      "end": 760.7199999999999,
+      "text": "and at the end we can still see the"
+    },
+    {
+      "start": 758.56,
+      "end": 762.7199999999999,
+      "text": "whole progress bar with 100"
+    },
+    {
+      "start": 760.72,
+      "end": 764.9590000000001,
+      "text": "so yeah i think this is a really nice"
+    },
+    {
+      "start": 762.72,
+      "end": 767.2,
+      "text": "and also very simple way to display a"
+    },
+    {
+      "start": 764.959,
+      "end": 769.1999999999999,
+      "text": "beautiful progress bar in your terminal"
+    },
+    {
+      "start": 767.2,
+      "end": 770.88,
+      "text": "and yeah that's the main features i"
+    },
+    {
+      "start": 769.2,
+      "end": 772.72,
+      "text": "wanted to show you there are more"
+    },
+    {
+      "start": 770.88,
+      "end": 774.32,
+      "text": "available and for this you can check out"
+    },
+    {
+      "start": 772.72,
+      "end": 775.9200000000001,
+      "text": "the official documentation"
+    },
+    {
+      "start": 774.32,
+      "end": 777.839,
+      "text": "i can put the link in the description"
+    },
+    {
+      "start": 775.92,
+      "end": 779.68,
+      "text": "below and that's it for this video i"
+    },
+    {
+      "start": 777.839,
+      "end": 781.2,
+      "text": "hope you really enjoyed this tutorial"
+    },
+    {
+      "start": 779.68,
+      "end": 783.04,
+      "text": "and if so then please hit the like"
+    },
+    {
+      "start": 781.2,
+      "end": 784.639,
+      "text": "button and consider subscribing to the"
+    },
+    {
+      "start": 783.04,
+      "end": 798.399,
+      "text": "channel and then i hope to see you in"
+    },
+    {
+      "start": 784.639,
+      "end": 798.399,
+      "text": "the next video bye"
+    }
+  ],
+  "wordCount": 2178,
+  "duration": 798.399
+}

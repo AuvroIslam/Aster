@@ -1,0 +1,39 @@
+{
+  "version": 2,
+  "understanding": {
+    "domain": "science",
+    "summary": "The learner will understand the definitions of periodic and oscillatory motion, the specific criteria that distinguish them (time interval and direction), and how to identify them in real-world examples.",
+    "keyConcepts": [
+      "Periodic Motion",
+      "Period",
+      "Oscillatory Motion",
+      "To-and-Fro Motion",
+      "Simple Harmonic Motion (SHM)",
+      "Damped Harmonic Motion"
+    ],
+    "expectedVisuals": [
+      "A flow chart showing the classification of motion from periodic to oscillatory to SHM/Damped",
+      "Animation of a blue ball orbiting a red ball with a marker/box to illustrate periodicity",
+      "Visuals of clock hands, planetary orbits, and electrons orbiting a nucleus",
+      "Animation of a simple pendulum swinging to demonstrate to-and-fro motion",
+      "A cross-section diagram of a beating heart",
+      "Footage of open-heart surgery showing the physical beating of the heart"
+    ],
+    "glossary": [
+      {
+        "term": "SHM",
+        "say": "S-H-M"
+      },
+      {
+        "term": "HSC",
+        "say": "H-S-C"
+      },
+      {
+        "term": "to and fro",
+        "say": "to and fro"
+      }
+    ],
+    "guidance": "Prioritize describing the direction of movement and the crossing of the 'marker' or 'box' as these are the primary visual proofs used to explain the physics concepts.",
+    "confidence": 1
+  }
+}

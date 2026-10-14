@@ -1,0 +1,2680 @@
+{
+  "videoId": "Gt2yBZAhsGM",
+  "source": "json3",
+  "automatic": false,
+  "language": "en",
+  "cues": [
+    {
+      "start": 0.24,
+      "end": 4.319,
+      "text": "all right what's going on everybody in"
+    },
+    {
+      "start": 2.08,
+      "end": 6.399,
+      "text": "this video we're going to discuss binary"
+    },
+    {
+      "start": 4.319,
+      "end": 9.92,
+      "text": "search trees but first we'll need to"
+    },
+    {
+      "start": 6.399,
+      "end": 13.04,
+      "text": "know what a binary tree is a binary tree"
+    },
+    {
+      "start": 9.92,
+      "end": 15.599,
+      "text": "is a tree where each node has no more"
+    },
+    {
+      "start": 13.04,
+      "end": 17.52,
+      "text": "than two children that's why it's binary"
+    },
+    {
+      "start": 15.599,
+      "end": 20.08,
+      "text": "in this example node one has two"
+    },
+    {
+      "start": 17.52,
+      "end": 22.24,
+      "text": "children two and three and each of these"
+    },
+    {
+      "start": 20.08,
+      "end": 24.72,
+      "text": "children have their own children they"
+    },
+    {
+      "start": 22.24,
+      "end": 26.799999999999997,
+      "text": "have no more than two children nodes"
+    },
+    {
+      "start": 24.72,
+      "end": 28.88,
+      "text": "four and five are the children of two"
+    },
+    {
+      "start": 26.8,
+      "end": 31.519000000000002,
+      "text": "and nodes six and seven are the children"
+    },
+    {
+      "start": 28.88,
+      "end": 34.079,
+      "text": "of three in this similar example this"
+    },
+    {
+      "start": 31.519,
+      "end": 37.12,
+      "text": "would also be a binary tree node three"
+    },
+    {
+      "start": 34.079,
+      "end": 40.160000000000004,
+      "text": "only has one child node six but with a"
+    },
+    {
+      "start": 37.12,
+      "end": 42.879,
+      "text": "binary tree no node has more than two"
+    },
+    {
+      "start": 40.16,
+      "end": 45.44,
+      "text": "children since node three has one child"
+    },
+    {
+      "start": 42.879,
+      "end": 47.599999999999994,
+      "text": "that's fine but if node three had three"
+    },
+    {
+      "start": 45.44,
+      "end": 50.239,
+      "text": "children well that would no longer be a"
+    },
+    {
+      "start": 47.6,
+      "end": 52.96,
+      "text": "binary tree now what makes a binary"
+    },
+    {
+      "start": 50.239,
+      "end": 55.12,
+      "text": "search tree different from a binary tree"
+    },
+    {
+      "start": 52.96,
+      "end": 57.76,
+      "text": "is that the values are arranged in a"
+    },
+    {
+      "start": 55.12,
+      "end": 60,
+      "text": "certain order here's the order the root"
+    },
+    {
+      "start": 57.76,
+      "end": 63.358999999999995,
+      "text": "node should be greater than the left"
+    },
+    {
+      "start": 60,
+      "end": 66,
+      "text": "child but less than the right child four"
+    },
+    {
+      "start": 63.359,
+      "end": 68.32000000000001,
+      "text": "is greater than two and four is less"
+    },
+    {
+      "start": 66,
+      "end": 70.24,
+      "text": "than six that's the pattern that this"
+    },
+    {
+      "start": 68.32,
+      "end": 71.67999999999999,
+      "text": "data structure is built around if we"
+    },
+    {
+      "start": 70.24,
+      "end": 74.39999999999999,
+      "text": "take a look at some of the subtrees"
+    },
+    {
+      "start": 71.68,
+      "end": 76.47900000000001,
+      "text": "let's say this one two is greater than"
+    },
+    {
+      "start": 74.4,
+      "end": 78.24000000000001,
+      "text": "one but less than three"
+    },
+    {
+      "start": 76.479,
+      "end": 80.4,
+      "text": "and in this subtree"
+    },
+    {
+      "start": 78.24,
+      "end": 81.36,
+      "text": "six is greater than five but less than"
+    },
+    {
+      "start": 80.4,
+      "end": 83.68,
+      "text": "seven"
+    },
+    {
+      "start": 81.36,
+      "end": 86.96,
+      "text": "if done correctly starting at the root"
+    },
+    {
+      "start": 83.68,
+      "end": 89.28,
+      "text": "node the leftmost child should be the"
+    },
+    {
+      "start": 86.96,
+      "end": 91.83999999999999,
+      "text": "least value and again starting from the"
+    },
+    {
+      "start": 89.28,
+      "end": 94,
+      "text": "root node the rightmost child should be"
+    },
+    {
+      "start": 91.84,
+      "end": 96.07900000000001,
+      "text": "the greatest value the reason that these"
+    },
+    {
+      "start": 94,
+      "end": 98.479,
+      "text": "nodes are arranged this way is for quick"
+    },
+    {
+      "start": 96.079,
+      "end": 100.63999999999999,
+      "text": "lookup let's say we're looking for five"
+    },
+    {
+      "start": 98.479,
+      "end": 103.03999999999999,
+      "text": "what we'll do is compare 5 to the root"
+    },
+    {
+      "start": 100.64,
+      "end": 105.759,
+      "text": "node if 5 is equal to the root node well"
+    },
+    {
+      "start": 103.04,
+      "end": 107.84,
+      "text": "then we found our answer if 5 is greater"
+    },
+    {
+      "start": 105.759,
+      "end": 109.68,
+      "text": "than our root node we will move down to"
+    },
+    {
+      "start": 107.84,
+      "end": 112.799,
+      "text": "the right branch and do the same thing"
+    },
+    {
+      "start": 109.68,
+      "end": 115.04,
+      "text": "again is 5 equal to 6 no it's not"
+    },
+    {
+      "start": 112.799,
+      "end": 117.2,
+      "text": "however it's less than six so we know to"
+    },
+    {
+      "start": 115.04,
+      "end": 119.36000000000001,
+      "text": "go down at this branch the runtime"
+    },
+    {
+      "start": 117.2,
+      "end": 122.32000000000001,
+      "text": "complexity to find a value within a"
+    },
+    {
+      "start": 119.36,
+      "end": 124.719,
+      "text": "binary search tree is big of log n in"
+    },
+    {
+      "start": 122.32,
+      "end": 126.24,
+      "text": "its best case so let's code a binary"
+    },
+    {
+      "start": 124.719,
+      "end": 129.039,
+      "text": "search tree now"
+    },
+    {
+      "start": 126.24,
+      "end": 131.84,
+      "text": "okay let's begin let's create a node"
+    },
+    {
+      "start": 129.039,
+      "end": 134.23899999999998,
+      "text": "class file new class i will name this"
+    },
+    {
+      "start": 131.84,
+      "end": 136.08,
+      "text": "node and finish"
+    },
+    {
+      "start": 134.239,
+      "end": 139.20000000000002,
+      "text": "nodes will have some data maybe an"
+    },
+    {
+      "start": 136.08,
+      "end": 142.87900000000002,
+      "text": "integer this time int data and the node"
+    },
+    {
+      "start": 139.2,
+      "end": 146.56,
+      "text": "class should contain at most two nodes"
+    },
+    {
+      "start": 142.879,
+      "end": 149.28,
+      "text": "node left for the left child and node"
+    },
+    {
+      "start": 146.56,
+      "end": 151.44,
+      "text": "right for the right child if a node is a"
+    },
+    {
+      "start": 149.28,
+      "end": 153.04,
+      "text": "leaf node well then these will be null"
+    },
+    {
+      "start": 151.44,
+      "end": 155.28,
+      "text": "but we would still like to allocate"
+    },
+    {
+      "start": 153.04,
+      "end": 157.67999999999998,
+      "text": "space to hold children"
+    },
+    {
+      "start": 155.28,
+      "end": 159.36,
+      "text": "and within the constructor we will pass"
+    },
+    {
+      "start": 157.68,
+      "end": 162.4,
+      "text": "in some data"
+    },
+    {
+      "start": 159.36,
+      "end": 165.44000000000003,
+      "text": "int data and assign it"
+    },
+    {
+      "start": 162.4,
+      "end": 167.84,
+      "text": "this dot data equals data"
+    },
+    {
+      "start": 165.44,
+      "end": 171.76,
+      "text": "now let's create a binary search tree"
+    },
+    {
+      "start": 167.84,
+      "end": 172.959,
+      "text": "class file new class"
+    },
+    {
+      "start": 171.76,
+      "end": 174.07999999999998,
+      "text": "binary"
+    },
+    {
+      "start": 172.959,
+      "end": 175.68,
+      "text": "search"
+    },
+    {
+      "start": 174.08,
+      "end": 177.20000000000002,
+      "text": "tree"
+    },
+    {
+      "start": 175.68,
+      "end": 180.08,
+      "text": "and within our main class let's"
+    },
+    {
+      "start": 177.2,
+      "end": 181.76,
+      "text": "instantiate a binary search tree object"
+    },
+    {
+      "start": 180.08,
+      "end": 185.20000000000002,
+      "text": "binary search tree"
+    },
+    {
+      "start": 181.76,
+      "end": 186.56,
+      "text": "i'll name this tree equals new binary"
+    },
+    {
+      "start": 185.2,
+      "end": 189.11999999999998,
+      "text": "search tree"
+    },
+    {
+      "start": 186.56,
+      "end": 191.28,
+      "text": "and within the binary search tree class"
+    },
+    {
+      "start": 189.12,
+      "end": 192.64000000000001,
+      "text": "each binary search tree should have a"
+    },
+    {
+      "start": 191.28,
+      "end": 193.519,
+      "text": "root node"
+    },
+    {
+      "start": 192.64,
+      "end": 194.879,
+      "text": "node"
+    },
+    {
+      "start": 193.519,
+      "end": 196.56,
+      "text": "root"
+    },
+    {
+      "start": 194.879,
+      "end": 199.599,
+      "text": "here are some methods we'll need an"
+    },
+    {
+      "start": 196.56,
+      "end": 202.48,
+      "text": "insert method to insert nodes public"
+    },
+    {
+      "start": 199.599,
+      "end": 205.35999999999999,
+      "text": "void insert"
+    },
+    {
+      "start": 202.48,
+      "end": 206.319,
+      "text": "and there is a parameter of a node"
+    },
+    {
+      "start": 205.36,
+      "end": 209.11999999999998,
+      "text": "node"
+    },
+    {
+      "start": 207.36,
+      "end": 211.44000000000003,
+      "text": "now let's create a second method this"
+    },
+    {
+      "start": 209.12,
+      "end": 213.84,
+      "text": "next method will be a helper method of"
+    },
+    {
+      "start": 211.44,
+      "end": 216.239,
+      "text": "the insert method so the insert method"
+    },
+    {
+      "start": 213.84,
+      "end": 219.12,
+      "text": "is going to call its helper method and"
+    },
+    {
+      "start": 216.239,
+      "end": 221.519,
+      "text": "this will be private"
+    },
+    {
+      "start": 219.12,
+      "end": 222.799,
+      "text": "the return type is node"
+    },
+    {
+      "start": 221.519,
+      "end": 224.08,
+      "text": "insert"
+    },
+    {
+      "start": 222.799,
+      "end": 226.64000000000001,
+      "text": "helper"
+    },
+    {
+      "start": 224.08,
+      "end": 228.4,
+      "text": "we need a root node node"
+    },
+    {
+      "start": 226.64,
+      "end": 230,
+      "text": "root"
+    },
+    {
+      "start": 228.4,
+      "end": 230.959,
+      "text": "and a node"
+    },
+    {
+      "start": 230,
+      "end": 234.72,
+      "text": "node"
+    },
+    {
+      "start": 232.879,
+      "end": 237.12,
+      "text": "in order for our program to compile we"
+    },
+    {
+      "start": 234.72,
+      "end": 240.08,
+      "text": "do need to return something so just as a"
+    },
+    {
+      "start": 237.12,
+      "end": 242,
+      "text": "placeholder i'm going to return null"
+    },
+    {
+      "start": 240.08,
+      "end": 243.59900000000002,
+      "text": "okay for the next method we need a"
+    },
+    {
+      "start": 242,
+      "end": 244.72,
+      "text": "display method"
+    },
+    {
+      "start": 243.599,
+      "end": 245.67999999999998,
+      "text": "public"
+    },
+    {
+      "start": 244.72,
+      "end": 248.239,
+      "text": "void"
+    },
+    {
+      "start": 245.68,
+      "end": 248.239,
+      "text": "display"
+    },
+    {
+      "start": 248.64,
+      "end": 251.67999999999998,
+      "text": "and helper method"
+    },
+    {
+      "start": 250.4,
+      "end": 253.04,
+      "text": "private"
+    },
+    {
+      "start": 251.68,
+      "end": 255.28,
+      "text": "void"
+    },
+    {
+      "start": 253.04,
+      "end": 257.68,
+      "text": "display"
+    },
+    {
+      "start": 255.28,
+      "end": 260.079,
+      "text": "helper"
+    },
+    {
+      "start": 257.68,
+      "end": 264.24,
+      "text": "and this has one parameter a root node"
+    },
+    {
+      "start": 260.079,
+      "end": 265.44,
+      "text": "node root next method is a search method"
+    },
+    {
+      "start": 264.24,
+      "end": 270.24,
+      "text": "public"
+    },
+    {
+      "start": 265.44,
+      "end": 272.32,
+      "text": "boolean we're returning a boolean search"
+    },
+    {
+      "start": 270.24,
+      "end": 273.36,
+      "text": "and the parameter is"
+    },
+    {
+      "start": 272.32,
+      "end": 274.4,
+      "text": "int"
+    },
+    {
+      "start": 273.36,
+      "end": 278.16,
+      "text": "data"
+    },
+    {
+      "start": 274.4,
+      "end": 278.15999999999997,
+      "text": "and we will need a helper method"
+    },
+    {
+      "start": 279.04,
+      "end": 282.24,
+      "text": "private"
+    },
+    {
+      "start": 280.479,
+      "end": 284.08,
+      "text": "boolean"
+    },
+    {
+      "start": 282.24,
+      "end": 286.56,
+      "text": "search"
+    },
+    {
+      "start": 284.08,
+      "end": 288.32,
+      "text": "helper"
+    },
+    {
+      "start": 286.56,
+      "end": 289.199,
+      "text": "there are two parameters"
+    },
+    {
+      "start": 288.32,
+      "end": 290.479,
+      "text": "node"
+    },
+    {
+      "start": 289.199,
+      "end": 291.759,
+      "text": "root"
+    },
+    {
+      "start": 290.479,
+      "end": 292.96,
+      "text": "and int"
+    },
+    {
+      "start": 291.759,
+      "end": 294.96000000000004,
+      "text": "data"
+    },
+    {
+      "start": 292.96,
+      "end": 297.28,
+      "text": "again we do need to return something i'm"
+    },
+    {
+      "start": 294.96,
+      "end": 299.919,
+      "text": "going to return false just as a"
+    },
+    {
+      "start": 297.28,
+      "end": 299.919,
+      "text": "placeholder"
+    },
+    {
+      "start": 300.16,
+      "end": 304.16,
+      "text": "okay next method is a remove method"
+    },
+    {
+      "start": 302.96,
+      "end": 305.039,
+      "text": "public"
+    },
+    {
+      "start": 304.16,
+      "end": 307.44,
+      "text": "void"
+    },
+    {
+      "start": 305.039,
+      "end": 311.52,
+      "text": "remove"
+    },
+    {
+      "start": 307.44,
+      "end": 314,
+      "text": "and the parameter is int data"
+    },
+    {
+      "start": 311.52,
+      "end": 316.639,
+      "text": "and we'll need a helper method"
+    },
+    {
+      "start": 314,
+      "end": 317.84,
+      "text": "the return type is node"
+    },
+    {
+      "start": 316.639,
+      "end": 321.44,
+      "text": "remove"
+    },
+    {
+      "start": 317.84,
+      "end": 323.75899999999996,
+      "text": "helper the two parameters are node root"
+    },
+    {
+      "start": 321.44,
+      "end": 325.6,
+      "text": "and int data"
+    },
+    {
+      "start": 323.759,
+      "end": 328.16,
+      "text": "we do have to return something so as a"
+    },
+    {
+      "start": 325.6,
+      "end": 330,
+      "text": "placeholder i'm going to return null our"
+    },
+    {
+      "start": 328.16,
+      "end": 332.639,
+      "text": "remove helper method is also going to"
+    },
+    {
+      "start": 330,
+      "end": 334.88,
+      "text": "rely on two separate methods one to find"
+    },
+    {
+      "start": 332.639,
+      "end": 336.639,
+      "text": "a successor and another to find a"
+    },
+    {
+      "start": 334.88,
+      "end": 338.4,
+      "text": "predecessor this is in case we're"
+    },
+    {
+      "start": 336.639,
+      "end": 342,
+      "text": "deleting nodes we have to shift nodes"
+    },
+    {
+      "start": 338.4,
+      "end": 343.039,
+      "text": "around so this will be private"
+    },
+    {
+      "start": 342,
+      "end": 345.84,
+      "text": "int"
+    },
+    {
+      "start": 343.039,
+      "end": 347.84,
+      "text": "successor"
+    },
+    {
+      "start": 345.84,
+      "end": 348.88,
+      "text": "and we will pass in"
+    },
+    {
+      "start": 347.84,
+      "end": 350.63899999999995,
+      "text": "node"
+    },
+    {
+      "start": 348.88,
+      "end": 352.24,
+      "text": "route"
+    },
+    {
+      "start": 350.639,
+      "end": 354.96000000000004,
+      "text": "and we need to return something let's"
+    },
+    {
+      "start": 352.24,
+      "end": 357.52,
+      "text": "return zero as a placeholder and let's"
+    },
+    {
+      "start": 354.96,
+      "end": 359.039,
+      "text": "copy this paste it and this will be a"
+    },
+    {
+      "start": 357.52,
+      "end": 361.84,
+      "text": "method"
+    },
+    {
+      "start": 359.039,
+      "end": 361.84,
+      "text": "predecessor"
+    },
+    {
+      "start": 362,
+      "end": 367.44,
+      "text": "and that will be it so let's close these"
+    },
+    {
+      "start": 364.24,
+      "end": 370.24,
+      "text": "for now and begin with the insert method"
+    },
+    {
+      "start": 367.44,
+      "end": 372.639,
+      "text": "so with the insert method we will assign"
+    },
+    {
+      "start": 370.24,
+      "end": 374,
+      "text": "our root node equal to"
+    },
+    {
+      "start": 372.639,
+      "end": 375.28000000000003,
+      "text": "insert"
+    },
+    {
+      "start": 374,
+      "end": 377.12,
+      "text": "helper"
+    },
+    {
+      "start": 375.28,
+      "end": 379.35999999999996,
+      "text": "method"
+    },
+    {
+      "start": 377.12,
+      "end": 380.96,
+      "text": "pass in our root node"
+    },
+    {
+      "start": 379.36,
+      "end": 382.56,
+      "text": "and a node"
+    },
+    {
+      "start": 380.96,
+      "end": 384.88,
+      "text": "so the reason that we're using helper"
+    },
+    {
+      "start": 382.56,
+      "end": 386.8,
+      "text": "methods is that we'll be using recursion"
+    },
+    {
+      "start": 384.88,
+      "end": 389.039,
+      "text": "so it's a lot easier to use recursion if"
+    },
+    {
+      "start": 386.8,
+      "end": 391.12,
+      "text": "you have a helper method within the"
+    },
+    {
+      "start": 389.039,
+      "end": 394.96,
+      "text": "insert helper method"
+    },
+    {
+      "start": 391.12,
+      "end": 397.759,
+      "text": "let's declare int data equals"
+    },
+    {
+      "start": 394.96,
+      "end": 400.08,
+      "text": "our nodes data node is the node that"
+    },
+    {
+      "start": 397.759,
+      "end": 402.08000000000004,
+      "text": "we're passing in to insert"
+    },
+    {
+      "start": 400.08,
+      "end": 403.919,
+      "text": "so let's check to see if our root node"
+    },
+    {
+      "start": 402.08,
+      "end": 405.28,
+      "text": "is assigned or not"
+    },
+    {
+      "start": 403.919,
+      "end": 408.56,
+      "text": "so if"
+    },
+    {
+      "start": 405.28,
+      "end": 410.479,
+      "text": "our root is equal to null then we should"
+    },
+    {
+      "start": 408.56,
+      "end": 413.599,
+      "text": "probably assign this node to the root"
+    },
+    {
+      "start": 410.479,
+      "end": 415.84,
+      "text": "node because well this is the first node"
+    },
+    {
+      "start": 413.599,
+      "end": 418.08,
+      "text": "root equals node"
+    },
+    {
+      "start": 415.84,
+      "end": 420.23999999999995,
+      "text": "return root"
+    },
+    {
+      "start": 418.08,
+      "end": 422.31899999999996,
+      "text": "if root is not null we have to compare"
+    },
+    {
+      "start": 420.24,
+      "end": 425.759,
+      "text": "the data to see if it's less than a root"
+    },
+    {
+      "start": 422.319,
+      "end": 427.44,
+      "text": "or greater than our root else if"
+    },
+    {
+      "start": 425.759,
+      "end": 429.199,
+      "text": "our data"
+    },
+    {
+      "start": 427.44,
+      "end": 431.759,
+      "text": "is less than"
+    },
+    {
+      "start": 429.199,
+      "end": 434.24,
+      "text": "the data of the root node"
+    },
+    {
+      "start": 431.759,
+      "end": 436.47900000000004,
+      "text": "then we are going to assign this node as"
+    },
+    {
+      "start": 434.24,
+      "end": 439.759,
+      "text": "the left child of our root node"
+    },
+    {
+      "start": 436.479,
+      "end": 440.96,
+      "text": "are roots left child root dot left"
+    },
+    {
+      "start": 439.759,
+      "end": 443.039,
+      "text": "equals"
+    },
+    {
+      "start": 440.96,
+      "end": 444.23999999999995,
+      "text": "and we will use recursion"
+    },
+    {
+      "start": 443.039,
+      "end": 447.12,
+      "text": "insert"
+    },
+    {
+      "start": 444.24,
+      "end": 451.68,
+      "text": "helper method"
+    },
+    {
+      "start": 447.12,
+      "end": 453.199,
+      "text": "pass in our roots left node and our node"
+    },
+    {
+      "start": 451.68,
+      "end": 455.52,
+      "text": "the root node is going to change with"
+    },
+    {
+      "start": 453.199,
+      "end": 457.68,
+      "text": "recursion at first it's going to be the"
+    },
+    {
+      "start": 455.52,
+      "end": 459.919,
+      "text": "root node of the entire tree"
+    },
+    {
+      "start": 457.68,
+      "end": 462,
+      "text": "after recursion we're examining the root"
+    },
+    {
+      "start": 459.919,
+      "end": 464.479,
+      "text": "node of a subtree"
+    },
+    {
+      "start": 462,
+      "end": 467.28,
+      "text": "so if we're passing in the left child of"
+    },
+    {
+      "start": 464.479,
+      "end": 469.52,
+      "text": "the original root node well then that"
+    },
+    {
+      "start": 467.28,
+      "end": 470.96,
+      "text": "left child is now the root node of a"
+    },
+    {
+      "start": 469.52,
+      "end": 473.84,
+      "text": "subtree that we're currently working"
+    },
+    {
+      "start": 470.96,
+      "end": 476.63899999999995,
+      "text": "with so else if the data is less than"
+    },
+    {
+      "start": 473.84,
+      "end": 478.4,
+      "text": "the current root node we go left if it's"
+    },
+    {
+      "start": 476.639,
+      "end": 480.879,
+      "text": "greater than the root node then we will"
+    },
+    {
+      "start": 478.4,
+      "end": 480.87899999999996,
+      "text": "go right"
+    },
+    {
+      "start": 480.96,
+      "end": 485.599,
+      "text": "else"
+    },
+    {
+      "start": 482,
+      "end": 486.72,
+      "text": "root dot right that's the right child"
+    },
+    {
+      "start": 485.599,
+      "end": 487.84,
+      "text": "equals"
+    },
+    {
+      "start": 486.72,
+      "end": 490.16,
+      "text": "insert"
+    },
+    {
+      "start": 487.84,
+      "end": 493.52,
+      "text": "helper method"
+    },
+    {
+      "start": 490.16,
+      "end": 495.84000000000003,
+      "text": "pass in root dot write"
+    },
+    {
+      "start": 493.52,
+      "end": 497.35999999999996,
+      "text": "and our node and it's the same process"
+    },
+    {
+      "start": 495.84,
+      "end": 499.52,
+      "text": "all over again"
+    },
+    {
+      "start": 497.36,
+      "end": 501.28000000000003,
+      "text": "and at the end we will return the"
+    },
+    {
+      "start": 499.52,
+      "end": 503.84,
+      "text": "current root node"
+    },
+    {
+      "start": 501.28,
+      "end": 506.55999999999995,
+      "text": "okay that is it for the insert method"
+    },
+    {
+      "start": 503.84,
+      "end": 508.15999999999997,
+      "text": "and the insert helper method so let's"
+    },
+    {
+      "start": 506.56,
+      "end": 510.24,
+      "text": "insert a few nodes"
+    },
+    {
+      "start": 508.16,
+      "end": 512.88,
+      "text": "although we can't yet display them"
+    },
+    {
+      "start": 510.24,
+      "end": 516.08,
+      "text": "let's insert some anonymous nodes"
+    },
+    {
+      "start": 512.88,
+      "end": 519.039,
+      "text": "tree dot insert and we can pass in a"
+    },
+    {
+      "start": 516.08,
+      "end": 521.6800000000001,
+      "text": "node either a node name or an anonymous"
+    },
+    {
+      "start": 519.039,
+      "end": 523.519,
+      "text": "node so let's pass in some anonymous"
+    },
+    {
+      "start": 521.68,
+      "end": 525.92,
+      "text": "nodes"
+    },
+    {
+      "start": 523.519,
+      "end": 528.9590000000001,
+      "text": "uh let's pass in the number five or some"
+    },
+    {
+      "start": 525.92,
+      "end": 531.12,
+      "text": "other number of your choosing"
+    },
+    {
+      "start": 528.959,
+      "end": 533.92,
+      "text": "and let's pass in a bunch of numbers"
+    },
+    {
+      "start": 531.12,
+      "end": 535.6,
+      "text": "how about one and nine make sure these"
+    },
+    {
+      "start": 533.92,
+      "end": 538.7199999999999,
+      "text": "are not in order"
+    },
+    {
+      "start": 535.6,
+      "end": 539.6,
+      "text": "seven and three"
+    },
+    {
+      "start": 538.72,
+      "end": 542.399,
+      "text": "six"
+    },
+    {
+      "start": 539.6,
+      "end": 544.399,
+      "text": "four and maybe one more"
+    },
+    {
+      "start": 542.399,
+      "end": 546.56,
+      "text": "eight if you run and compile this there"
+    },
+    {
+      "start": 544.399,
+      "end": 549.36,
+      "text": "is nothing obvious that really happens"
+    },
+    {
+      "start": 546.56,
+      "end": 551.04,
+      "text": "so let's work on a display method next"
+    },
+    {
+      "start": 549.36,
+      "end": 554.9590000000001,
+      "text": "so with the display method we will"
+    },
+    {
+      "start": 551.04,
+      "end": 557.76,
+      "text": "invoke our helper method display helper"
+    },
+    {
+      "start": 554.959,
+      "end": 559.1999999999999,
+      "text": "pass in the root node within the display"
+    },
+    {
+      "start": 557.76,
+      "end": 561.76,
+      "text": "helper method we're going to check to"
+    },
+    {
+      "start": 559.2,
+      "end": 564,
+      "text": "see if the root node of our subtree does"
+    },
+    {
+      "start": 561.76,
+      "end": 565.519,
+      "text": "not equal null"
+    },
+    {
+      "start": 564,
+      "end": 569.04,
+      "text": "so if"
+    },
+    {
+      "start": 565.519,
+      "end": 570.48,
+      "text": "root does not equal null"
+    },
+    {
+      "start": 569.04,
+      "end": 573.36,
+      "text": "if you would like to display these in"
+    },
+    {
+      "start": 570.48,
+      "end": 575.12,
+      "text": "order we can use in order traversal and"
+    },
+    {
+      "start": 573.36,
+      "end": 578.88,
+      "text": "that uses recursion"
+    },
+    {
+      "start": 575.12,
+      "end": 582.88,
+      "text": "so invoke the display helper method"
+    },
+    {
+      "start": 578.88,
+      "end": 585.8389999999999,
+      "text": "pass in the root child's left node root"
+    },
+    {
+      "start": 582.88,
+      "end": 588.56,
+      "text": "dot left if we're using recursion the"
+    },
+    {
+      "start": 585.839,
+      "end": 591.2790000000001,
+      "text": "first piece of data that's displayed is"
+    },
+    {
+      "start": 588.56,
+      "end": 593.279,
+      "text": "the least value and these values will be"
+    },
+    {
+      "start": 591.279,
+      "end": 595.2,
+      "text": "displayed in increasing order"
+    },
+    {
+      "start": 593.279,
+      "end": 597.76,
+      "text": "technically the term is non-decreasing"
+    },
+    {
+      "start": 595.2,
+      "end": 599.9200000000001,
+      "text": "but think of it as ascending order so"
+    },
+    {
+      "start": 597.76,
+      "end": 602.48,
+      "text": "the very first value is going to be the"
+    },
+    {
+      "start": 599.92,
+      "end": 604.68,
+      "text": "least one followed by the root node of"
+    },
+    {
+      "start": 602.48,
+      "end": 608,
+      "text": "this subtree"
+    },
+    {
+      "start": 604.68,
+      "end": 610,
+      "text": "system.out.printline root.data"
+    },
+    {
+      "start": 608,
+      "end": 612.399,
+      "text": "in our first subtree the data all the"
+    },
+    {
+      "start": 610,
+      "end": 614.8,
+      "text": "way to the left is one and the root node"
+    },
+    {
+      "start": 612.399,
+      "end": 616.48,
+      "text": "of that subtree is two then we need the"
+    },
+    {
+      "start": 614.8,
+      "end": 618.8,
+      "text": "right child which should theoretically"
+    },
+    {
+      "start": 616.48,
+      "end": 621.44,
+      "text": "be three so again we'll invoke the"
+    },
+    {
+      "start": 618.8,
+      "end": 623.92,
+      "text": "display helper method and pass in the"
+    },
+    {
+      "start": 621.44,
+      "end": 626.1600000000001,
+      "text": "right child so this is in order"
+    },
+    {
+      "start": 623.92,
+      "end": 628.7199999999999,
+      "text": "traversal all of the nodes will be"
+    },
+    {
+      "start": 626.16,
+      "end": 629.92,
+      "text": "displayed in non-decreasing order so"
+    },
+    {
+      "start": 628.72,
+      "end": 631.44,
+      "text": "let's try this"
+    },
+    {
+      "start": 629.92,
+      "end": 635.68,
+      "text": "at the end of our main class let's"
+    },
+    {
+      "start": 631.44,
+      "end": 638.24,
+      "text": "invoke tree dot display"
+    },
+    {
+      "start": 635.68,
+      "end": 640.56,
+      "text": "and see what happens"
+    },
+    {
+      "start": 638.24,
+      "end": 642.24,
+      "text": "yeah there we go"
+    },
+    {
+      "start": 640.56,
+      "end": 644.3199999999999,
+      "text": "all of the nodes within our binary"
+    },
+    {
+      "start": 642.24,
+      "end": 645.92,
+      "text": "search tree are now in order if you"
+    },
+    {
+      "start": 644.32,
+      "end": 648.399,
+      "text": "would like this in reverse order you can"
+    },
+    {
+      "start": 645.92,
+      "end": 650.399,
+      "text": "just change these methods around replace"
+    },
+    {
+      "start": 648.399,
+      "end": 653.04,
+      "text": "left with right"
+    },
+    {
+      "start": 650.399,
+      "end": 655.68,
+      "text": "and right with left"
+    },
+    {
+      "start": 653.04,
+      "end": 658.079,
+      "text": "and these are now in decreasing order"
+    },
+    {
+      "start": 655.68,
+      "end": 660.88,
+      "text": "but let's change that back"
+    },
+    {
+      "start": 658.079,
+      "end": 663.5999999999999,
+      "text": "okay up next we have the search methods"
+    },
+    {
+      "start": 660.88,
+      "end": 665.76,
+      "text": "okay search will return"
+    },
+    {
+      "start": 663.6,
+      "end": 668,
+      "text": "then invoke the search"
+    },
+    {
+      "start": 665.76,
+      "end": 670.079,
+      "text": "helper method"
+    },
+    {
+      "start": 668,
+      "end": 671.839,
+      "text": "pass in our root node"
+    },
+    {
+      "start": 670.079,
+      "end": 674.8,
+      "text": "as well as some data"
+    },
+    {
+      "start": 671.839,
+      "end": 677.12,
+      "text": "within the search helper class"
+    },
+    {
+      "start": 674.8,
+      "end": 678.7199999999999,
+      "text": "we'll check to see if root is equal to"
+    },
+    {
+      "start": 677.12,
+      "end": 680.9590000000001,
+      "text": "null"
+    },
+    {
+      "start": 678.72,
+      "end": 683.36,
+      "text": "that means our tree is empty so of"
+    },
+    {
+      "start": 680.959,
+      "end": 684.64,
+      "text": "course we can't search for anything"
+    },
+    {
+      "start": 683.36,
+      "end": 686.24,
+      "text": "return"
+    },
+    {
+      "start": 684.64,
+      "end": 687.8389999999999,
+      "text": "false"
+    },
+    {
+      "start": 686.24,
+      "end": 689.6,
+      "text": "then add"
+    },
+    {
+      "start": 687.839,
+      "end": 693.9200000000001,
+      "text": "else if"
+    },
+    {
+      "start": 689.6,
+      "end": 695.2,
+      "text": "our root dot data is equal to data that"
+    },
+    {
+      "start": 693.92,
+      "end": 697.1999999999999,
+      "text": "means we found the data that we're"
+    },
+    {
+      "start": 695.2,
+      "end": 699.44,
+      "text": "looking for there's a match then we're"
+    },
+    {
+      "start": 697.2,
+      "end": 701.6800000000001,
+      "text": "going to return true"
+    },
+    {
+      "start": 699.44,
+      "end": 702.6400000000001,
+      "text": "we found what we're looking for"
+    },
+    {
+      "start": 701.68,
+      "end": 704.8,
+      "text": "else"
+    },
+    {
+      "start": 702.64,
+      "end": 706.079,
+      "text": "if our roots"
+    },
+    {
+      "start": 704.8,
+      "end": 708.3199999999999,
+      "text": "data"
+    },
+    {
+      "start": 706.079,
+      "end": 710.3199999999999,
+      "text": "is greater than our current data that"
+    },
+    {
+      "start": 708.32,
+      "end": 711.44,
+      "text": "we're looking for that means we need to"
+    },
+    {
+      "start": 710.32,
+      "end": 712.9590000000001,
+      "text": "go left"
+    },
+    {
+      "start": 711.44,
+      "end": 716.48,
+      "text": "so return"
+    },
+    {
+      "start": 712.959,
+      "end": 720.3199999999999,
+      "text": "then invoke the search helper method"
+    },
+    {
+      "start": 716.48,
+      "end": 722.9590000000001,
+      "text": "pass in the left child root dot left and"
+    },
+    {
+      "start": 720.32,
+      "end": 724.399,
+      "text": "the left child is now the root node of"
+    },
+    {
+      "start": 722.959,
+      "end": 726.2399999999999,
+      "text": "the subtree"
+    },
+    {
+      "start": 724.399,
+      "end": 727.12,
+      "text": "and then you need to pass in data as"
+    },
+    {
+      "start": 726.24,
+      "end": 728.839,
+      "text": "well"
+    },
+    {
+      "start": 727.12,
+      "end": 732.9590000000001,
+      "text": "else we go"
+    },
+    {
+      "start": 728.839,
+      "end": 737.44,
+      "text": "right so copy this paste it"
+    },
+    {
+      "start": 732.959,
+      "end": 739.3599999999999,
+      "text": "return search helper root dot write and"
+    },
+    {
+      "start": 737.44,
+      "end": 740.9590000000001,
+      "text": "data and we can get rid of this return"
+    },
+    {
+      "start": 739.36,
+      "end": 742.8000000000001,
+      "text": "statement at the bottom"
+    },
+    {
+      "start": 740.959,
+      "end": 745.3599999999999,
+      "text": "okay let's try this"
+    },
+    {
+      "start": 742.8,
+      "end": 748.16,
+      "text": "so at the end of my main class let's use"
+    },
+    {
+      "start": 745.36,
+      "end": 750.8000000000001,
+      "text": "a print line statement and i will type"
+    },
+    {
+      "start": 748.16,
+      "end": 753.4399999999999,
+      "text": "tree dot search"
+    },
+    {
+      "start": 750.8,
+      "end": 756,
+      "text": "and let's search for zero none of my"
+    },
+    {
+      "start": 753.44,
+      "end": 758.9590000000001,
+      "text": "nodes have zero as a piece of data so"
+    },
+    {
+      "start": 756,
+      "end": 760.959,
+      "text": "this should return false uh let's search"
+    },
+    {
+      "start": 758.959,
+      "end": 763.1199999999999,
+      "text": "for one now"
+    },
+    {
+      "start": 760.959,
+      "end": 764.56,
+      "text": "that returns true there's a one within"
+    },
+    {
+      "start": 763.12,
+      "end": 766.88,
+      "text": "one of my nodes"
+    },
+    {
+      "start": 764.56,
+      "end": 768.6389999999999,
+      "text": "what about nine"
+    },
+    {
+      "start": 766.88,
+      "end": 771.2,
+      "text": "that is also true"
+    },
+    {
+      "start": 768.639,
+      "end": 773.04,
+      "text": "and let's try ten"
+    },
+    {
+      "start": 771.2,
+      "end": 776.24,
+      "text": "and that is false"
+    },
+    {
+      "start": 773.04,
+      "end": 779.519,
+      "text": "okay so those are the search methods"
+    },
+    {
+      "start": 776.24,
+      "end": 782.32,
+      "text": "and lastly we have the remove methods as"
+    },
+    {
+      "start": 779.519,
+      "end": 783.6,
+      "text": "well as successor and predecessor now"
+    },
+    {
+      "start": 782.32,
+      "end": 785.0400000000001,
+      "text": "these methods are going to be a little"
+    },
+    {
+      "start": 783.6,
+      "end": 787.36,
+      "text": "bit tough but i'll try my best to"
+    },
+    {
+      "start": 785.04,
+      "end": 789.36,
+      "text": "explain it so within an if statement"
+    },
+    {
+      "start": 787.36,
+      "end": 792.16,
+      "text": "let's check to see if this data even"
+    },
+    {
+      "start": 789.36,
+      "end": 795.44,
+      "text": "exists first so let's invoke the search"
+    },
+    {
+      "start": 792.16,
+      "end": 798.079,
+      "text": "method and pass in our data so this"
+    },
+    {
+      "start": 795.44,
+      "end": 799.7600000000001,
+      "text": "returns a boolean true or false"
+    },
+    {
+      "start": 798.079,
+      "end": 802.56,
+      "text": "if we do find the data that we're"
+    },
+    {
+      "start": 799.76,
+      "end": 805.04,
+      "text": "looking for then let's invoke the remove"
+    },
+    {
+      "start": 802.56,
+      "end": 807.5189999999999,
+      "text": "helper method"
+    },
+    {
+      "start": 805.04,
+      "end": 808.56,
+      "text": "pass in our root node as well as our"
+    },
+    {
+      "start": 807.519,
+      "end": 810.639,
+      "text": "data"
+    },
+    {
+      "start": 808.56,
+      "end": 812.959,
+      "text": "then within an else statement and this"
+    },
+    {
+      "start": 810.639,
+      "end": 816.0790000000001,
+      "text": "part's optional uh let's let the user"
+    },
+    {
+      "start": 812.959,
+      "end": 818.3199999999999,
+      "text": "know that we can't find that data"
+    },
+    {
+      "start": 816.079,
+      "end": 820.88,
+      "text": "data plus"
+    },
+    {
+      "start": 818.32,
+      "end": 822.639,
+      "text": "could not be found"
+    },
+    {
+      "start": 820.88,
+      "end": 824.56,
+      "text": "so just to test things real quick i'm"
+    },
+    {
+      "start": 822.639,
+      "end": 825.76,
+      "text": "going to remove some data that doesn't"
+    },
+    {
+      "start": 824.56,
+      "end": 827.76,
+      "text": "exist"
+    },
+    {
+      "start": 825.76,
+      "end": 830.079,
+      "text": "tree dot remove"
+    },
+    {
+      "start": 827.76,
+      "end": 832.48,
+      "text": "zero"
+    },
+    {
+      "start": 830.079,
+      "end": 835.279,
+      "text": "zero cannot be found now let's move on"
+    },
+    {
+      "start": 832.48,
+      "end": 836.8000000000001,
+      "text": "to the remove helper method"
+    },
+    {
+      "start": 835.279,
+      "end": 840.959,
+      "text": "the first thing that we'll do is check"
+    },
+    {
+      "start": 836.8,
+      "end": 844.7199999999999,
+      "text": "to see if our root node is equal to null"
+    },
+    {
+      "start": 840.959,
+      "end": 848.399,
+      "text": "if our root node is equal to null"
+    },
+    {
+      "start": 844.72,
+      "end": 851.279,
+      "text": "then let's return the root node"
+    },
+    {
+      "start": 848.399,
+      "end": 853.44,
+      "text": "then within an else if statement let's"
+    },
+    {
+      "start": 851.279,
+      "end": 854.959,
+      "text": "check to see if the data that we're"
+    },
+    {
+      "start": 853.44,
+      "end": 858.72,
+      "text": "trying to remove"
+    },
+    {
+      "start": 854.959,
+      "end": 860.88,
+      "text": "is less than the data of our root node"
+    },
+    {
+      "start": 858.72,
+      "end": 864.5600000000001,
+      "text": "if it is we need to go left down the"
+    },
+    {
+      "start": 860.88,
+      "end": 865.92,
+      "text": "binary tree root dot left"
+    },
+    {
+      "start": 864.56,
+      "end": 868.56,
+      "text": "equals"
+    },
+    {
+      "start": 865.92,
+      "end": 871.199,
+      "text": "then invoke the remove helper method"
+    },
+    {
+      "start": 868.56,
+      "end": 874.56,
+      "text": "pass in the left child of the root node"
+    },
+    {
+      "start": 871.199,
+      "end": 876.88,
+      "text": "root.left as well as our data so we're"
+    },
+    {
+      "start": 874.56,
+      "end": 878.88,
+      "text": "going to go as far left as we can then"
+    },
+    {
+      "start": 876.88,
+      "end": 880.72,
+      "text": "add an else if statement"
+    },
+    {
+      "start": 878.88,
+      "end": 883.68,
+      "text": "else if"
+    },
+    {
+      "start": 880.72,
+      "end": 886.5600000000001,
+      "text": "data is greater than the data of the"
+    },
+    {
+      "start": 883.68,
+      "end": 890.959,
+      "text": "root node then we will go right so let's"
+    },
+    {
+      "start": 886.56,
+      "end": 895.04,
+      "text": "copy this paste it root dot write equals"
+    },
+    {
+      "start": 890.959,
+      "end": 896.4799999999999,
+      "text": "remove helper pass in root dot right as"
+    },
+    {
+      "start": 895.04,
+      "end": 898.7199999999999,
+      "text": "well as our data"
+    },
+    {
+      "start": 896.48,
+      "end": 900.5600000000001,
+      "text": "then add an else statement if we reach"
+    },
+    {
+      "start": 898.72,
+      "end": 902.5600000000001,
+      "text": "the else statement that means that we"
+    },
+    {
+      "start": 900.56,
+      "end": 904.959,
+      "text": "have found our node and i'll just add a"
+    },
+    {
+      "start": 902.56,
+      "end": 906.959,
+      "text": "note to explain that if the node we're"
+    },
+    {
+      "start": 904.959,
+      "end": 908.4799999999999,
+      "text": "trying to remove has children that kind"
+    },
+    {
+      "start": 906.959,
+      "end": 910.56,
+      "text": "of complicates things then we have to"
+    },
+    {
+      "start": 908.48,
+      "end": 912.32,
+      "text": "shift the nodes around but first let's"
+    },
+    {
+      "start": 910.56,
+      "end": 914.4799999999999,
+      "text": "check to see if it's a leaf node then"
+    },
+    {
+      "start": 912.32,
+      "end": 917.279,
+      "text": "that's really easy within an if"
+    },
+    {
+      "start": 914.48,
+      "end": 918.72,
+      "text": "statement we will check to see if the"
+    },
+    {
+      "start": 917.279,
+      "end": 920.56,
+      "text": "left child"
+    },
+    {
+      "start": 918.72,
+      "end": 923.12,
+      "text": "is equal to null"
+    },
+    {
+      "start": 920.56,
+      "end": 925.3599999999999,
+      "text": "and the right child"
+    },
+    {
+      "start": 923.12,
+      "end": 927.12,
+      "text": "is also equal to null"
+    },
+    {
+      "start": 925.36,
+      "end": 929.36,
+      "text": "that means that the node that we're"
+    },
+    {
+      "start": 927.12,
+      "end": 930.88,
+      "text": "trying to remove is a leaf node and"
+    },
+    {
+      "start": 929.36,
+      "end": 933.1990000000001,
+      "text": "that's really simple we don't need to"
+    },
+    {
+      "start": 930.88,
+      "end": 936.24,
+      "text": "shift any nodes around we can just set"
+    },
+    {
+      "start": 933.199,
+      "end": 938.3199999999999,
+      "text": "this current root node equal to null"
+    },
+    {
+      "start": 936.24,
+      "end": 940.399,
+      "text": "however if the node we're attempting to"
+    },
+    {
+      "start": 938.32,
+      "end": 942.48,
+      "text": "delete has a right child"
+    },
+    {
+      "start": 940.399,
+      "end": 944.399,
+      "text": "will have to shift those nodes around"
+    },
+    {
+      "start": 942.48,
+      "end": 946.32,
+      "text": "and find a successor"
+    },
+    {
+      "start": 944.399,
+      "end": 950.399,
+      "text": "else if"
+    },
+    {
+      "start": 946.32,
+      "end": 952.5600000000001,
+      "text": "root dot right does not equal no"
+    },
+    {
+      "start": 950.399,
+      "end": 955.92,
+      "text": "that means there's a right child"
+    },
+    {
+      "start": 952.56,
+      "end": 957.7589999999999,
+      "text": "and we need to find a successor"
+    },
+    {
+      "start": 955.92,
+      "end": 959.5999999999999,
+      "text": "to replace"
+    },
+    {
+      "start": 957.759,
+      "end": 961.36,
+      "text": "this node"
+    },
+    {
+      "start": 959.6,
+      "end": 962.24,
+      "text": "so we will assign"
+    },
+    {
+      "start": 961.36,
+      "end": 963.839,
+      "text": "root"
+    },
+    {
+      "start": 962.24,
+      "end": 966.9590000000001,
+      "text": "dot data"
+    },
+    {
+      "start": 963.839,
+      "end": 969.36,
+      "text": "is equal to the successor method which"
+    },
+    {
+      "start": 966.959,
+      "end": 972.2399999999999,
+      "text": "will find a successor for us"
+    },
+    {
+      "start": 969.36,
+      "end": 974.9590000000001,
+      "text": "and pass in the current root node then"
+    },
+    {
+      "start": 972.24,
+      "end": 977.92,
+      "text": "take root dot write"
+    },
+    {
+      "start": 974.959,
+      "end": 978.88,
+      "text": "equals and invoke the remove helper"
+    },
+    {
+      "start": 977.92,
+      "end": 982.56,
+      "text": "method"
+    },
+    {
+      "start": 978.88,
+      "end": 985.36,
+      "text": "pass in the right child root.right"
+    },
+    {
+      "start": 982.56,
+      "end": 987.1199999999999,
+      "text": "as well as root.data"
+    },
+    {
+      "start": 985.36,
+      "end": 989.92,
+      "text": "so when we delete a node that will"
+    },
+    {
+      "start": 987.12,
+      "end": 991.759,
+      "text": "create a gap and if there's a child well"
+    },
+    {
+      "start": 989.92,
+      "end": 993.04,
+      "text": "we don't want that child to be lost we"
+    },
+    {
+      "start": 991.759,
+      "end": 995.6800000000001,
+      "text": "don't want that child to become an"
+    },
+    {
+      "start": 993.04,
+      "end": 998.16,
+      "text": "orphan so we will link a child to that"
+    },
+    {
+      "start": 995.68,
+      "end": 1000.56,
+      "text": "spot where we deleted a node now if"
+    },
+    {
+      "start": 998.16,
+      "end": 1003.12,
+      "text": "there's a left child we have a slightly"
+    },
+    {
+      "start": 1000.56,
+      "end": 1004.16,
+      "text": "similar procedure so we can use an else"
+    },
+    {
+      "start": 1003.12,
+      "end": 1006.24,
+      "text": "statement"
+    },
+    {
+      "start": 1004.16,
+      "end": 1009.12,
+      "text": "take root.data"
+    },
+    {
+      "start": 1006.24,
+      "end": 1011.04,
+      "text": "and invoke the predecessor method"
+    },
+    {
+      "start": 1009.12,
+      "end": 1015.04,
+      "text": "take this line of code"
+    },
+    {
+      "start": 1011.04,
+      "end": 1018.079,
+      "text": "paste it root dot left equals remove"
+    },
+    {
+      "start": 1015.04,
+      "end": 1019.36,
+      "text": "helper method pass in the left child of"
+    },
+    {
+      "start": 1018.079,
+      "end": 1022.2399999999999,
+      "text": "the root node"
+    },
+    {
+      "start": 1019.36,
+      "end": 1024.72,
+      "text": "this else statement will find a"
+    },
+    {
+      "start": 1022.24,
+      "end": 1028.16,
+      "text": "predecessor"
+    },
+    {
+      "start": 1024.72,
+      "end": 1031.52,
+      "text": "to replace this node"
+    },
+    {
+      "start": 1028.16,
+      "end": 1034.16,
+      "text": "and at the end we will return root"
+    },
+    {
+      "start": 1031.52,
+      "end": 1036.6399999999999,
+      "text": "so we can close out of these two methods"
+    },
+    {
+      "start": 1034.16,
+      "end": 1038.88,
+      "text": "and we can open up the successor and"
+    },
+    {
+      "start": 1036.64,
+      "end": 1040.7990000000002,
+      "text": "predecessor methods what we're doing"
+    },
+    {
+      "start": 1038.88,
+      "end": 1042.64,
+      "text": "with the successor method is that we're"
+    },
+    {
+      "start": 1040.799,
+      "end": 1044,
+      "text": "attempting to find"
+    },
+    {
+      "start": 1042.64,
+      "end": 1045.439,
+      "text": "the least"
+    },
+    {
+      "start": 1044,
+      "end": 1048,
+      "text": "value"
+    },
+    {
+      "start": 1045.439,
+      "end": 1049.1200000000001,
+      "text": "below the right"
+    },
+    {
+      "start": 1048,
+      "end": 1051.2,
+      "text": "child"
+    },
+    {
+      "start": 1049.12,
+      "end": 1053.76,
+      "text": "of this root node"
+    },
+    {
+      "start": 1051.2,
+      "end": 1055.52,
+      "text": "we will assign the current root node"
+    },
+    {
+      "start": 1053.76,
+      "end": 1057.52,
+      "text": "equal to root"
+    },
+    {
+      "start": 1055.52,
+      "end": 1059.84,
+      "text": "dot right"
+    },
+    {
+      "start": 1057.52,
+      "end": 1061.76,
+      "text": "then within a while loop"
+    },
+    {
+      "start": 1059.84,
+      "end": 1064.8799999999999,
+      "text": "we will take root"
+    },
+    {
+      "start": 1061.76,
+      "end": 1066.8799999999999,
+      "text": "dot left and check to see if it is not"
+    },
+    {
+      "start": 1064.88,
+      "end": 1070.3200000000002,
+      "text": "equal to null"
+    },
+    {
+      "start": 1066.88,
+      "end": 1074,
+      "text": "while this condition is true take root"
+    },
+    {
+      "start": 1070.32,
+      "end": 1075.9189999999999,
+      "text": "set the sequel to root dot left"
+    },
+    {
+      "start": 1074,
+      "end": 1078.24,
+      "text": "and at the end return"
+    },
+    {
+      "start": 1075.919,
+      "end": 1079.8400000000001,
+      "text": "root dot data"
+    },
+    {
+      "start": 1078.24,
+      "end": 1081.679,
+      "text": "so what's happening here within the"
+    },
+    {
+      "start": 1079.84,
+      "end": 1084.08,
+      "text": "remove helper method"
+    },
+    {
+      "start": 1081.679,
+      "end": 1086.72,
+      "text": "if the node we're trying to delete has a"
+    },
+    {
+      "start": 1084.08,
+      "end": 1089.28,
+      "text": "right child we need to find a successor"
+    },
+    {
+      "start": 1086.72,
+      "end": 1091.679,
+      "text": "to fill in that gap and that successor"
+    },
+    {
+      "start": 1089.28,
+      "end": 1094.3999999999999,
+      "text": "should have the least value"
+    },
+    {
+      "start": 1091.679,
+      "end": 1096.88,
+      "text": "so we will go right and look as far left"
+    },
+    {
+      "start": 1094.4,
+      "end": 1099.1200000000001,
+      "text": "as we can because values on the left are"
+    },
+    {
+      "start": 1096.88,
+      "end": 1101.2,
+      "text": "less than the root numbers on the right"
+    },
+    {
+      "start": 1099.12,
+      "end": 1103.6,
+      "text": "are greater than our root after going"
+    },
+    {
+      "start": 1101.2,
+      "end": 1106.48,
+      "text": "right we will go as far left as we can"
+    },
+    {
+      "start": 1103.6,
+      "end": 1108,
+      "text": "to get the lowest value then return it"
+    },
+    {
+      "start": 1106.48,
+      "end": 1109.84,
+      "text": "so that's what we're doing when we're"
+    },
+    {
+      "start": 1108,
+      "end": 1111.679,
+      "text": "assigning a successor to fill in that"
+    },
+    {
+      "start": 1109.84,
+      "end": 1114.1599999999999,
+      "text": "gap when we delete a node that has"
+    },
+    {
+      "start": 1111.679,
+      "end": 1116.799,
+      "text": "children and then the predecessor method"
+    },
+    {
+      "start": 1114.16,
+      "end": 1120.88,
+      "text": "is going to be very similar we will find"
+    },
+    {
+      "start": 1116.799,
+      "end": 1123.36,
+      "text": "the greatest value below the left child"
+    },
+    {
+      "start": 1120.88,
+      "end": 1124.3200000000002,
+      "text": "of this root node so we can copy all of"
+    },
+    {
+      "start": 1123.36,
+      "end": 1125.6,
+      "text": "this"
+    },
+    {
+      "start": 1124.32,
+      "end": 1127.9189999999999,
+      "text": "paste it"
+    },
+    {
+      "start": 1125.6,
+      "end": 1130.799,
+      "text": "this time we will go left"
+    },
+    {
+      "start": 1127.919,
+      "end": 1132.88,
+      "text": "then go as far right as we can go"
+    },
+    {
+      "start": 1130.799,
+      "end": 1135.44,
+      "text": "i do apologize this is a lot to take in"
+    },
+    {
+      "start": 1132.88,
+      "end": 1136.88,
+      "text": "recursion can be very confusing but yeah"
+    },
+    {
+      "start": 1135.44,
+      "end": 1138.64,
+      "text": "that's everything let's attempt to"
+    },
+    {
+      "start": 1136.88,
+      "end": 1140.88,
+      "text": "remove a node"
+    },
+    {
+      "start": 1138.64,
+      "end": 1141.679,
+      "text": "so before we display our tree let's take"
+    },
+    {
+      "start": 1140.88,
+      "end": 1143.5200000000002,
+      "text": "tree"
+    },
+    {
+      "start": 1141.679,
+      "end": 1145.039,
+      "text": "dot remove"
+    },
+    {
+      "start": 1143.52,
+      "end": 1148.16,
+      "text": "then pass in the data of a node you"
+    },
+    {
+      "start": 1145.039,
+      "end": 1150.08,
+      "text": "would like to remove let's remove one"
+    },
+    {
+      "start": 1148.16,
+      "end": 1152.3200000000002,
+      "text": "and here are the remaining nodes we have"
+    },
+    {
+      "start": 1150.08,
+      "end": 1155.28,
+      "text": "two through nine all in order"
+    },
+    {
+      "start": 1152.32,
+      "end": 1157.9189999999999,
+      "text": "let's remove five okay one two three"
+    },
+    {
+      "start": 1155.28,
+      "end": 1159.28,
+      "text": "four six seven eight nine let's remove"
+    },
+    {
+      "start": 1157.919,
+      "end": 1161.8400000000001,
+      "text": "nine"
+    },
+    {
+      "start": 1159.28,
+      "end": 1165.44,
+      "text": "nine is no longer there and let's remove"
+    },
+    {
+      "start": 1161.84,
+      "end": 1167.28,
+      "text": "a node that is not within here like zero"
+    },
+    {
+      "start": 1165.44,
+      "end": 1169.2,
+      "text": "zero cannot be found"
+    },
+    {
+      "start": 1167.28,
+      "end": 1171.6789999999999,
+      "text": "all right then everybody that is a"
+    },
+    {
+      "start": 1169.2,
+      "end": 1173.8400000000001,
+      "text": "binary search tree just so you're aware"
+    },
+    {
+      "start": 1171.679,
+      "end": 1176.64,
+      "text": "the order in which you insert nodes into"
+    },
+    {
+      "start": 1173.84,
+      "end": 1179.36,
+      "text": "a binary search tree does matter if it's"
+    },
+    {
+      "start": 1176.64,
+      "end": 1181.3600000000001,
+      "text": "unbalanced technically my tree follows"
+    },
+    {
+      "start": 1179.36,
+      "end": 1183.4399999999998,
+      "text": "all the rules however it's fairly"
+    },
+    {
+      "start": 1181.36,
+      "end": 1186.32,
+      "text": "lopsided there is a way to balance"
+    },
+    {
+      "start": 1183.44,
+      "end": 1188.88,
+      "text": "binary trees but that's a topic for avl"
+    },
+    {
+      "start": 1186.32,
+      "end": 1192.1599999999999,
+      "text": "trees that's why the runtime complexity"
+    },
+    {
+      "start": 1188.88,
+      "end": 1194.7990000000002,
+      "text": "has a best case scenario of o of log n"
+    },
+    {
+      "start": 1192.16,
+      "end": 1197.1200000000001,
+      "text": "but a worst case scenario of big o of n"
+    },
+    {
+      "start": 1194.799,
+      "end": 1199.84,
+      "text": "depending on how balanced it is but"
+    },
+    {
+      "start": 1197.12,
+      "end": 1202.1589999999999,
+      "text": "basically a binary search tree is a tree"
+    },
+    {
+      "start": 1199.84,
+      "end": 1204.3999999999999,
+      "text": "data structure where each node is"
+    },
+    {
+      "start": 1202.159,
+      "end": 1206.5590000000002,
+      "text": "greater than its left child but less"
+    },
+    {
+      "start": 1204.4,
+      "end": 1208.64,
+      "text": "than its right the benefit of a binary"
+    },
+    {
+      "start": 1206.559,
+      "end": 1210.72,
+      "text": "search tree is that it's easy to locate"
+    },
+    {
+      "start": 1208.64,
+      "end": 1213.3600000000001,
+      "text": "a node when they are in order"
+    },
+    {
+      "start": 1210.72,
+      "end": 1215.039,
+      "text": "so yeah those are binary search trees if"
+    },
+    {
+      "start": 1213.36,
+      "end": 1216.559,
+      "text": "you would like a copy of this code i'll"
+    },
+    {
+      "start": 1215.039,
+      "end": 1218.96,
+      "text": "post this to the comment section down"
+    },
+    {
+      "start": 1216.559,
+      "end": 1220.8799999999999,
+      "text": "below don't be afraid to smash that like"
+    },
+    {
+      "start": 1218.96,
+      "end": 1222.559,
+      "text": "button leave random comments down below"
+    },
+    {
+      "start": 1220.88,
+      "end": 1225.88,
+      "text": "and subscribe if you'd like to become a"
+    },
+    {
+      "start": 1222.559,
+      "end": 1225.8799999999999,
+      "text": "fellow bro"
+    }
+  ],
+  "wordCount": 3059,
+  "duration": 1225.8799999999999
+}

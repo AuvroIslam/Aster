@@ -1,0 +1,34 @@
+{
+  "version": 2,
+  "understanding": {
+    "domain": "science",
+    "summary": "The learner will understand the structural properties of Binary Search Trees and the algorithmic steps for inserting, finding, and deleting nodes.",
+    "keyConcepts": [
+      "Binary Tree Anatomy",
+      "BST Ordering Property",
+      "Node Insertion",
+      "Node Search",
+      "Node Deletion Cases",
+      "Time Complexity (Big O)"
+    ],
+    "expectedVisuals": [
+      "A node-and-edge tree diagram with numerical values",
+      "Highlighted paths during search and insertion operations",
+      "Animation of node 12 being placed as a leaf",
+      "Visual restructuring of edges during the three deletion cases",
+      "A balanced tree diagram illustrating height (H)"
+    ],
+    "glossary": [
+      {
+        "term": "Big O of H",
+        "say": "Big Oh of H"
+      },
+      {
+        "term": "BST",
+        "say": "B-S-T"
+      }
+    ],
+    "guidance": "Focus on the spatial movement of nodes and the specific restructuring of edges during deletion, as the narration explains the logic but the visuals show the physical change.",
+    "confidence": 1
+  }
+}

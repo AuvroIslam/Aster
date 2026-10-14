@@ -1,0 +1,1085 @@
+{
+  "videoId": "E9DOBLNB-aE",
+  "source": "json3",
+  "automatic": false,
+  "language": "en",
+  "cues": [
+    {
+      "start": 0,
+      "end": 2.5,
+      "text": "Hello friends, welcome to Gate Smashers"
+    },
+    {
+      "start": 2.7,
+      "end": 5.7,
+      "text": "In this video we are going to discuss about AVL Tree"
+    },
+    {
+      "start": 5.9,
+      "end": 9.3,
+      "text": "And in this video we will discuss all important points related to AVL Tree"
+    },
+    {
+      "start": 9.5,
+      "end": 15.1,
+      "text": "Which will be very beneficial for your competitive exams, even college or university level exams"
+    },
+    {
+      "start": 15.3,
+      "end": 19.5,
+      "text": "So guys, like the video quickly, subscribe the channel if you haven't done it yet"
+    },
+    {
+      "start": 19.7,
+      "end": 23.7,
+      "text": "And please press the bell button so that you get all the latest notifications"
+    },
+    {
+      "start": 23.9,
+      "end": 28.299999999999997,
+      "text": "So let's start, the first important point is what is the usage of AVL Tree"
+    },
+    {
+      "start": 28.325,
+      "end": 32.525,
+      "text": "Means why AVL Tree has come, so I want to tell you about this first"
+    },
+    {
+      "start": 32.7,
+      "end": 36,
+      "text": "In the last video we discussed about Binary Search Tree"
+    },
+    {
+      "start": 36.2,
+      "end": 39.6,
+      "text": "So actually the story, I am going to tell you a story related to this"
+    },
+    {
+      "start": 39.8,
+      "end": 42.5,
+      "text": "So that all these three points will be cleared"
+    },
+    {
+      "start": 42.677,
+      "end": 44.677,
+      "text": "So first comes about Binary Tree"
+    },
+    {
+      "start": 44.9,
+      "end": 46.5,
+      "text": "What does Binary Tree mean?"
+    },
+    {
+      "start": 46.7,
+      "end": 49.2,
+      "text": "In which at most two children can be there"
+    },
+    {
+      "start": 49.4,
+      "end": 53.6,
+      "text": "Means any node can be 0 or 1 or two children"
+    },
+    {
+      "start": 53.8,
+      "end": 57.199999999999996,
+      "text": "Now the story comes here that is there any order"
+    },
+    {
+      "start": 57.2,
+      "end": 62.6,
+      "text": "To insert the data in Binary Tree? No"
+    },
+    {
+      "start": 62.8,
+      "end": 65.3,
+      "text": "You can insert the data in any way"
+    },
+    {
+      "start": 65.5,
+      "end": 69.9,
+      "text": "Means you have any data, any key without worrying"
+    },
+    {
+      "start": 70.1,
+      "end": 76.69999999999999,
+      "text": "You simply keep on filling the data, just remember that maximum two children should be there"
+    },
+    {
+      "start": 76.9,
+      "end": 82.7,
+      "text": "Now the problem is that if there is no order while inserting the data"
+    },
+    {
+      "start": 82.9,
+      "end": 86.5,
+      "text": "Then there will be a problem while searching the data"
+    },
+    {
+      "start": 86.5,
+      "end": 92.1,
+      "text": "Means if we talk about class, if students are not sitting in the proper order in class"
+    },
+    {
+      "start": 92.3,
+      "end": 96.3,
+      "text": "They are sitting randomly, obviously there will be a problem while searching"
+    },
+    {
+      "start": 96.5,
+      "end": 99,
+      "text": "So what are we doing here? What is the meaning of data structure?"
+    },
+    {
+      "start": 99.2,
+      "end": 104,
+      "text": "Organize the data properly so that we can search it easily"
+    },
+    {
+      "start": 104.2,
+      "end": 110.2,
+      "text": "So that whatever operation I want to do, I can search, insert, delete, I can do all that easily"
+    },
+    {
+      "start": 110.4,
+      "end": 112.10000000000001,
+      "text": "So there will be a problem in Binary Tree"
+    },
+    {
+      "start": 112.3,
+      "end": 115,
+      "text": "So then we discussed Binary Search Tree"
+    },
+    {
+      "start": 115,
+      "end": 119.3,
+      "text": "Now Binary Search Tree says that on the left side you have smaller element"
+    },
+    {
+      "start": 119.5,
+      "end": 122.1,
+      "text": "On the right side there is a bigger element than root"
+    },
+    {
+      "start": 122.3,
+      "end": 124.1,
+      "text": "So we defined an order somewhere"
+    },
+    {
+      "start": 124.3,
+      "end": 129.1,
+      "text": "How to insert and delete Binary Search Tree, I have already made a video"
+    },
+    {
+      "start": 129.3,
+      "end": 132.3,
+      "text": "If you have not checked that video then do check it once"
+    },
+    {
+      "start": 132.5,
+      "end": 134.3,
+      "text": "Because the link given in the description box"
+    },
+    {
+      "start": 134.5,
+      "end": 139.9,
+      "text": "You will get to know all the summary related to Binary Search Tree"
+    },
+    {
+      "start": 140.1,
+      "end": 142.5,
+      "text": "So what I was telling about Binary Search Tree here"
+    },
+    {
+      "start": 142.5,
+      "end": 145.3,
+      "text": "That Binary Search Tree says that put it in an order"
+    },
+    {
+      "start": 145.5,
+      "end": 149.3,
+      "text": "Smaller on the left side than root and bigger on the right side than root"
+    },
+    {
+      "start": 149.5,
+      "end": 153.8,
+      "text": "So if I am putting it in an order then obviously search will be easy for me"
+    },
+    {
+      "start": 154,
+      "end": 157.5,
+      "text": "Searching, inserting, deleting will be easy somewhere"
+    },
+    {
+      "start": 157.7,
+      "end": 161.5,
+      "text": "The reason for that is if my tree is balanced"
+    },
+    {
+      "start": 161.7,
+      "end": 162.79999999999998,
+      "text": "What is the meaning of balance?"
+    },
+    {
+      "start": 163,
+      "end": 166.8,
+      "text": "If it is proper, means if its proper children will be made in this way"
+    },
+    {
+      "start": 167,
+      "end": 170.8,
+      "text": "Then somewhere my height is, if my tree is balanced"
+    },
+    {
+      "start": 170.8,
+      "end": 174.3,
+      "text": "Then my height will go up to log n"
+    },
+    {
+      "start": 174.5,
+      "end": 175.8,
+      "text": "What does log n mean?"
+    },
+    {
+      "start": 176,
+      "end": 179.1,
+      "text": "The number of nodes you have, how much your height will go?"
+    },
+    {
+      "start": 179.3,
+      "end": 182.5,
+      "text": "Height of the tree will be log n"
+    },
+    {
+      "start": 182.7,
+      "end": 185.39999999999998,
+      "text": "And if it is going up to log n then it is best"
+    },
+    {
+      "start": 185.6,
+      "end": 190.29999999999998,
+      "text": "Searching log n, inserting log n, deleting log n"
+    },
+    {
+      "start": 190.5,
+      "end": 193.5,
+      "text": "But there is a problem in Binary Search Tree too"
+    },
+    {
+      "start": 193.7,
+      "end": 195.7,
+      "text": "What is the problem? Worst case"
+    },
+    {
+      "start": 195.9,
+      "end": 197.3,
+      "text": "What is the meaning of worst case?"
+    },
+    {
+      "start": 197.3,
+      "end": 204.60000000000002,
+      "text": "If I get data like this, let's say 10, 20, 30, 40, 50 like this"
+    },
+    {
+      "start": 204.8,
+      "end": 206.60000000000002,
+      "text": "Means if data is coming like this"
+    },
+    {
+      "start": 206.8,
+      "end": 210.60000000000002,
+      "text": "Then it will behave like a linked list instead of tree"
+    },
+    {
+      "start": 210.8,
+      "end": 214.10000000000002,
+      "text": "Means 10, 20, bigger than 10 means on the right side"
+    },
+    {
+      "start": 214.3,
+      "end": 216.10000000000002,
+      "text": "30, bigger than 20 on the right side"
+    },
+    {
+      "start": 216.3,
+      "end": 219.60000000000002,
+      "text": "40, bigger than this, 50, bigger than this on the right side"
+    },
+    {
+      "start": 219.8,
+      "end": 224.60000000000002,
+      "text": "Means your tree will grow in one direction only"
+    },
+    {
+      "start": 224.6,
+      "end": 227.1,
+      "text": "Which is called right skewed"
+    },
+    {
+      "start": 227.299,
+      "end": 230.9,
+      "text": "What is called right skewed?"
+    },
+    {
+      "start": 231.1,
+      "end": 232.9,
+      "text": "And if it will grow on the left side"
+    },
+    {
+      "start": 233.211,
+      "end": 237.211,
+      "text": "Let's say 9, 8, 7, 6, 5, 4, 3"
+    },
+    {
+      "start": 237.299,
+      "end": 240.1,
+      "text": "That is called a left skewed"
+    },
+    {
+      "start": 240.299,
+      "end": 244.1,
+      "text": "Now if this problem is coming of right skewed and left skewed"
+    },
+    {
+      "start": 244.299,
+      "end": 248.4,
+      "text": "Then you see carefully, if number of elements will be n"
+    },
+    {
+      "start": 248.6,
+      "end": 252.4,
+      "text": "If number of elements will be n, then how much will be the height?"
+    },
+    {
+      "start": 252.4,
+      "end": 254.9,
+      "text": "It will be n and if height will be n"
+    },
+    {
+      "start": 255.1,
+      "end": 257.899,
+      "text": "Then obviously the complexity of searching will be"
+    },
+    {
+      "start": 258.1,
+      "end": 262.70000000000005,
+      "text": "Order of n, in worst case of inserting an element is n"
+    },
+    {
+      "start": 262.9,
+      "end": 265.7,
+      "text": "In worst case of deleting an element is n"
+    },
+    {
+      "start": 265.9,
+      "end": 267.2,
+      "text": "I will have to search n times"
+    },
+    {
+      "start": 267.4,
+      "end": 271.7,
+      "text": "So here the worst case of binary search tree is spoiled"
+    },
+    {
+      "start": 271.9,
+      "end": 273.9,
+      "text": "Because it is performing well normally"
+    },
+    {
+      "start": 274.1,
+      "end": 277.40000000000003,
+      "text": "But here we are not talking about balance factor"
+    },
+    {
+      "start": 277.6,
+      "end": 279.90000000000003,
+      "text": "So now we are going to talk about balance"
+    },
+    {
+      "start": 279.9,
+      "end": 284.2,
+      "text": "Balance means we are going to balance binary search tree too"
+    },
+    {
+      "start": 284.4,
+      "end": 289.2,
+      "text": "So whenever we talk about balanced binary search tree"
+    },
+    {
+      "start": 289.4,
+      "end": 292.7,
+      "text": "It is known as AVL tree"
+    },
+    {
+      "start": 292.9,
+      "end": 294.7,
+      "text": "Means it is not known as AVL tree"
+    },
+    {
+      "start": 294.9,
+      "end": 298.2,
+      "text": "Actually these are 3 Russian scientists who have made AVL tree together"
+    },
+    {
+      "start": 298.4,
+      "end": 301.4,
+      "text": "Although there are many more trees in balanced binary search tree"
+    },
+    {
+      "start": 301.599,
+      "end": 305.2,
+      "text": "But the most important one is AVL tree"
+    },
+    {
+      "start": 305.4,
+      "end": 308.7,
+      "text": "So here first of all I will tell you the relation between these three"
+    },
+    {
+      "start": 308.7,
+      "end": 312,
+      "text": "So your binary tree comes here"
+    },
+    {
+      "start": 312.2,
+      "end": 315,
+      "text": "Binary search tree came inside this"
+    },
+    {
+      "start": 315.2,
+      "end": 318,
+      "text": "AVL tree came inside that too"
+    },
+    {
+      "start": 318.2,
+      "end": 320,
+      "text": "So if you get any question like this"
+    },
+    {
+      "start": 320.2,
+      "end": 323.5,
+      "text": "That all binary search trees are binary tree"
+    },
+    {
+      "start": 323.7,
+      "end": 328.7,
+      "text": "But all binary trees are binary search tree may or may not possible"
+    },
+    {
+      "start": 328.9,
+      "end": 331,
+      "text": "All AVL are BST"
+    },
+    {
+      "start": 331.2,
+      "end": 334.7,
+      "text": "All BST are AVL may or may not possible"
+    },
+    {
+      "start": 334.9,
+      "end": 337.2,
+      "text": "So you should remember this relation of all three"
+    },
+    {
+      "start": 337.2,
+      "end": 338.5,
+      "text": "Now we will talk about AVL"
+    },
+    {
+      "start": 338.7,
+      "end": 341.5,
+      "text": "Now what we are saying in AVL is to make balance"
+    },
+    {
+      "start": 341.7,
+      "end": 343,
+      "text": "How do we make balance?"
+    },
+    {
+      "start": 343.2,
+      "end": 344.5,
+      "text": "Why are we making balance actually?"
+    },
+    {
+      "start": 344.7,
+      "end": 348.5,
+      "text": "So that the height of the tree does not cross with log n"
+    },
+    {
+      "start": 348.7,
+      "end": 350.84999999999997,
+      "text": "And if the height remains log n"
+    },
+    {
+      "start": 350.875,
+      "end": 352.675,
+      "text": "Then how much will be the search time?"
+    },
+    {
+      "start": 352.7,
+      "end": 353.2,
+      "text": "N"
+    },
+    {
+      "start": 353.4,
+      "end": 356,
+      "text": "And if I have to insert or delete any element"
+    },
+    {
+      "start": 356.2,
+      "end": 360,
+      "text": "Then time complexity will not go above log n"
+    },
+    {
+      "start": 360.2,
+      "end": 361.5,
+      "text": "So if height remains log n"
+    },
+    {
+      "start": 361.7,
+      "end": 364.5,
+      "text": "Then time complexity will remain log n"
+    },
+    {
+      "start": 364.5,
+      "end": 368.8,
+      "text": "So in balanced binary search tree we use AVL tree"
+    },
+    {
+      "start": 369,
+      "end": 370.3,
+      "text": "Now the first point comes here"
+    },
+    {
+      "start": 370.5,
+      "end": 372.8,
+      "text": "How do we extract balance factor?"
+    },
+    {
+      "start": 373,
+      "end": 376.3,
+      "text": "So let's say we make any binary search tree"
+    },
+    {
+      "start": 376.325,
+      "end": 378.65,
+      "text": "Let's say I have a binary search tree"
+    },
+    {
+      "start": 378.675,
+      "end": 382.975,
+      "text": "First of all I told you that AVL tree is a binary search tree"
+    },
+    {
+      "start": 383,
+      "end": 386.3,
+      "text": "Now balancing the binary search tree becomes your AVL"
+    },
+    {
+      "start": 386.5,
+      "end": 388.3,
+      "text": "So it should not be that you are making any tree"
+    },
+    {
+      "start": 388.5,
+      "end": 390.8,
+      "text": "And converting it into AVL"
+    },
+    {
+      "start": 390.8,
+      "end": 394.6,
+      "text": "No, you have to convert binary search tree into AVL only"
+    },
+    {
+      "start": 394.8,
+      "end": 397.6,
+      "text": "So here what I have? Balance factor"
+    },
+    {
+      "start": 397.8,
+      "end": 399.6,
+      "text": "Now how do we extract balance factor?"
+    },
+    {
+      "start": 399.8,
+      "end": 406.6,
+      "text": "Balance factor is height of left subtree"
+    },
+    {
+      "start": 406.8,
+      "end": 413.6,
+      "text": "Height of left subtree - height of right subtree"
+    },
+    {
+      "start": 413.8,
+      "end": 415.6,
+      "text": "And if you extract this"
+    },
+    {
+      "start": 415.6,
+      "end": 422.40000000000003,
+      "text": "So what is its value? Either it is - 1 or 0 or + 1 or 1"
+    },
+    {
+      "start": 422.6,
+      "end": 424.40000000000003,
+      "text": "Means it should be between these three values"
+    },
+    {
+      "start": 424.6,
+      "end": 427.40000000000003,
+      "text": "Or you can say these three values are allowed"
+    },
+    {
+      "start": 427.6,
+      "end": 429.40000000000003,
+      "text": "If any other value comes apart"
+    },
+    {
+      "start": 429.6,
+      "end": 432.40000000000003,
+      "text": "Then your tree is unbalanced"
+    },
+    {
+      "start": 432.6,
+      "end": 435.40000000000003,
+      "text": "And if it is unbalanced then we will balance it"
+    },
+    {
+      "start": 435.6,
+      "end": 437.40000000000003,
+      "text": "So here the first important point comes"
+    },
+    {
+      "start": 437.6,
+      "end": 439.40000000000003,
+      "text": "So how do we extract balance factor?"
+    },
+    {
+      "start": 439.6,
+      "end": 442.40000000000003,
+      "text": "Let's say if I want to extract balance factor of this node"
+    },
+    {
+      "start": 442.6,
+      "end": 443.40000000000003,
+      "text": "Root"
+    },
+    {
+      "start": 443.4,
+      "end": 446.2,
+      "text": "So see left subtree"
+    },
+    {
+      "start": 446.4,
+      "end": 448.2,
+      "text": "What is the height of left subtree?"
+    },
+    {
+      "start": 448.4,
+      "end": 449.2,
+      "text": "1, 2"
+    },
+    {
+      "start": 449.4,
+      "end": 450.2,
+      "text": "How do we extract height?"
+    },
+    {
+      "start": 450.4,
+      "end": 453.2,
+      "text": "I have to go from root to leaf"
+    },
+    {
+      "start": 453.4,
+      "end": 455.2,
+      "text": "Or take from leaf to root"
+    },
+    {
+      "start": 455.4,
+      "end": 457.2,
+      "text": "So how many edges I am crossing"
+    },
+    {
+      "start": 457.4,
+      "end": 459.2,
+      "text": "So here 1 edge, 2 edge"
+    },
+    {
+      "start": 459.4,
+      "end": 461.2,
+      "text": "And what is the height of right subtree?"
+    },
+    {
+      "start": 461.4,
+      "end": 463.2,
+      "text": "1, 2"
+    },
+    {
+      "start": 463.4,
+      "end": 464.2,
+      "text": "2 - 2"
+    },
+    {
+      "start": 464.4,
+      "end": 466.2,
+      "text": "What is it? 0"
+    },
+    {
+      "start": 466.4,
+      "end": 468.2,
+      "text": "So 0 is allowed"
+    },
+    {
+      "start": 468.4,
+      "end": 470.2,
+      "text": "Next see here if I check this"
+    },
+    {
+      "start": 470.4,
+      "end": 472.2,
+      "text": "So what is the height of left subtree?"
+    },
+    {
+      "start": 472.2,
+      "end": 473,
+      "text": "1"
+    },
+    {
+      "start": 473.2,
+      "end": 475,
+      "text": "Right subtree"
+    },
+    {
+      "start": 475.025,
+      "end": 476.34999999999997,
+      "text": "There is no one in right so 0"
+    },
+    {
+      "start": 476.375,
+      "end": 478.175,
+      "text": "Means 1 - 0"
+    },
+    {
+      "start": 478.2,
+      "end": 479,
+      "text": "What is made? 1"
+    },
+    {
+      "start": 479.2,
+      "end": 480,
+      "text": "So is 1 allowed?"
+    },
+    {
+      "start": 480.2,
+      "end": 481,
+      "text": "Yes"
+    },
+    {
+      "start": 481.2,
+      "end": 482,
+      "text": "1 is allowed"
+    },
+    {
+      "start": 482.2,
+      "end": 483,
+      "text": "So what is this?"
+    },
+    {
+      "start": 483.2,
+      "end": 484,
+      "text": "Balanced"
+    },
+    {
+      "start": 484.2,
+      "end": 485,
+      "text": "See this"
+    },
+    {
+      "start": 485.2,
+      "end": 486,
+      "text": "Height in left is 0"
+    },
+    {
+      "start": 486.2,
+      "end": 487,
+      "text": "There is no child in right"
+    },
+    {
+      "start": 487.2,
+      "end": 488,
+      "text": "No child"
+    },
+    {
+      "start": 488.2,
+      "end": 489.825,
+      "text": "0 - 0"
+    },
+    {
+      "start": 489.85,
+      "end": 491,
+      "text": "This is also allowed"
+    },
+    {
+      "start": 491.025,
+      "end": 492.17499999999995,
+      "text": "Similarly if you find out this"
+    },
+    {
+      "start": 492.2,
+      "end": 495,
+      "text": "So in left side 0 - 1"
+    },
+    {
+      "start": 495.2,
+      "end": 496.59299999999996,
+      "text": "So what answer came obviously"
+    },
+    {
+      "start": 496.618,
+      "end": 498.363,
+      "text": "I will get - 1 here"
+    },
+    {
+      "start": 498.388,
+      "end": 499.17499999999995,
+      "text": "Which is what?"
+    },
+    {
+      "start": 499.2,
+      "end": 500,
+      "text": "Again allowed"
+    },
+    {
+      "start": 500.2,
+      "end": 501.8,
+      "text": "Next if you will remove this"
+    },
+    {
+      "start": 502,
+      "end": 503.8,
+      "text": "Balance factor then 0 - 0"
+    },
+    {
+      "start": 504,
+      "end": 504.8,
+      "text": "Means 0"
+    },
+    {
+      "start": 505,
+      "end": 506.8,
+      "text": "So this tree is with us"
+    },
+    {
+      "start": 507,
+      "end": 508.8,
+      "text": "Balanced tree will be made"
+    },
+    {
+      "start": 509,
+      "end": 509.8,
+      "text": "So you can call it AVL tree"
+    },
+    {
+      "start": 510,
+      "end": 511.8,
+      "text": "Although I have not put only data till now"
+    },
+    {
+      "start": 512,
+      "end": 513.799,
+      "text": "I am telling you a general format"
+    },
+    {
+      "start": 514,
+      "end": 516.799,
+      "text": "That if any binary search tree is given to you"
+    },
+    {
+      "start": 517,
+      "end": 521.799,
+      "text": "Then you take out balance factor of that binary search tree"
+    },
+    {
+      "start": 522,
+      "end": 523.799,
+      "text": "And after taking out balance factor"
+    },
+    {
+      "start": 524,
+      "end": 524.8,
+      "text": "You will know"
+    },
+    {
+      "start": 525,
+      "end": 525.8,
+      "text": "Of every node"
+    },
+    {
+      "start": 526,
+      "end": 526.8,
+      "text": "Of every node"
+    },
+    {
+      "start": 527,
+      "end": 529.8,
+      "text": "That if it is - 1, 0 or + 1"
+    },
+    {
+      "start": 529.8,
+      "end": 531.5989999999999,
+      "text": "Then it is AVL tree"
+    },
+    {
+      "start": 531.8,
+      "end": 533.151,
+      "text": "If it is not coming"
+    },
+    {
+      "start": 533.176,
+      "end": 535.418,
+      "text": "Then it is not AVL tree"
+    },
+    {
+      "start": 535.443,
+      "end": 536.775,
+      "text": "So if it is AVL tree"
+    },
+    {
+      "start": 536.976,
+      "end": 538.775,
+      "text": "Then obviously its height will be"
+    },
+    {
+      "start": 538.8,
+      "end": 539.5989999999999,
+      "text": "Log n"
+    },
+    {
+      "start": 539.8,
+      "end": 541.5989999999999,
+      "text": "And if height is maximum log n"
+    },
+    {
+      "start": 541.8,
+      "end": 543.9509999999999,
+      "text": "Then search time will take log n"
+    },
+    {
+      "start": 543.976,
+      "end": 545.775,
+      "text": "So insertion, deletion, searching"
+    },
+    {
+      "start": 545.8,
+      "end": 548.5989999999999,
+      "text": "All operations will be easy for you"
+    },
+    {
+      "start": 548.8,
+      "end": 551.5989999999999,
+      "text": "But if any other value is coming apart from this"
+    },
+    {
+      "start": 551.8,
+      "end": 553.5989999999999,
+      "text": "2, 3, - 2, - 1"
+    },
+    {
+      "start": 553.8,
+      "end": 554.5989999999999,
+      "text": "Anything"
+    },
+    {
+      "start": 554.8,
+      "end": 555.5989999999999,
+      "text": "Any other value is coming"
+    },
+    {
+      "start": 555.8,
+      "end": 556.5989999999999,
+      "text": "Other than these 3"
+    },
+    {
+      "start": 556.6,
+      "end": 559.4,
+      "text": "Then we will convert it into AVL tree"
+    },
+    {
+      "start": 559.6,
+      "end": 561.4,
+      "text": "Now how to convert it into AVL tree"
+    },
+    {
+      "start": 561.6,
+      "end": 563.4,
+      "text": "We will see in next video"
+    },
+    {
+      "start": 563.6,
+      "end": 565.4,
+      "text": "So here all these important points"
+    },
+    {
+      "start": 565.6,
+      "end": 567.4,
+      "text": "Are important related to AVL tree"
+    },
+    {
+      "start": 567.6,
+      "end": 569.4,
+      "text": "Whether they have relation"
+    },
+    {
+      "start": 569.6,
+      "end": 571.4,
+      "text": "Whether they are time complex related"
+    },
+    {
+      "start": 571.6,
+      "end": 573.4,
+      "text": "Because these type of questions"
+    },
+    {
+      "start": 573.6,
+      "end": 575.4,
+      "text": "Are most common in competitive exams"
+    },
+    {
+      "start": 575.6,
+      "end": 578.4,
+      "text": "And even if we talk about college or university level exams"
+    },
+    {
+      "start": 578.6,
+      "end": 581.157,
+      "text": "So there also most common question is"
+    },
+    {
+      "start": 581.624,
+      "end": 583.575,
+      "text": "Create binary search tree related to creating"
+    },
+    {
+      "start": 583.6,
+      "end": 585.4,
+      "text": "Create, delete"
+    },
+    {
+      "start": 585.4,
+      "end": 588.199,
+      "text": "Or make AVL, draw, delete"
+    },
+    {
+      "start": 588.333,
+      "end": 591.132,
+      "text": "So these type of questions will definitely come to you"
+    },
+    {
+      "start": 591.157,
+      "end": 592.091,
+      "text": "Thank You."
+    }
+  ],
+  "wordCount": 1697,
+  "duration": 592.091
+}

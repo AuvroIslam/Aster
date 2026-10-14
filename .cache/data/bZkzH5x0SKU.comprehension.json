@@ -1,0 +1,30 @@
+{
+  "version": 2,
+  "understanding": {
+    "domain": "science",
+    "summary": "Understand the step-by-step execution of Dijkstra's algorithm to find the shortest path from a starting node to all other nodes in a weighted graph.",
+    "keyConcepts": [
+      "Weighted Graph",
+      "Nodes and Edges",
+      "Shortest Path",
+      "Tentative Distance",
+      "Visited vs. Unvisited Nodes",
+      "Path Reconstruction"
+    ],
+    "expectedVisuals": [
+      "A weighted graph diagram with nodes A through F and labeled edges",
+      "A three-column table tracking Node, Current Shortest Distance, and Previous Node",
+      "Visual highlighting of the current node being explored",
+      "Real-time updates of distance values and previous nodes in the table",
+      "Visual tracing of the final shortest path from node A to node C"
+    ],
+    "glossary": [
+      {
+        "term": "Dijkstra's",
+        "say": "Dike-stra's"
+      }
+    ],
+    "guidance": "Focus on the synchronization between the distance table updates and the highlighting of edges on the graph, as the narration explains the logic while the visuals provide the specific data.",
+    "confidence": 1
+  }
+}
