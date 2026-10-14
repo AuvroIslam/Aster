@@ -12,6 +12,7 @@ import { describeRouter } from './routes/describe.js';
 import { searchRouter } from './routes/search.js';
 import { docRouter } from './routes/doc.js';
 import { practiceRouter } from './routes/practice.js';
+import { commandRouter } from './routes/command.js';
 
 export function createApp() {
   const app = express();
@@ -38,6 +39,7 @@ export function createApp() {
   app.use(searchRouter);
   app.use(docRouter);
   app.use(practiceRouter);
+  app.use(commandRouter);
 
   // Serve the built client when it exists, so `npm start` runs the whole app.
   const clientDist = path.join(REPO_ROOT, 'client', 'dist');
