@@ -14,18 +14,35 @@ import { usePlayback } from './use-playback';
 import { useShortcuts } from './use-shortcuts';
 import { useLesson } from './use-lesson';
 import { useYouTube } from './use-youtube';
-import { AsterMark, ChatIcon, TargetIcon, DocIcon } from '@/components/icons';
-import { lesson as sampleLesson } from '@/lib/fixtures';
+import { AsterMark, ChatIcon, TargetIcon } from '@/components/icons';
+import { AppLinks } from '@/components/app-links';
 import { cn, formatTime, languageName } from '@/lib/utils';
 import type { Description, LearnerQuestion } from '@/lib/types';
+import type { ReadyVideo } from '@/lib/api';
+import { useVoiceCommands } from '@/components/voice/voice-provider';
+import { cleanArg, parseNumber, pickIndex } from '@/components/voice/match';
+import { pick, useVoiceLang } from '@/lib/voice-lang';
 
 type Tab = 'tutor' | 'practice';
 
+/** Spoken forms of the eight preset questions, in the tutor's order. */
+const PRESET_PHRASES = [
+  ['whats on screen', 'what is on screen', 'what is on the screen', 'describe the screen', 'স্ক্রিনে কী', 'পর্দায় কী'],
+  ['read the code', 'read code', 'কোড পড়ো', 'কোডটা পড়ো'],
+  ['read the terminal', 'terminal', 'টার্মিনাল'],
+  ['describe the diagram', 'diagram', 'the picture', 'ডায়াগ্রাম', 'ছবিটা', 'চিত্র'],
+  ['explain the formula', 'formula', 'equation', 'সূত্র', 'ফর্মুলা', 'সমীকরণ'],
+  ['more simply', 'simpler', 'explain simply', 'সহজ করে', 'সহজভাবে'],
+  ['why does this matter', 'why it matters', 'why is this important', 'কেন গুরুত্বপূর্ণ', 'কেন দরকার'],
+  ['what changed', 'what is different', 'কী বদলাল', 'কী পরিবর্তন'],
+];
+
 export function Workspace() {
   const loader = useLesson();
-  const [useSample, setUseSample] = useState(false);
 
-  const lesson = loader.lesson ?? (useSample ? sampleLesson : null);
+  // Every lesson on screen is a real, described one. There is no fixture to
+  // stand in for a failed load, so `live` is simply whether a lesson exists.
+  const lesson = loader.lesson;
   const live = Boolean(loader.lesson);
 
   const [asked, setAsked] = useState<LearnerQuestion[]>([]);
@@ -33,9 +50,10 @@ export function Workspace() {
   const [highContrast, setHighContrast] = useState(false);
   const [showShortcuts, setShowShortcuts] = useState(false);
   const [showSearch, setShowSearch] = useState(false);
-  /** True when W opened it, so the microphone opens with the dialog. */
-  const [searchByVoice, setSearchByVoice] = useState(false);
   const [readyCount, setReadyCount] = useState(0);
+  const [readyList, setReadyList] = useState<ReadyVideo[]>([]);
+  /** A search spoken as a command, run as soon as the dialog opens. */
+  const [searchQuery, setSearchQuery] = useState('');
   const [announcement, setAnnouncement] = useState('');
 
   const tutorRef = useRef<TutorHandle>(null);
@@ -125,7 +143,7 @@ export function Workspace() {
           announce(`Speech speed ${next.toFixed(2)} times`);
         },
         /*
-         * Asking and searching all stop the video first.
+         * Asking stops the video first.
          *
          * The lesson does not wait while a learner composes a question, and a
          * blind learner cannot glance at the screen to catch up on what ran past
@@ -133,22 +151,11 @@ export function Workspace() {
          * and the answer arrived on top of both. Pausing is what a sighted
          * viewer does by reflex here; it just has to be done for them.
          */
-        onFocusAsk: () => {
-          playback.pause();
-          announce('Paused to ask');
-          setTab('tutor');
-          tutorRef.current?.focus();
-        },
         onPreset: (index: number) => {
           playback.pause();
           announce('Paused to ask');
           setTab('tutor');
           tutorRef.current?.askPreset(index);
-        },
-        onSearch: () => {
-          playback.pause();
-          setSearchByVoice(true);
-          setShowSearch(true);
         },
         onHelp: () => setShowShortcuts(true),
         onEscape: () => {
@@ -163,6 +170,261 @@ export function Workspace() {
   );
 
   const busy = loader.phase === 'loading' || loader.phase === 'processing';
+
+  /*
+   * Voice: everything the keyboard does, said out loud.
+   *
+   * Opening the microphone pauses the lesson (the instructor would otherwise
+   * be transcribed too). Commands that are about moving through the lesson put
+   * it back the way it was; asking and searching leave it paused, exactly as
+   * the A and W keys do.
+   */
+  const voiceLang = useVoiceLang();
+  const wasPlayingRef = useRef(false);
+  const RESUMES = new Set([null, 'forward', 'rewind', 'restart', 'skip', 'descriptions-on', 'descriptions-off', 'faster', 'slower', 'contrast', 'status']);
+  const t = (en: string, bn: string) => pick(voiceLang, en, bn);
+  const needLesson = () =>
+    lesson
+      ? null
+      : busy
+        ? t(
+            `The lesson is still being prepared, ${loader.progress.percent} percent done. I will be ready in a moment.`,
+            `লেসন এখনো তৈরি হচ্ছে, ${loader.progress.percent} শতাংশ হয়েছে। একটু পরেই তৈরি হবে।`
+          )
+      : t(
+          'No lesson is open yet. Say "search" and a topic, or "play lesson one".',
+          'এখনো কোনো লেসন খোলা নেই। "সার্চ" আর বিষয়ের নাম বলুন, অথবা "লেসন এক চালাও" বলুন।'
+        );
+  const seconds = (arg: string) => {
+    const n = parseNumber(arg);
+    return n && n > 0 ? n : 10;
+  };
+
+  useVoiceCommands({
+    name: 'lesson',
+    onListen: () => {
+      wasPlayingRef.current = playback.playing;
+      if (playback.playing || playback.speaking) playback.pause();
+    },
+    onDone: (id) => {
+      if (wasPlayingRef.current && RESUMES.has(id) && !playbackRef.current?.playing) {
+        playbackRef.current?.toggle();
+      }
+      wasPlayingRef.current = false;
+    },
+    commands: [
+      {
+        id: 'play',
+        phrases: ['play', 'resume', 'start', 'continue', 'play video', 'চালাও', 'চালু করো', 'শুরু করো', 'প্লে'],
+        help: { en: 'Play', bn: 'চালাও' },
+        run: () => {
+          if (needLesson()) return needLesson()!;
+          wasPlayingRef.current = false;
+          if (!playback.playing) playback.toggle();
+        },
+      },
+      {
+        id: 'pause',
+        phrases: ['pause', 'stop', 'hold', 'wait', 'stop video', 'থামো', 'পজ', 'বিরতি', 'থামাও', 'বন্ধ করো'],
+        help: { en: 'Pause', bn: 'থামো' },
+        run: () => {
+          wasPlayingRef.current = false;
+          playback.pause();
+        },
+      },
+      {
+        id: 'forward',
+        phrases: ['forward', 'skip ahead', 'go forward', 'fast forward', 'ahead', 'সামনে', 'এগিয়ে', 'এগাও'],
+        takesArg: true,
+        help: { en: 'Forward 30: jump ahead 30 seconds', bn: 'সামনে ৩০: ৩০ সেকেন্ড সামনে' },
+        run: (arg) => {
+          if (needLesson()) return needLesson()!;
+          const s = seconds(arg);
+          playback.seek(playback.time + s);
+          return t(`Forward ${s} seconds.`, `${s} সেকেন্ড সামনে।`);
+        },
+      },
+      {
+        id: 'rewind',
+        phrases: ['back', 'rewind', 'go back', 'backward', 'পেছনে', 'পিছনে', 'পেছাও', 'পিছাও'],
+        takesArg: true,
+        help: { en: 'Back 10: rewind 10 seconds', bn: 'পেছনে ১০: ১০ সেকেন্ড পেছনে' },
+        run: (arg) => {
+          if (needLesson()) return needLesson()!;
+          const s = seconds(arg);
+          playback.seek(playback.time - s);
+          return t(`Back ${s} seconds.`, `${s} সেকেন্ড পেছনে।`);
+        },
+      },
+      {
+        id: 'restart',
+        phrases: ['restart', 'from the start', 'from the beginning', 'start over', 'শুরু থেকে', 'আবার শুরু', 'প্রথম থেকে'],
+        help: { en: 'Restart: from the beginning', bn: 'শুরু থেকে: প্রথম থেকে চালাও' },
+        run: () => {
+          if (needLesson()) return needLesson()!;
+          playback.seek(0);
+        },
+      },
+      {
+        id: 'skip',
+        phrases: ['skip', 'skip description', 'next', 'স্কিপ', 'এড়িয়ে যাও', 'বাদ দাও'],
+        help: { en: 'Skip: skip the description', bn: 'স্কিপ: বর্ণনা বাদ দাও' },
+        run: () => {
+          playback.stopSpeaking();
+        },
+      },
+      {
+        id: 'replay',
+        phrases: ['replay', 'repeat', 'say again', 'say that again', 'again', 'আবার বলো', 'আবার', 'রিপ্লে', 'আরেকবার'],
+        help: { en: 'Repeat: replay the last description', bn: 'আবার বলো: শেষ বর্ণনা আবার' },
+        run: () => {
+          if (!lastSpokenRef.current)
+            return t('Nothing has been described yet.', 'এখনো কিছু বর্ণনা করা হয়নি।');
+          wasPlayingRef.current = false;
+          playback.replay(lastSpokenRef.current);
+        },
+      },
+      {
+        id: 'descriptions-on',
+        phrases: ['descriptions on', 'turn on descriptions', 'enable descriptions', 'বর্ণনা চালু'],
+        help: { en: 'Descriptions on', bn: 'বর্ণনা চালু' },
+        run: () => {
+          playback.setDescriptionsOn(true);
+          return t('Descriptions on.', 'বর্ণনা চালু।');
+        },
+      },
+      {
+        id: 'descriptions-off',
+        phrases: ['descriptions off', 'turn off descriptions', 'disable descriptions', 'বর্ণনা বন্ধ'],
+        help: { en: 'Descriptions off', bn: 'বর্ণনা বন্ধ' },
+        run: () => {
+          playback.setDescriptionsOn(false);
+          return t('Descriptions off.', 'বর্ণনা বন্ধ।');
+        },
+      },
+      {
+        id: 'faster',
+        phrases: ['faster', 'speak faster', 'speed up', 'দ্রুত', 'তাড়াতাড়ি', 'জোরে বলো'],
+        help: { en: 'Faster: speak faster', bn: 'দ্রুত: তাড়াতাড়ি বলো' },
+        run: () => {
+          const next = Math.min(2.5, playback.rate + 0.25);
+          playback.setRate(next);
+          return t(`Speed ${next.toFixed(2)}.`, `গতি ${next.toFixed(2)}।`);
+        },
+      },
+      {
+        id: 'slower',
+        phrases: ['slower', 'speak slower', 'slow down', 'ধীরে', 'আস্তে'],
+        help: { en: 'Slower: speak slower', bn: 'ধীরে: আস্তে বলো' },
+        run: () => {
+          const next = Math.max(0.5, playback.rate - 0.25);
+          playback.setRate(next);
+          return t(`Speed ${next.toFixed(2)}.`, `গতি ${next.toFixed(2)}।`);
+        },
+      },
+      {
+        id: 'search',
+        phrases: ['search', 'search for', 'find', 'look for', 'find a lesson', 'সার্চ', 'খোঁজো', 'খুঁজে দাও', 'খুঁজো', 'খোঁজ'],
+        takesArg: true,
+        help: { en: 'Search photosynthesis: find a lesson', bn: 'সার্চ সালোকসংশ্লেষণ: লেসন খোঁজো' },
+        run: (rawArg) => {
+          const arg = cleanArg(rawArg);
+          playback.pause();
+          setSearchQuery(arg);
+          setShowSearch(true);
+          return arg ? t(`Searching for ${arg}.`, `${arg} খুঁজছি।`) : undefined;
+        },
+      },
+      {
+        id: 'lesson-n',
+        phrases: ['play lesson', 'open lesson', 'load lesson', 'lesson number', 'lesson', 'লেসন', 'ভিডিও নম্বর'],
+        takesArg: true,
+        help: { en: 'Play lesson one: a ready lesson', bn: 'লেসন এক: তৈরি লেসন চালাও' },
+        run: (arg) => {
+          const index = pickIndex(arg, readyList.length);
+          if (index === null) {
+            return readyList.length
+              ? t(
+                  `There are ${readyList.length} ready lessons: ${readyList.map((v, i) => `${i + 1}, ${v.title}`).join('. ')}. Say play lesson and a number.`,
+                  `${readyList.length}টি তৈরি লেসন আছে: ${readyList.map((v, i) => `${i + 1}, ${v.title}`).join('। ')}। "লেসন" আর নম্বর বলুন।`
+                )
+              : t('No ready lessons are available right now. Say search and a topic.', 'এখন কোনো তৈরি লেসন নেই। "সার্চ" আর বিষয় বলুন।');
+          }
+          const video = readyList[index];
+          void loader.load(video.url);
+          return t(`Loading ${video.title}.`, `${video.title} চালু করছি।`);
+        },
+      },
+      {
+        id: 'ask',
+        phrases: ['ask', 'question', 'i have a question', 'প্রশ্ন', 'জিজ্ঞেস', 'জানতে চাই'],
+        takesArg: true,
+        help: { en: 'Ask why is the sky blue: ask the tutor', bn: 'প্রশ্ন ...: টিউটরকে জিজ্ঞেস করো' },
+        run: (arg) => {
+          if (needLesson()) return needLesson()!;
+          playback.pause();
+          setTab('tutor');
+          if (!arg) {
+            return t(
+              'Say ask, then your question. Or say what is on screen.',
+              '"প্রশ্ন" বলে তারপর আপনার প্রশ্নটা বলুন। অথবা "স্ক্রিনে কী আছে" বলুন।'
+            );
+          }
+          // The tab may be mounting; give the tutor a tick to attach its handle.
+          setTimeout(() => tutorRef.current?.ask(arg), 50);
+          return t('Looking at the frame.', 'ফ্রেমটা দেখছি।');
+        },
+      },
+      ...PRESET_PHRASES.map((phrases, index) => ({
+        id: `preset-${index + 1}`,
+        phrases,
+        help: index === 0 ? { en: 'What’s on screen', bn: 'স্ক্রিনে কী আছে' } : undefined,
+        run: () => {
+          if (needLesson()) return needLesson()!;
+          playback.pause();
+          setTab('tutor');
+          setTimeout(() => tutorRef.current?.askPreset(index), 50);
+        },
+      })),
+      {
+        id: 'practice',
+        phrases: ['practice', 'quiz', 'test me', 'অনুশীলন', 'কুইজ', 'পরীক্ষা'],
+        help: { en: 'Practice: open practice', bn: 'অনুশীলন: প্র্যাকটিস খোলো' },
+        run: () => {
+          playback.pause();
+          setTab('practice');
+          return t(`Practice is open. ${practiceCount} concepts tracked.`, `অনুশীলন খোলা হয়েছে। ${practiceCount}টি বিষয় ট্র্যাক করা হচ্ছে।`);
+        },
+      },
+      {
+        id: 'tutor',
+        phrases: ['tutor', 'টিউটর'],
+        run: () => {
+          setTab('tutor');
+        },
+      },
+      {
+        id: 'contrast',
+        phrases: ['high contrast', 'contrast', 'কনট্রাস্ট'],
+        help: { en: 'High contrast: toggle', bn: 'কনট্রাস্ট: চালু বা বন্ধ' },
+        run: () => {
+          setHighContrast((on) => !on);
+        },
+      },
+      {
+        id: 'status',
+        phrases: ['status', 'what time', 'how long', 'where in the video', 'অবস্থা', 'কত সময়', 'স্ট্যাটাস'],
+        help: { en: 'Status: where the lesson is', bn: 'অবস্থা: লেসন কোথায়' },
+        run: () => {
+          if (needLesson()) return needLesson()!;
+          return t(
+            `${lesson!.title}. ${formatTime(playback.time)} of ${formatTime(lesson!.duration)}. ${playback.heard.length} descriptions heard.`,
+            `${lesson!.title}। ${formatTime(lesson!.duration)} এর মধ্যে ${formatTime(playback.time)}। ${playback.heard.length}টি বর্ণনা শোনা হয়েছে।`
+          );
+        },
+      },
+    ],
+  });
 
   return (
     <div className="min-h-dvh">
@@ -180,31 +442,16 @@ export function Workspace() {
           <div className="order-3 w-full sm:order-none sm:w-auto sm:flex-1">
             <UrlBar
               onLoad={(url) => {
-                setUseSample(false);
                 void loader.load(url);
               }}
               busy={busy}
-              onSearch={() => {
-                setSearchByVoice(false);
-                setShowSearch(true);
-              }}
-              showDemo={!lesson}
             />
           </div>
 
           <div className="ml-auto flex items-center gap-2">
-            <Link
-              href="/study"
-              className="hidden items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-xs transition-colors hover:border-line-strong sm:inline-flex"
-            >
-              <DocIcon className="h-3.5 w-3.5" />
-              Notes and PDFs
-            </Link>
+            <AppLinks />
             <button
-              onClick={() => {
-                setSearchByVoice(false);
-                setShowSearch(true);
-              }}
+              onClick={() => setShowSearch(true)}
               className="rounded-full border border-line px-3 py-1.5 text-xs transition-colors hover:border-line-strong"
             >
               Find a lesson
@@ -231,17 +478,30 @@ export function Workspace() {
         >
           <AnimatePresence mode="wait">
             {busy || loader.phase === 'error' ? (
-              <Processing
-                key="processing"
-                phase={loader.phase}
-                progress={loader.progress}
-                error={loader.error}
-                onRetry={loader.clear}
-                onDemo={() => {
-                  loader.clear();
-                  setUseSample(true);
-                }}
-              />
+              <motion.div key="processing" className="space-y-5">
+                <Processing
+                  phase={loader.phase}
+                  progress={loader.progress}
+                  error={loader.error}
+                  errorCode={loader.errorCode}
+                  onRetry={loader.clear}
+                />
+                {/*
+                  A failed load is exactly when the already-described lessons
+                  matter most, so they are listed here rather than hidden behind
+                  a dismissal of the error.
+                */}
+                {loader.phase === 'error' && (
+                  <ReadyVideos
+                    busy={busy}
+                    onCount={setReadyCount}
+                    onList={setReadyList}
+                    onPick={(url) => {
+                      void loader.load(url);
+                    }}
+                  />
+                )}
+              </motion.div>
             ) : lesson ? (
               <motion.div key="lesson" className="space-y-5">
                 <Stage
@@ -264,19 +524,18 @@ export function Workspace() {
                   // `lastSpokenRef` is a ref and would not re-render the button.
                   canReplay={playback.heard.length > 0}
                   playerHost={youtube.hostRef}
-                  live={live}
                   muted={youtube.muted}
                   onMute={live ? youtube.toggleMute : undefined}
                 />
               </motion.div>
             ) : (
               <motion.div key="empty" className="space-y-5">
-                <EmptyStage onDemo={() => setUseSample(true)} readyCount={readyCount} />
+                <EmptyStage readyCount={readyCount} />
                 <ReadyVideos
                   busy={busy}
                   onCount={setReadyCount}
+                  onList={setReadyList}
                   onPick={(url) => {
-                    setUseSample(false);
                     void loader.load(url);
                   }}
                 />
@@ -422,11 +681,14 @@ export function Workspace() {
       <ShortcutsDialog open={showShortcuts} onClose={() => setShowShortcuts(false)} />
       <SearchDialog
         open={showSearch}
-        autoListen={searchByVoice}
-        onClose={() => setShowSearch(false)}
+        initialQuery={searchQuery}
+        onClose={() => {
+          setShowSearch(false);
+          setSearchQuery('');
+        }}
         onPick={(url) => {
           setShowSearch(false);
-          setUseSample(false);
+          setSearchQuery('');
           void loader.load(url);
         }}
       />

@@ -18,18 +18,7 @@ function Key({ children }: { children: React.ReactNode }) {
 }
 
 /** The bar that turns a URL into a described lesson. */
-export function UrlBar({
-  onLoad,
-  busy,
-  onSearch,
-  showDemo,
-}: {
-  onLoad: (url: string) => void;
-  busy: boolean;
-  /** Opens spoken search — the same thing the W key does. */
-  onSearch: () => void;
-  showDemo: boolean;
-}) {
+export function UrlBar({ onLoad, busy }: { onLoad: (url: string) => void; busy: boolean }) {
   const [draft, setDraft] = useState('');
 
   return (
@@ -60,15 +49,6 @@ export function UrlBar({
       >
         {busy ? 'Working…' : 'Load lesson'}
       </motion.button>
-      {showDemo && (
-        <button
-          type="button"
-          onClick={onSearch}
-          className="shrink-0 rounded-full border border-line px-4 py-2.5 text-sm text-ink-soft transition-colors hover:border-line-strong hover:text-ink"
-        >
-          Press <Key>W</Key> to search by voice
-        </button>
-      )}
     </form>
   );
 }
@@ -88,37 +68,52 @@ export function Processing({
   phase,
   progress,
   error,
+  errorCode,
   onRetry,
-  onDemo,
 }: {
   phase: LessonPhase;
   progress: LessonProgress;
   error: string | null;
+  /** The server's code for what happened, e.g. `cookies_expired`. */
+  errorCode?: string | null;
   onRetry: () => void;
-  onDemo: () => void;
 }) {
   if (phase === 'error') {
+    /*
+     * Expired cookies are routine housekeeping, not a fault: fetching a new
+     * video needs a signed-in YouTube session and those expire every few
+     * weeks. Dressing that up as a failure would tell the learner something
+     * untrue — every described lesson still plays — so it gets a plain
+     * heading, a polite live region, and the ready lessons underneath.
+     */
+    const housekeeping = errorCode === 'cookies_expired';
     return (
       <motion.section
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         className="panel rounded-panel p-8 text-center"
-        aria-live="assertive"
+        aria-live={housekeeping ? 'polite' : 'assertive'}
       >
-        <h2 className="headline text-2xl">That didn’t work.</h2>
+        <h2 className="headline text-2xl">
+          {housekeeping ? 'The YouTube cookies have expired.' : 'That didn’t work.'}
+        </h2>
         <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-ink-soft">{error}</p>
+        {/*
+          No fixture to fall back on: the described lessons listed underneath are
+          real, already processed, and play instantly, so they are the offer here.
+        */}
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <button
             onClick={onRetry}
             className="rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-ground"
           >
-            Try again
+            {housekeeping ? 'Pick a ready lesson' : 'Try again'}
           </button>
           <button
-            onClick={onDemo}
+            onClick={() => (housekeeping ? goToReadyList() : onRetry())}
             className="rounded-full border border-line px-5 py-2.5 text-sm text-ink-soft transition-colors hover:text-ink"
           >
-            Use the sample lesson
+            {housekeeping ? 'Browse the described lessons' : 'Pick a ready lesson'}
           </button>
         </div>
       </motion.section>
@@ -191,11 +186,14 @@ export function ReadyVideos({
   onPick,
   busy,
   onCount,
+  onList,
 }: {
   onPick: (url: string) => void;
   busy?: boolean;
   /** Reports how many are available, so the empty state can point at them. */
   onCount?: (count: number) => void;
+  /** Reports the list itself, so "play lesson two" can find the second one. */
+  onList?: (videos: ReadyVideo[]) => void;
 }) {
   const [videos, setVideos] = useState<ReadyVideo[]>([]);
 
@@ -208,6 +206,7 @@ export function ReadyVideos({
         const found = data?.videos ?? [];
         setVideos(found);
         onCount?.(found.length);
+        onList?.(found);
       })
       .catch(() => {
         /* No server, or nothing cached. Stay out of the way. */
@@ -296,9 +295,9 @@ function goToReadyList() {
 }
 
 /** Shown before anything is loaded. */
-export function EmptyStage({ onDemo, readyCount = 0 }: { onDemo: () => void; readyCount?: number }) {
-  // Real described lessons beat the fixture whenever the server has any, so
-  // the primary action points at them and only falls back to the sample.
+export function EmptyStage({ readyCount = 0 }: { readyCount?: number }) {
+  // Only real described lessons are offered. With none on the server there is
+  // nothing honest to show, so the button stays out of the way entirely.
   const hasReady = readyCount > 0;
 
   return (
@@ -320,19 +319,16 @@ export function EmptyStage({ onDemo, readyCount = 0 }: { onDemo: () => void; rea
           Aster reads the captions, looks at the frames, and speaks only where the screen carries
           something the narration leaves out.
         </p>
-        <button
-          onClick={() => {
-            if (hasReady && goToReadyList()) return;
-            onDemo();
-          }}
-          className="mt-6 inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm transition-colors hover:border-line-strong"
-        >
-          <PlayIcon className="h-3.5 w-3.5" />
-          {hasReady
-            ? `Explore ${readyCount} described ${readyCount === 1 ? 'lesson' : 'lessons'}`
-            : 'Explore the sample lesson'}
-          <ArrowIcon className="h-3.5 w-3.5" />
-        </button>
+        {hasReady && (
+          <button
+            onClick={() => goToReadyList()}
+            className="mt-6 inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm transition-colors hover:border-line-strong"
+          >
+            <PlayIcon className="h-3.5 w-3.5" />
+            {`Explore ${readyCount} described ${readyCount === 1 ? 'lesson' : 'lessons'}`}
+            <ArrowIcon className="h-3.5 w-3.5" />
+          </button>
+        )}
       </motion.section>
     </AnimatePresence>
   );

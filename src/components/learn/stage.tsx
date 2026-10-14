@@ -29,7 +29,6 @@ export function Stage({
   onReplayLast,
   canReplay = false,
   playerHost,
-  live = false,
   muted = false,
   onMute,
 }: {
@@ -49,11 +48,10 @@ export function Stage({
   /** False until something has actually been said, which is what R replays. */
   canReplay?: boolean;
   /**
-   * Where the YouTube iframe mounts. Absent in fixture mode. A callback ref, so
-   * the hook is notified when this node actually appears — see use-youtube.ts.
+   * Where the YouTube iframe mounts. A callback ref, so the hook is notified
+   * when this node actually appears — see use-youtube.ts.
    */
   playerHost?: Ref<HTMLDivElement>;
-  live?: boolean;
   muted?: boolean;
   onMute?: () => void;
 }) {
@@ -94,27 +92,25 @@ export function Stage({
         nothing is cropped.
       */}
       <div className="relative mx-auto aspect-video max-h-[68vh] overflow-hidden border-y border-line bg-ground-deep">
-        {live ? (
-          // The iframe is hidden from assistive tech and cannot take focus:
-          // a blind learner must never land inside a player they cannot drive.
-          // Every meaningful control lives in Aster's own UI below.
-          <div
-            aria-hidden
-            tabIndex={-1}
-            className="pointer-events-none absolute inset-0 [&>iframe]:absolute [&>iframe]:inset-0 [&>iframe]:h-full [&>iframe]:w-full [&>iframe]:border-0"
-          >
-            {/*
-              The IFrame API *replaces* the node it is handed, rather than
-              nesting inside it — so it has to be given a disposable child.
-              Handing it this wrapper instead would destroy the styled box and
-              leave the iframe unsized, which is why the sizing rules above
-              target the iframe as a child of the wrapper, not as the wrapper.
-            */}
-            <div ref={playerHost} />
-          </div>
-        ) : (
-          <FrameArt kind={speaking?.kind} />
-        )}
+        {/*
+          The iframe is hidden from assistive tech and cannot take focus: a
+          blind learner must never land inside a player they cannot drive.
+          Every meaningful control lives in Aster's own UI below.
+        */}
+        <div
+          aria-hidden
+          tabIndex={-1}
+          className="pointer-events-none absolute inset-0 [&>iframe]:absolute [&>iframe]:inset-0 [&>iframe]:h-full [&>iframe]:w-full [&>iframe]:border-0"
+        >
+          {/*
+            The IFrame API *replaces* the node it is handed, rather than
+            nesting inside it — so it has to be given a disposable child.
+            Handing it this wrapper instead would destroy the styled box and
+            leave the iframe unsized, which is why the sizing rules above
+            target the iframe as a child of the wrapper, not as the wrapper.
+          */}
+          <div ref={playerHost} />
+        </div>
 
         <AnimatePresence>
           {holding && (
@@ -292,7 +288,7 @@ export function Stage({
               className="flex items-center gap-3 text-sm text-ink-faint"
             >
               <SpeakerIcon className="h-4 w-4" />
-              Quiet — the instructor has this covered.
+              Quiet. The instructor has this covered.
             </motion.p>
           )}
         </AnimatePresence>
@@ -351,62 +347,3 @@ function TransportButton({
   );
 }
 
-/** A suggestion of what is on screen, keyed to the kind of visual described. */
-/**
- * The stand-in screen for the sample lesson, which has no real video behind it.
- *
- * It has to be legible: drawn too faintly it reads as an image that failed to
- * load rather than as a deliberate placeholder, which is what a first-time
- * visitor sees before they have pasted any link.
- */
-function FrameArt({ kind }: { kind?: Description['kind'] }) {
-  return (
-    <div className="absolute inset-0 grid place-items-center p-8">
-      <span className="label-micro absolute left-4 top-4 rounded-full border border-line-strong bg-surface/80 px-2.5 py-1 text-ink-faint">
-        Sample lesson · simulated screen
-      </span>
-      <motion.div
-        key={kind ?? 'idle'}
-        initial={{ opacity: 0, scale: 0.96, filter: 'blur(10px)' }}
-        animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
-        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-        className="w-full max-w-md rounded-card border border-line bg-surface/40 p-5 font-mono text-[11px] leading-relaxed text-ink-soft"
-      >
-        {kind === 'code' && (
-          <pre className="whitespace-pre-wrap">{`def insert(node, value):
-    if node is None:
-        return Node(value)
-    if value < node.value:
-        node.left  = insert(node.left, value)
-    else:
-        node.right = insert(node.right, value)
-    return node`}</pre>
-        )}
-        {kind === 'terminal' && (
-          <pre className="whitespace-pre-wrap">{`$ python bst.py
-[3, 7, 10, 14, 20]
-height before rotate: 5
-height after  rotate: 3`}</pre>
-        )}
-        {kind === 'formula' && (
-          <p className="text-center text-lg tracking-wide text-ink">
-            balance = height(left) − height(right)
-          </p>
-        )}
-        {(kind === 'diagram' || kind === 'graph' || kind === 'slide' || !kind) && (
-          <div className="flex h-32 items-end justify-center gap-2" aria-hidden>
-            {[24, 46, 68, 90, 112].map((h, i) => (
-              <motion.span
-                key={h}
-                initial={{ height: 8 }}
-                animate={{ height: h }}
-                transition={{ duration: 0.6, delay: i * 0.07, ease: [0.22, 1, 0.36, 1] }}
-                className="w-8 rounded-t bg-bloom/60"
-              />
-            ))}
-          </div>
-        )}
-      </motion.div>
-    </div>
-  );
-}

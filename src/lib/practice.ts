@@ -122,11 +122,11 @@ function buildPrompt(concept: string, reason: PracticeReason, time: number) {
 
   switch (reason) {
     case 'both':
-      return `You asked me about ${concept} at ${stamp}, and it was something I had to describe rather than something you could see. In your own words — what is it doing?`;
+      return `You asked me about ${concept} at ${stamp}, and it was something I had to describe rather than something you could see. In your own words, what is it doing?`;
     case 'asked':
       return `At ${stamp} you stopped to ask about ${concept}. Explain it back to me now.`;
     case 'described':
-      return `I described ${concept} at ${stamp} — you heard it rather than saw it. What was it showing?`;
+      return `I described ${concept} at ${stamp}, and you heard it rather than saw it. What was it showing?`;
   }
 }
 

@@ -5,9 +5,12 @@ import { useEffect, useRef, useState } from 'react';
 import { SHORTCUTS } from './use-shortcuts';
 import { useVoiceSearch } from './use-voice-search';
 import { useSpeech } from './use-speech';
-import { SpeakerIcon, SparkIcon, PlayIcon } from '@/components/icons';
+import { SparkIcon, PlayIcon } from '@/components/icons';
 import { Waveform } from '@/components/motion/waveform';
 import { formatTime, cn } from '@/lib/utils';
+import { pick, useVoiceLang } from '@/lib/voice-lang';
+import { useVoiceCommands } from '@/components/voice/voice-provider';
+import { pickIndex } from '@/components/voice/match';
 
 function Overlay({
   open,
@@ -58,6 +61,12 @@ function Overlay({
   );
 }
 
+function Key({ children }: { children: React.ReactNode }) {
+  return (
+    <kbd className="rounded bg-white/[0.08] px-1 py-0.5 font-mono text-[11px] text-ink">{children}</kbd>
+  );
+}
+
 export function ShortcutsDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
   return (
     <Overlay open={open} onClose={onClose} label="Keyboard shortcuts">
@@ -104,21 +113,66 @@ export function SearchDialog({
   open,
   onClose,
   onPick,
-  /** True when opened by holding W, so the microphone starts with the dialog. */
-  autoListen = false,
+  /** A search already spoken as a voice command ("search photosynthesis"). */
+  initialQuery = '',
 }: {
   open: boolean;
   onClose: () => void;
   /** Receives a YouTube URL ready to load. */
   onPick: (url: string) => void;
-  autoListen?: boolean;
+  initialQuery?: string;
 }) {
   const voice = useVoiceSearch();
-  const speech = useSpeech();
+  const lang = useVoiceLang();
+  const speech = useSpeech({ lang });
   const [draft, setDraft] = useState('');
   /** Which result is being read out, and therefore what Enter will load. */
   const [announced, setAnnounced] = useState(0);
   const [reading, setReading] = useState(false);
+
+  useEffect(() => {
+    if (!open || !initialQuery) return;
+    setDraft(initialQuery);
+    void voice.searchText(initialQuery);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, initialQuery]);
+
+  // While the dialog is open, "open two" / "দুই নম্বর" loads that result.
+  useVoiceCommands(
+    {
+      name: 'search',
+      commands: [
+        {
+          id: 'search-open',
+          phrases: ['open', 'play', 'choose', 'select', 'number', 'result', 'load', 'খোলো', 'চালাও', 'নম্বর', 'নাম্বার'],
+          takesArg: true,
+          help: { en: 'Open two: load result two', bn: 'দুই নম্বর খোলো: দ্বিতীয় ফল চালাও' },
+          run: (arg) => {
+            const index = arg ? pickIndex(arg, voice.results.length) : announced;
+            const chosen = index === null ? undefined : voice.results[index];
+            if (!chosen) {
+              return pick(
+                lang,
+                `There are ${voice.results.length} results. Say a number between 1 and ${voice.results.length}.`,
+                `${voice.results.length}টি ফল আছে। ১ থেকে ${voice.results.length} এর মধ্যে একটা নম্বর বলুন।`
+              );
+            }
+            onPick(chosen.url);
+            return pick(lang, `Loading ${chosen.title}.`, `${chosen.title} চালু করছি।`);
+          },
+        },
+        {
+          id: 'search-close',
+          phrases: ['close', 'cancel', 'close search', 'বন্ধ করো', 'বাতিল'],
+          help: { en: 'Close: close the search', bn: 'বন্ধ করো: সার্চ বন্ধ' },
+          run: () => {
+            onClose();
+          },
+        },
+      ],
+    },
+    open
+  );
 
   useEffect(() => {
     if (!open) {
@@ -132,46 +186,12 @@ export function SearchDialog({
   }, [open]);
 
   /**
-   * W is advertised on the button as hold-to-speak, so it has to actually hold
-   * the microphone open. The keypress that opened this dialog is already spent
-   * by the time it mounts, hence `autoListen` rather than a keydown here.
-   */
-  const listening = voice.state === 'recording';
-  useEffect(() => {
-    if (!open || !autoListen) return;
-    void voice.start();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, autoListen]);
-
-  useEffect(() => {
-    if (!open) return;
-
-    function onKeyDown(event: KeyboardEvent) {
-      if (event.key.toLowerCase() !== 'w' || event.repeat) return;
-      if (event.target instanceof HTMLElement && ['INPUT', 'TEXTAREA'].includes(event.target.tagName)) return;
-      event.preventDefault();
-      if (!listening) void voice.start();
-    }
-    function onKeyUp(event: KeyboardEvent) {
-      if (event.key.toLowerCase() === 'w' && listening) voice.stop();
-    }
-
-    window.addEventListener('keydown', onKeyDown);
-    window.addEventListener('keyup', onKeyUp);
-    return () => {
-      window.removeEventListener('keydown', onKeyDown);
-      window.removeEventListener('keyup', onKeyUp);
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, listening]);
-
-  /**
    * Reads the results out, one at a time.
    *
    * A list on screen is no use to someone who cannot see it, so the results are
    * announced in order and the one being spoken is the one Enter will load.
-   * That makes choosing a lesson possible with two keys and no sight: W to
-   * speak the search, Enter when you hear the one you want.
+   * That makes choosing a lesson possible without sight: press V and say what
+   * you want, then Enter when you hear the one you want — or say its number.
    */
   useEffect(() => {
     const results = voice.results;
@@ -187,14 +207,21 @@ export function SearchDialog({
 
     (async () => {
       await speech.speak(
-        `${results.length} result${results.length === 1 ? '' : 's'}. Press Enter on the one you want.`
+        pick(
+          lang,
+          `${results.length} result${results.length === 1 ? '' : 's'}. Press Enter on the one you want, or press V and say its number.`,
+          `${results.length}টি ফল। যেটা চান সেটার সময় এন্টার চাপুন, অথবা V চেপে নম্বর বলুন।`
+        )
       );
       for (let i = 0; i < results.length; i += 1) {
         if (cancelled) return;
         setAnnounced(i);
         const r = results[i];
-        const spoken = `${i + 1}. ${r.title}.${r.channel ? ` By ${r.channel}.` : ''}${
-          r.duration ? ` ${Math.round(r.duration / 60)} minutes.` : ''
+        // Titles are spoken on their own so a Bangla title gets a Bangla voice.
+        const numbered = await speech.speak(pick(lang, `Number ${i + 1}.`, `${i + 1} নম্বর।`));
+        if (cancelled || numbered.cancelled) return;
+        const spoken = `${r.title}.${r.channel ? ` ${r.channel}.` : ''}${
+          r.duration ? pick(lang, ` ${Math.round(r.duration / 60)} minutes.`, ` ${Math.round(r.duration / 60)} মিনিট।`) : ''
         }`;
         const result = await speech.speak(spoken);
         // Cancelled means the learner pressed Enter, or closed the dialog.
@@ -233,56 +260,15 @@ export function SearchDialog({
 
   useEffect(() => setAnnounced(0), [voice.results]);
 
-  const recording = listening;
   const busy = voice.state === 'transcribing';
 
   return (
     <Overlay open={open} onClose={onClose} label="Find a lesson">
       <h2 className="text-xl font-medium tracking-tight">Find a lesson</h2>
       <p className="mt-1 text-sm text-ink-faint">
-        Hold to speak, type a search, or paste a YouTube link.
+        Type a search, paste a YouTube link, or press <Key>V</Key> and say “search” with what you
+        want to learn.
       </p>
-
-      {voice.available && (
-        <motion.button
-          onPointerDown={() => void voice.start()}
-          onPointerUp={() => void voice.stop()}
-          onPointerLeave={() => recording && void voice.stop()}
-          disabled={busy}
-          animate={recording ? { scale: 1.02 } : { scale: 1 }}
-          className={cn(
-            'mt-5 flex w-full items-center justify-center gap-3 rounded-card border-2 py-8 transition-colors',
-            recording
-              ? 'border-bloom bg-white/[0.05] text-bloom'
-              : 'border-dashed border-line text-ink-soft hover:border-line-strong'
-          )}
-        >
-          {recording ? (
-            <span className="flex flex-col items-center gap-2">
-              <span className="flex items-center gap-3">
-                <Waveform bars={7} className="h-6" />
-                Listening — release to search
-              </span>
-              {/* Showing the words as they land is the only proof a blind
-                  learner has that the microphone is actually hearing them. */}
-              {voice.transcript && (
-                <span className="max-w-sm text-sm text-ink">“{voice.transcript}”</span>
-              )}
-            </span>
-          ) : busy ? (
-            <>
-              <Waveform bars={4} className="h-4" />
-              Transcribing…
-            </>
-          ) : (
-            <>
-              <SpeakerIcon className="h-5 w-5" />
-              Hold to speak{' '}
-              <kbd className="rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-xs">W</kbd>
-            </>
-          )}
-        </motion.button>
-      )}
 
       <form
         onSubmit={(e) => {
@@ -343,7 +329,7 @@ export function SearchDialog({
         <>
           <p className="mt-4 text-xs text-ink-faint" aria-live="polite">
             {reading
-              ? `Reading result ${announced + 1} of ${voice.results.length} — press Enter to load it.`
+              ? `Reading result ${announced + 1} of ${voice.results.length}. Press Enter to load it.`
               : 'Press Enter to load the highlighted result.'}
           </p>
           <ul className="mt-2 max-h-[40vh] space-y-1 overflow-y-auto" aria-label="Search results">

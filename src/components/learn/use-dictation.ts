@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { recognitionLocale, useVoiceLang } from '@/lib/voice-lang';
 
 /**
  * Hold-to-talk dictation using the browser's own speech recognition.
@@ -46,7 +47,11 @@ function getRecognition(): RecognitionCtor | null {
 
 export type DictationState = 'idle' | 'listening' | 'error';
 
-export function useDictation({ lang = 'en-US' }: { lang?: string } = {}) {
+export function useDictation({ lang: fixedLang }: { lang?: string } = {}) {
+  // Every microphone hears the learner's chosen language unless told otherwise;
+  // this used to be hard-wired to en-US, so Bangla speech was never understood.
+  const voiceLang = useVoiceLang();
+  const lang = fixedLang ?? recognitionLocale(voiceLang);
   const [state, setState] = useState<DictationState>('idle');
   const [transcript, setTranscript] = useState('');
   const [supported, setSupported] = useState(false);

@@ -86,6 +86,9 @@ export function useLesson() {
   const [videoId, setVideoId] = useState<string | null>(null);
   const [progress, setProgress] = useState<LessonProgress>({ percent: 0, step: '' });
   const [error, setError] = useState<string | null>(null);
+  // The server's machine-readable code, so the UI can tell routine
+  // housekeeping (expired cookies) from something actually broken.
+  const [errorCode, setErrorCode] = useState<string | null>(null);
 
   const pollRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const cancelledRef = useRef(false);
@@ -131,6 +134,7 @@ export function useLesson() {
 
             if (status.status === 'error') {
               setError(status.error?.message ?? 'Processing failed.');
+              setErrorCode(status.error?.code ?? null);
               setPhase('error');
               return;
             }
@@ -158,6 +162,7 @@ export function useLesson() {
           } catch (err) {
             if (cancelledRef.current) return;
             setError(err instanceof ApiError ? err.message : 'Lost contact with the server.');
+            setErrorCode(err instanceof ApiError ? (err.code ?? null) : null);
             setPhase('error');
           }
         };
@@ -170,6 +175,7 @@ export function useLesson() {
             ? err.message
             : 'Could not reach the Aster server. Is it running on port 5174?'
         );
+        setErrorCode(err instanceof ApiError ? (err.code ?? null) : null);
         setPhase('error');
       }
     },
@@ -183,7 +189,8 @@ export function useLesson() {
     setLesson(null);
     setVideoId(null);
     setError(null);
+    setErrorCode(null);
   }, [stopPolling]);
 
-  return { phase, lesson, videoId, progress, error, load, clear };
+  return { phase, lesson, videoId, progress, error, errorCode, load, clear };
 }

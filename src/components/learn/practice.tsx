@@ -371,7 +371,7 @@ export function PracticeSheet({
                       {listening ? (
                         <>
                           <Waveform bars={4} className="h-3" />
-                          Listening — let go when you are done
+                          Listening. Let go when you are done
                         </>
                       ) : (
                         <>

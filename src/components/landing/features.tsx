@@ -2,9 +2,17 @@
 
 import { motion } from 'motion/react';
 import { InView, InViewStagger, InViewItem } from '@/components/motion/in-view';
-import { PlayIcon, ChatIcon, DocIcon } from '@/components/icons';
+import Link from 'next/link';
+import { PlayIcon, ChatIcon, DocIcon, BriefcaseIcon, PeopleIcon, MicIcon, ArrowIcon } from '@/components/icons';
 
-const FEATURES = [
+const FEATURES: {
+  n: string;
+  icon: typeof PlayIcon;
+  title: string;
+  body: string;
+  cards: { title: string; body: string }[];
+  href?: string;
+}[] = [
   {
     n: '01',
     icon: PlayIcon,
@@ -33,6 +41,29 @@ const FEATURES = [
     icon: DocIcon,
     title: 'Notes & PDF Learning',
     body: 'Upload notes, textbooks, or PDFs. Aster understands the material, explains it accessibly, and creates quizzes to help students learn.',
+    cards: [],
+  },
+  {
+    n: '04',
+    icon: BriefcaseIcon,
+    title: 'Careers, with partner NGOs',
+    body: 'A career guide that asks three questions and points to a path, and jobs that NGO partners have checked can be done with a screen reader. Each listing says exactly what support comes with it.',
+    cards: [],
+    href: '/careers',
+  },
+  {
+    n: '05',
+    icon: PeopleIcon,
+    title: 'A community that answers',
+    body: 'Marriage, careers, exams, getting around Dhaka. Questions only other blind people can answer, in Bangla and English. Read, search, post and reply entirely by voice.',
+    cards: [],
+    href: '/community',
+  },
+  {
+    n: '06',
+    icon: MicIcon,
+    title: 'Everything by voice, in Bangla too',
+    body: 'Press V anywhere and say what you want: “open the community”, “চাকরিগুলো পড়ো”, “back ten seconds”. Commands run in the browser, instantly, with nothing to install.',
     cards: [],
   },
 ];
@@ -83,6 +114,16 @@ export function Features() {
                         </InViewItem>
                       ))}
                     </InViewStagger>
+                  )}
+
+                  {feature.href && (
+                    <Link
+                      href={feature.href}
+                      className="mt-6 inline-flex items-center gap-2 rounded-full border border-line-strong px-5 py-2 text-sm transition-colors duration-300 hover:bg-ink hover:text-ground"
+                    >
+                      Open {feature.title.split(',')[0].toLowerCase().replace(/^a /, '')}
+                      <ArrowIcon className="h-3.5 w-3.5" />
+                    </Link>
                   )}
                 </div>
               </article>

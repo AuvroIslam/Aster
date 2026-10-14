@@ -39,7 +39,7 @@ export function Demo() {
           </h2>
           <p className="mx-auto mt-6 max-w-2xl text-balance text-[17px] leading-relaxed text-ink-soft">
             When a video reaches visual information that matters, Aster pauses and describes what
-            sight alone would reveal — then the lesson continues.
+            sight alone would reveal, then the lesson continues.
           </p>
         </InView>
 

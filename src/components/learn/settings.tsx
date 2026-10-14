@@ -138,7 +138,7 @@ export function SettingsPanel({
             <option value="">Best available</option>
             {voices.map((voice) => (
               <option key={voice.voiceURI} value={voice.voiceURI}>
-                {voice.name} — {voice.lang}
+                {voice.name} ({voice.lang})
               </option>
             ))}
           </select>
@@ -184,7 +184,7 @@ export function SettingsPanel({
           </p>
           <p className="flex items-center gap-1.5 leading-relaxed">
             <SparkIcon className="h-3.5 w-3.5 shrink-0 text-bloom" />
-            Running on Gemma — no per-request API cost.
+            Running on Gemma, with no per-request API cost.
           </p>
         </div>
       </div>
@@ -254,7 +254,7 @@ const NARRATION_MODES: { value: NarrationMode; label: string; body: string }[] =
   {
     value: 'full',
     label: 'Full explanation',
-    body: 'I explain the whole lesson for a learner who cannot see it — not a transcript read aloud.',
+    body: 'I explain the whole lesson for a learner who cannot see it, not a transcript read aloud.',
   },
 ];
 

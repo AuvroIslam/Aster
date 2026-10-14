@@ -77,6 +77,8 @@ export function useYouTube({
   const [hostEl, setHostEl] = useState<HTMLDivElement | null>(null);
   const hostRef = useCallback((node: HTMLDivElement | null) => setHostEl(node), []);
   const playerRef = useRef<YTPlayer | null>(null);
+  /** A video asked for before the player was ready to be told about it. */
+  const pendingVideo = useRef<string | null>(null);
   const [ready, setReady] = useState(false);
   const [duration, setDuration] = useState(0);
   const [muted, setMuted] = useState(false);
@@ -92,9 +94,16 @@ export function useYouTube({
     void loadApi().then(() => {
       if (cancelled || !window.YT) return;
 
-      // Re-use the existing player when only the video changed.
+      // Re-use the existing player when only the video changed. Its methods
+      // only exist once the API says it is ready, and a second lesson can be
+      // asked for before that — by voice, in a couple of seconds — so the id
+      // waits its turn rather than throwing.
       if (playerRef.current) {
-        playerRef.current.loadVideoById(videoId);
+        if (typeof playerRef.current.loadVideoById === 'function') {
+          playerRef.current.loadVideoById(videoId);
+        } else {
+          pendingVideo.current = videoId;
+        }
         return;
       }
 
@@ -116,6 +125,13 @@ export function useYouTube({
             if (cancelled) return;
             setReady(true);
             setDuration(event.target.getDuration());
+
+            // A lesson asked for while the player was still starting up.
+            if (pendingVideo.current) {
+              const next = pendingVideo.current;
+              pendingVideo.current = null;
+              event.target.loadVideoById(next);
+            }
             // Autoplay policies can start the video muted without asking. Read
             // the real state back, so the speaker control tells the truth about
             // whether there is any sound.

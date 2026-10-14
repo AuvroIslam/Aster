@@ -19,7 +19,7 @@ export function TutorSection() {
           </h2>
           <p className="mt-6 max-w-md text-[17px] leading-relaxed text-ink-soft">
             Aster is a patient tutor that answers questions, re-explains difficult concepts, and
-            guides students through what they are learning — by voice or text.
+            guides students through what they are learning, by voice or text.
           </p>
         </InView>
 
@@ -44,7 +44,7 @@ export function TutorSection() {
                 transition={{ duration: 0.7, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
                 className="rounded-2xl border border-line bg-surface-raised px-4 py-3 text-[15px] leading-relaxed text-ink-soft"
               >
-                Of course. Think of the root as the starting point — 10 sits at the top. Everything
+                Of course. Think of the root as the starting point. 10 sits at the top. Everything
                 smaller, like 5, branches to the left. Everything larger, like 15, branches to the
                 right.
               </motion.p>
@@ -78,7 +78,7 @@ export function StudySection() {
           <div className="panel flex h-full flex-col rounded-panel p-6">
             <p className="label-micro flex items-center gap-2">
               <DocIcon className="h-3.5 w-3.5" />
-              Physics — Chapter 4
+              Physics, Chapter 4
             </p>
 
             <div className="mt-6 space-y-2.5" aria-hidden>

@@ -7,10 +7,12 @@ import { AsterMark } from '@/components/icons';
 import { cn } from '@/lib/utils';
 
 const links = [
+  { href: '#shortcuts', label: 'Shortcuts' },
   { href: '#features', label: 'Features' },
   { href: '#how', label: 'How it works' },
   { href: '#demo', label: 'Demo' },
-  { href: '#privacy', label: 'Privacy' },
+  { href: '/careers', label: 'Careers' },
+  { href: '/community', label: 'Community' },
 ];
 
 export function SiteNav() {

@@ -1,8 +1,11 @@
 'use client';
 
 import { AnimatePresence, motion } from 'motion/react';
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { PracticeSheet } from '@/components/learn/practice';
+import { useVoiceCommands } from '@/components/voice/voice-provider';
+import { pickIndex } from '@/components/voice/match';
+import { pick, useVoiceLang } from '@/lib/voice-lang';
 import { useSpeech } from '@/components/learn/use-speech';
 import { Waveform } from '@/components/motion/waveform';
 import {
@@ -110,6 +113,74 @@ export function Reader({ doc }: { doc: StudyDoc }) {
     setDraft('');
   }
 
+  const lang = useVoiceLang();
+  const readingAll = useRef(false);
+
+  useVoiceCommands({
+    name: 'sample chapter',
+    onListen: () => {
+      readingAll.current = false;
+    },
+    commands: [
+      {
+        id: 'read-all',
+        phrases: ['read', 'read all', 'read the chapter', 'start reading', 'পড়ো', 'পড়ে শোনাও', 'সব পড়ো'],
+        help: { en: 'Read: read the chapter aloud', bn: 'পড়ো: পুরো অধ্যায় পড়ে শোনাও' },
+        run: async () => {
+          readingAll.current = true;
+          for (const block of doc.blocks) {
+            if (!readingAll.current) return;
+            await readAloud(block);
+          }
+          readingAll.current = false;
+        },
+      },
+      {
+        id: 'read-part',
+        phrases: ['read part', 'part', 'section', 'অংশ'],
+        takesArg: true,
+        help: { en: 'Part 3: read one part', bn: 'অংশ ৩: একটা অংশ পড়ো' },
+        run: (arg) => {
+          const index = pickIndex(arg, doc.blocks.length);
+          if (index === null)
+            return pick(lang, `Say a part between 1 and ${doc.blocks.length}.`, `১ থেকে ${doc.blocks.length} এর মধ্যে অংশ নম্বর বলুন।`);
+          void readAloud(doc.blocks[index]);
+        },
+      },
+      {
+        id: 'sample-ask',
+        phrases: ['ask', 'question', 'প্রশ্ন', 'জিজ্ঞেস'],
+        takesArg: true,
+        help: { en: 'Ask …: ask about the chapter', bn: 'প্রশ্ন ...: অধ্যায় নিয়ে প্রশ্ন' },
+        run: (arg) => {
+          if (!arg) return pick(lang, 'Say ask, then your question.', '"প্রশ্ন" বলে তারপর আপনার প্রশ্ন বলুন।');
+          ask(arg);
+          setTab('ask');
+          const target = describedBlocks.find((block) =>
+            arg.toLowerCase().includes((block.concept ?? '').split(' ').pop() ?? '')
+          );
+          return target?.content ?? pick(lang, 'Answer added below.', 'উত্তর নিচে যোগ করা হয়েছে।');
+        },
+      },
+      {
+        id: 'sample-practice',
+        phrases: ['practice', 'quiz', 'অনুশীলন', 'কুইজ'],
+        help: { en: 'Practice: open the quiz', bn: 'অনুশীলন: কুইজ খোলো' },
+        run: () => {
+          setTab('practice');
+        },
+      },
+      {
+        id: 'sample-stop',
+        phrases: ['stop', 'থামো'],
+        run: () => {
+          readingAll.current = false;
+          window.speechSynthesis?.cancel();
+        },
+      },
+    ],
+  });
+
   return (
     <div className="mx-auto grid max-w-[1500px] gap-5 p-4 xl:grid-cols-[minmax(0,1fr)_400px]">
       <motion.section
@@ -167,7 +238,7 @@ export function Reader({ doc }: { doc: StudyDoc }) {
                         {block.kind}
                       </span>
                       <span className="text-ink-faint">
-                        described for you — a sighted reader sees this
+                        described for you. A sighted reader sees this
                       </span>
                       {hasRead && (
                         <span className="ml-auto inline-flex items-center gap-1 text-ink-soft">
@@ -328,7 +399,7 @@ export function Reader({ doc }: { doc: StudyDoc }) {
                 asked={asked}
                 notes={docConceptNotes}
                 locate={(page) => `re-read page ${page}`}
-                emptyHint="Have me read a figure, table or formula aloud. Those are the parts you cannot skim — so those are the parts worth checking."
+                emptyHint="Have me read a figure, table or formula aloud. Those are the parts you cannot skim, so those are the parts worth checking."
                 onSeek={() => setTab('ask')}
               />
             )}

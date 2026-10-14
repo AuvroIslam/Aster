@@ -10,9 +10,7 @@ export interface ShortcutHandlers {
   onReplayLast: () => void;
   onToggleDescriptions: () => void;
   onRateBy: (delta: number) => void;
-  onFocusAsk: () => void;
   onPreset: (index: number) => void;
-  onSearch: () => void;
   onHelp: () => void;
   onEscape: () => void;
 }
@@ -45,21 +43,9 @@ export function useShortcuts(handlers: ShortcutHandlers, enabled = true) {
       // below benefit from it, and they read the current time each time.
       const key = event.key;
 
-      /*
-       * Finding a lesson and asking for help are how someone *without* a
-       * lesson gets started, so they cannot be gated on having one — pressing
-       * W on the empty page used to do nothing at all, which is the worst
-       * possible answer for a learner who cannot see that a search box exists.
-       * Everything below drives playback and does need a lesson.
-       */
-      if (key.toLowerCase() === 'w') {
-        event.preventDefault();
-        // Holding a key repeats it. Without this guard, holding W to speak
-        // fired this dozens of times a second and locked the interface up.
-        if (event.repeat) return;
-        handlers.onSearch();
-        return;
-      }
+      // Help is how someone *without* a lesson gets started, so it is not
+      // gated on having one. Everything below drives playback and does need a
+      // lesson. Searching and asking live on V, with every other spoken command.
       if (key === '?') {
         handlers.onHelp();
         return;
@@ -111,10 +97,6 @@ export function useShortcuts(handlers: ShortcutHandlers, enabled = true) {
         case '.':
           handlers.onRateBy(0.1);
           break;
-        case 'a':
-          event.preventDefault();
-          handlers.onFocusAsk();
-          break;
       }
     }
 
@@ -132,9 +114,8 @@ export const SHORTCUTS: { keys: string; action: string }[] = [
   { keys: 'R', action: 'Replay the last description' },
   { keys: 'D', action: 'Audio descriptions on or off' },
   { keys: ', / .', action: 'Speak slower or faster' },
-  { keys: 'A', action: 'Jump to the question box' },
-  { keys: '1 – 8', action: 'Ask a preset question' },
-  { keys: 'W', action: 'Search for a video by voice' },
+  { keys: '1 to 8', action: 'Ask a preset question' },
+  { keys: 'V', action: 'Voice command: say “play”, “back 10”, “search …”, “ask …”' },
   { keys: 'Escape', action: 'Stop speaking' },
   { keys: '?', action: 'This help' },
 ];

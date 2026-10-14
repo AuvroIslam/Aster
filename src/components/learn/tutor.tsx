@@ -2,7 +2,14 @@
 
 import { AnimatePresence, motion } from 'motion/react';
 import { useImperativeHandle, useRef, useState, type RefObject } from 'react';
-import { ChatIcon, SparkIcon, CheckIcon, EyeIcon, SpeakerIcon } from '@/components/icons';
+
+/** A keyboard key in running text. */
+function Key({ children }: { children: React.ReactNode }) {
+  return (
+    <kbd className="rounded bg-white/[0.08] px-1 py-0.5 font-mono text-[11px] text-ink">{children}</kbd>
+  );
+}
+import { ChatIcon, CheckIcon, EyeIcon, SpeakerIcon } from '@/components/icons';
 import { Waveform } from '@/components/motion/waveform';
 import { api, ApiError } from '@/lib/api';
 import { formatTime, cn } from '@/lib/utils';
@@ -21,7 +28,7 @@ const PRESETS = [
 
 /**
  * Offline fallback, used only when there is no live video to ground against —
- * the sample lesson. It never invents a frame: with nothing described nearby it
+ * a lesson. It never invents a frame: with nothing described nearby it
  * says so, which is the same rule the server applies.
  */
 function localAnswer(preset: string, nearest: Description | null) {
@@ -36,7 +43,7 @@ function localAnswer(preset: string, nearest: Description | null) {
 
   const map: Record<string, string> = {
     'What’s on screen?': nearest.text,
-    'Read the code': `${nearest.text} The structure matters more than the characters — that is what I read out first.`,
+    'Read the code': `${nearest.text} The structure matters more than the characters, and that is what I read out first.`,
     'Read the terminal': nearest.text,
     'Describe the diagram': nearest.text,
     'Explain the formula': nearest.text,
@@ -53,8 +60,9 @@ function localAnswer(preset: string, nearest: Description | null) {
 }
 
 export interface TutorHandle {
-  focus: () => void;
   askPreset: (index: number) => void;
+  /** Asks a free-form question, as a voice command does. */
+  ask: (question: string) => void;
 }
 
 export function TutorPanel({
@@ -75,10 +83,8 @@ export function TutorPanel({
   videoId?: string | null;
   onSpeak?: (text: string) => void;
 }) {
-  const [draft, setDraft] = useState('');
   const [thinking, setThinking] = useState(false);
   const [failure, setFailure] = useState<string | null>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
   const abortRef = useRef<AbortController | null>(null);
 
   async function ask(question: string, presetId?: string) {
@@ -124,7 +130,6 @@ export function TutorPanel({
       });
 
       onSpeak?.(result.answer);
-      setDraft('');
     } catch (err) {
       if (err instanceof DOMException && err.name === 'AbortError') return;
       setFailure(
@@ -136,77 +141,36 @@ export function TutorPanel({
   }
 
   useImperativeHandle(handleRef, () => ({
-    focus: () => inputRef.current?.focus(),
     askPreset: (index: number) => {
       const preset = PRESETS[index];
       if (preset) void ask(preset.label, preset.id);
     },
+    ask: (question: string) => void ask(question),
   }));
 
   return (
-    <section className="panel rounded-panel" aria-label="Ask about the screen">
+    <section className="panel rounded-panel" aria-label="Questions you asked">
       <header className="border-b border-line px-5 py-4">
         <h2 className="flex items-center gap-2 text-lg font-medium tracking-tight">
           <ChatIcon className="h-5 w-5 text-bloom" />
           Ask about the screen
         </h2>
         <p className="mt-1 text-sm leading-relaxed text-ink-faint">
-          I pause the lesson, look at the current frame, answer, then resume.
+          Press <Key>V</Key> and say “what’s on screen”, “read the code”, or “ask” and your own
+          question. I pause the lesson, look at the current frame, answer out loud, then resume.
         </p>
       </header>
 
       <div className="p-5">
-        <div className="grid grid-cols-2 gap-2">
-          {PRESETS.map((preset, i) => (
-            <motion.button
-              key={preset.key}
-              onClick={() => void ask(preset.label, preset.id)}
-              disabled={thinking}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: i * 0.04 }}
-              whileHover={{ y: -2 }}
-              whileTap={{ scale: 0.97 }}
-              className="group flex items-center gap-2 rounded-card border border-line bg-surface-raised px-3 py-2.5 text-left text-sm transition-colors hover:border-line-strong disabled:opacity-50"
-            >
-              <kbd className="flex h-5 w-5 shrink-0 items-center justify-center rounded bg-white/[0.06] font-mono text-[10px] text-ink-faint transition-colors group-hover:bg-bloom group-hover:text-ground">
-                {preset.key}
-              </kbd>
-              <span className="truncate">{preset.label}</span>
-            </motion.button>
-          ))}
-        </div>
-
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            void ask(draft);
-          }}
-          className="mt-4 flex gap-2"
-        >
-          <label htmlFor="ask" className="sr-only">
-            Type your question
-          </label>
-          <input
-            id="ask"
-            ref={inputRef}
-            value={draft}
-            onChange={(e) => setDraft(e.target.value)}
-            maxLength={300}
-            placeholder="Type your question…"
-            className="min-w-0 flex-1 rounded-full border border-line bg-surface px-4 py-3 text-sm outline-none transition-colors placeholder:text-ink-faint focus:border-ink"
-          />
-          <motion.button
-            type="submit"
-            disabled={thinking || !draft.trim()}
-            whileHover={{ scale: 1.04 }}
-            whileTap={{ scale: 0.95 }}
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-ink px-5 py-3 text-sm font-medium text-ground disabled:opacity-40"
-          >
-            Ask
-            <SparkIcon className="h-4 w-4" />
-          </motion.button>
-        </form>
+        {asked.length === 0 && !thinking && !failure && (
+          <ul className="grid gap-1.5 text-sm text-ink-soft sm:grid-cols-2">
+            {PRESETS.map((preset) => (
+              <li key={preset.key} className="rounded-card border border-line bg-surface-raised px-3 py-2.5">
+                “{preset.label.replace(/\?$/, '')}”
+              </li>
+            ))}
+          </ul>
+        )}
 
         <AnimatePresence>
           {thinking && (
@@ -267,7 +231,7 @@ export function TutorPanel({
                     ) : (
                       <>
                         <EyeIcon className="h-3.5 w-3.5" />
-                        I could not confirm this from the frame — treat it with caution.
+                        I could not confirm this from the frame, so treat it with caution.
                       </>
                     )}
                   </p>

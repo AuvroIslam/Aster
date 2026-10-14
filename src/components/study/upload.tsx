@@ -42,7 +42,7 @@ function DocLibrary({ onOpen, busy }: { onOpen: (id: string) => void; busy: bool
         Already prepared
       </h2>
       <p className="mt-1 text-xs text-ink-faint">
-        Open one straight away — no upload, no processing wait.
+        Open one straight away, with no upload and no processing wait.
       </p>
       <ul className="mt-3 space-y-1.5">
         {docs.map((doc) => (
@@ -197,7 +197,7 @@ export function UploadZone({
 
               <h2 className="headline mt-6 text-2xl">Drop a PDF, notes, or slides</h2>
               <p className="mt-3 max-w-md text-balance leading-relaxed text-ink-soft">
-                I read the words, then do the part a screen reader cannot — pull apart every table,
+                I read the words, then do the part a screen reader cannot. It pulls apart every table,
                 formula and figure so you get what a sighted reader gets.
               </p>
               <span className="mt-6 rounded-full bg-ink px-6 py-3 text-sm font-medium text-ground">

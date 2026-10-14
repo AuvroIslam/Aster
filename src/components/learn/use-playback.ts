@@ -16,7 +16,9 @@ const TICK_MS = 100;
  */
 export function splitSentences(text: string): { text: string; start: number }[] {
   const parts: { text: string; start: number }[] = [];
-  const pattern = /[^.!?]+(?:[.!?]+|$)/g;
+  // "।" (dari) is the Bangla full stop; without it a Bangla description is
+  // one unbroken "sentence" and the caption never advances.
+  const pattern = /[^.!?।]+(?:[.!?।]+|$)/g;
   let match: RegExpExecArray | null;
   while ((match = pattern.exec(text)) !== null) {
     const trimmed = match[0].trim();

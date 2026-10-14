@@ -27,6 +27,37 @@ export function useAsk(docId: string | null, currentPage: () => number) {
   const [history, setHistory] = useState<AskedQuestion[]>([]);
   const [error, setError] = useState<string | null>(null);
   const abortRef = useRef<AbortController | null>(null);
+  // Read through a ref: callers pass a fresh arrow every render.
+  const pageRef = useRef(currentPage);
+  pageRef.current = currentPage;
+
+  /** Answers a question that has arrived as text, and reads the answer aloud. */
+  const answer = useCallback(
+    async (question: string) => {
+      if (!docId || !question.trim()) return;
+      cancel();
+      setError(null);
+      const page = pageRef.current();
+      setThinking(true);
+      const controller = new AbortController();
+      abortRef.current = controller;
+
+      try {
+        const result = await api.askDoc(docId, question, page, controller.signal);
+        setHistory((prev) => [
+          ...prev,
+          { id: `q-${Date.now()}`, page: result.page, question, answer: result.answer },
+        ]);
+        setThinking(false);
+        await speak(result.answer);
+      } catch (err) {
+        setThinking(false);
+        if (err instanceof DOMException && err.name === 'AbortError') return;
+        setError(err instanceof ApiError ? err.message : 'Could not reach the Aster server.');
+      }
+    },
+    [docId, speak, cancel]
+  );
 
   /** Begins listening. Resolves once the question has been answered aloud. */
   const start = useCallback(async () => {
@@ -51,25 +82,8 @@ export function useAsk(docId: string | null, currentPage: () => number) {
       return;
     }
 
-    const page = currentPage();
-    setThinking(true);
-    const controller = new AbortController();
-    abortRef.current = controller;
-
-    try {
-      const result = await api.askDoc(docId, question, page, controller.signal);
-      setHistory((prev) => [
-        ...prev,
-        { id: `q-${Date.now()}`, page: result.page, question, answer: result.answer },
-      ]);
-      setThinking(false);
-      await speak(result.answer);
-    } catch (err) {
-      setThinking(false);
-      if (err instanceof DOMException && err.name === 'AbortError') return;
-      setError(err instanceof ApiError ? err.message : 'Could not reach the Aster server.');
-    }
-  }, [asking, docId, dictation, currentPage, speak, cancel]);
+    await answer(question);
+  }, [asking, docId, dictation, cancel, answer]);
 
   /** Called when the key or button is released. */
   const finish = useCallback(() => dictation.stop(), [dictation]);
@@ -77,6 +91,8 @@ export function useAsk(docId: string | null, currentPage: () => number) {
   return {
     start,
     finish,
+    /** Asks a question given as text, as a voice command does. */
+    ask: answer,
     asking,
     thinking,
     history,

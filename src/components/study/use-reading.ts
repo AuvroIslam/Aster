@@ -47,6 +47,8 @@ export function useReading(docId: string | null, pages: number) {
   const settleTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   /** The page follow mode is currently working on, so it does not repeat it. */
   const followingRef = useRef<number | null>(null);
+  /** Until when scroll-tracking stands down after a deliberate page jump. */
+  const jumpUntilRef = useRef(0);
   /** Explanations already fetched, readable synchronously inside the walk. */
   const cacheRef = useRef<Record<number, string>>({});
 
@@ -202,6 +204,8 @@ export function useReading(docId: string | null, pages: number) {
     (page: number) => {
       // In auto mode the voice leads and the scroll follows, not the reverse.
       if (modeRef.current === 'auto') return;
+      // Mid-jump: the learner asked for a specific page, so hold it.
+      if (Date.now() < jumpUntilRef.current) return;
 
       setCurrentPage(page);
       if (modeRef.current !== 'follow') return;
@@ -224,6 +228,9 @@ export function useReading(docId: string | null, pages: number) {
     (page: number) => {
       const target = Math.min(pages, Math.max(1, page));
       clearSettle();
+      // The smooth scroll to the target passes over its neighbours, and the
+      // in-view tracker would otherwise "correct" the page to one of them.
+      jumpUntilRef.current = Date.now() + 1200;
       followingRef.current = target;
       setCurrentPage(target);
       if (modeRef.current !== 'idle') {

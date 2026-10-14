@@ -243,6 +243,24 @@ export const api = {
 
   presets: () => request<{ presets: PresetQuestion[] }>('/api/describe/presets'),
 
+  /**
+   * Last resort for a spoken request the browser's phrase list did not match.
+   * The model may only answer with one of the commands passed to it.
+   */
+  interpret: (
+    body: {
+      text: string;
+      lang: string;
+      page: string;
+      commands: { id: string; help?: string; takesArg?: boolean; phrases: string[] }[];
+    },
+    signal?: AbortSignal
+  ) => request<{ id: string | null; arg: string; reply: string }>('/api/command', {
+    method: 'POST',
+    body,
+    signal,
+  }),
+
   /** Kick off processing; poll `jobStatus` until `status` is done or error. */
   startProcessing: (url: string, options: Record<string, unknown> = {}) =>
     request<JobStatus>('/api/process', { method: 'POST', body: { url, ...options } }),

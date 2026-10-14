@@ -65,3 +65,11 @@ docs/Aster-Pitch-Deck/*
 !docs/Aster-Pitch-Deck/4.png
 !docs/Aster-Pitch-Deck/11.png
 !docs/Aster-Pitch-Deck/14.png
+
+# Competition submission drafts — working material, not project source.
+submissions/
+anothercomp.md
+mlRules.md
+
+# --- Paper and research working material -----------------------------------
+Aster-paper/

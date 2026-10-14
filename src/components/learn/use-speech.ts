@@ -23,6 +23,62 @@ const baseLang = (code?: string) =>
     .split(/[-_]/)[0];
 
 /**
+ * The language the text is actually written in, which beats the setting.
+ *
+ * A Bangla lesson still has English interface lines ("Answer ready"), and an
+ * English page can hold a Bangla post. Handing Bengali script to an English
+ * voice produces silence or letter-by-letter noise, so the script decides.
+ */
+function languageOf(text: string, fallback: string) {
+  const base = baseLang(fallback) || 'en';
+  if (/[ঀ-৿]/.test(text)) return 'bn';
+  // Latin text under a Bangla setting is an English line, not a Bangla one.
+  if (base === 'bn') return 'en';
+  return base;
+}
+
+/**
+ * Best installed voice for a language.
+ *
+ * Edge ships Microsoft's online neural voices ("Nabanita Online (Natural) -
+ * Bangla (Bangladesh)"), which are far clearer than the offline ones, so those
+ * rank first, and a Bangladesh voice beats an Indian one for Bangla.
+ */
+function bestVoice(voices: SpeechSynthesisVoice[], target: string) {
+  const score = (v: SpeechSynthesisVoice) => {
+    let s = 0;
+    if (/natural|neural|online/i.test(v.name)) s += 4;
+    if (target === 'bn' && /bd/i.test(v.lang)) s += 2;
+    if (target === 'en' && /en-us/i.test(v.lang)) s += 1;
+    if (v.default) s += 0.5;
+    return s;
+  };
+  return voices
+    .filter((v) => baseLang(v.lang) === target)
+    .sort((a, b) => score(b) - score(a))[0];
+}
+
+/**
+ * Edge fills its voice list asynchronously, and speaking before it arrives
+ * lands the utterance on the default English voice. Wait briefly for it.
+ */
+function voicesReady(synth: SpeechSynthesis): Promise<SpeechSynthesisVoice[]> {
+  const now = synth.getVoices() ?? [];
+  if (now.length) return Promise.resolve(now);
+  return new Promise((resolve) => {
+    const done = () => {
+      clearTimeout(timer);
+      synth.removeEventListener?.('voiceschanged', done);
+      resolve(synth.getVoices() ?? []);
+    };
+    const timer = setTimeout(done, 2000);
+    synth.addEventListener?.('voiceschanged', done);
+  });
+}
+
+const isEdge = () => typeof navigator !== 'undefined' && /Edg\//.test(navigator.userAgent);
+
+/**
  * Speech synthesis via the Web Speech API.
  *
  * `speak` resolves when the utterance finishes, which is what lets the player
@@ -58,8 +114,10 @@ export function useSpeech({
 
   // Chrome silently suspends synthesis after ~15 seconds; a periodic
   // pause/resume keeps long explanations from cutting off mid-sentence.
+  // Edge has no such bug, and pausing its online voices ends the utterance
+  // outright — which is what cut Bangla explanations off — so Edge is left alone.
   useEffect(() => {
-    if (typeof window === 'undefined' || !window.speechSynthesis) return;
+    if (typeof window === 'undefined' || !window.speechSynthesis || isEdge()) return;
     const synth = window.speechSynthesis;
     const timer = setInterval(() => {
       if (synth.speaking && !synth.paused) {
@@ -98,7 +156,7 @@ export function useSpeech({
 
         // A newer description is always more relevant than the one it
         // interrupts, so replace rather than queue.
-        if (synth.speaking || synth.pending) {
+        if (synth.speaking || synth.pending || currentRef.current) {
           const previous = currentRef.current;
           currentRef.current = null;
           synth.cancel();
@@ -106,28 +164,11 @@ export function useSpeech({
         }
 
         const settings = { ...settingsRef.current, ...overrides };
-        const utterance = new SpeechSynthesisUtterance(content);
-        utterance.rate = settings.rate;
-        utterance.pitch = settings.pitch;
-        utterance.volume = settings.volume;
-
-        // Choose a voice that actually speaks the description's language.
-        const target = baseLang(settings.lang) || 'en';
-        const available = synth.getVoices() ?? [];
-        const chosen = available.find((v) => v.voiceURI === settings.voiceURI);
-        const voice =
-          chosen && baseLang(chosen.lang) === target
-            ? chosen
-            : available.find((v) => baseLang(v.lang) === target);
-
-        if (voice) utterance.voice = voice;
-        // Never force en-US — that would mislabel non-English speech.
-        utterance.lang = voice?.lang || (target === 'en' ? 'en-US' : settings.lang || target);
-
-        const entry = { resolve };
+        const entry: { resolve: (r: SpeakResult) => void } = { resolve };
         currentRef.current = entry;
 
         let settled = false;
+        let watchdog: ReturnType<typeof setTimeout> | undefined;
         const finish = (result: SpeakResult) => {
           if (settled) return;
           settled = true;
@@ -138,29 +179,61 @@ export function useSpeech({
           }
           resolve(result);
         };
-
-        // Some browsers drop `end` entirely when the tab is backgrounded.
-        // Without this the caller waits forever with the video paused.
-        const watchdog = setTimeout(
-          () => finish({ cancelled: false, error: 'speech-timeout' }),
-          Math.max(8000, (content.length / 8) * 1000 * (1 / Math.max(0.5, settings.rate)))
-        );
-
-        // Drives the on-screen caption, so the text appears at the pace it is
-        // actually spoken rather than all at once.
-        if (overrides.onBoundary) {
-          utterance.onboundary = (event) => overrides.onBoundary?.(event.charIndex);
-        }
-
-        utterance.onend = () => finish({ cancelled: false });
-        utterance.onerror = (event) =>
-          finish({
-            cancelled: event.error === 'interrupted' || event.error === 'canceled',
-            error: event.error,
-          });
+        // `cancel` resolves through the entry directly; route it through
+        // `finish` so a cancel during the voice wait below is honoured.
+        entry.resolve = finish;
 
         setSpeaking(true);
-        synth.speak(utterance);
+        void voicesReady(synth).then((available) => {
+          // Cancelled or replaced while the voice list was loading.
+          if (settled || currentRef.current !== entry) return;
+
+          const utterance = new SpeechSynthesisUtterance(content);
+          utterance.rate = settings.rate;
+          utterance.pitch = settings.pitch;
+          utterance.volume = settings.volume;
+
+          // Choose a voice that actually speaks the text's language.
+          const target = languageOf(content, settings.lang);
+          const chosen = available.find((v) => v.voiceURI === settings.voiceURI);
+          const voice =
+            chosen && baseLang(chosen.lang) === target ? chosen : bestVoice(available, target);
+
+          if (voice) utterance.voice = voice;
+          // Never force en-US — that would mislabel non-English speech.
+          utterance.lang = voice?.lang || (target === 'en' ? 'en-US' : target === 'bn' ? 'bn-BD' : target);
+
+          // Some browsers drop `end` entirely when the tab is backgrounded.
+          // Without this the caller waits forever with the video paused. It
+          // re-arms while the voice is still audibly going: online voices are
+          // slower to start, and Bangla runs longer per character than English.
+          const budget = Math.max(
+            10_000,
+            (content.length / 6) * 1000 * (1 / Math.max(0.5, settings.rate))
+          );
+          const arm = () => {
+            watchdog = setTimeout(() => {
+              if (synth.speaking && currentRef.current === entry) arm();
+              else finish({ cancelled: false, error: 'speech-timeout' });
+            }, budget);
+          };
+          arm();
+
+          // Drives the on-screen caption, so the text appears at the pace it is
+          // actually spoken rather than all at once.
+          if (overrides.onBoundary) {
+            utterance.onboundary = (event) => overrides.onBoundary?.(event.charIndex);
+          }
+
+          utterance.onend = () => finish({ cancelled: false });
+          utterance.onerror = (event) =>
+            finish({
+              cancelled: event.error === 'interrupted' || event.error === 'canceled',
+              error: event.error,
+            });
+
+          synth.speak(utterance);
+        });
       }),
     []
   );

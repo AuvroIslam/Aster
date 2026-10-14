@@ -18,6 +18,9 @@ import type { BlockKind, DocBlock, StudyDoc } from '@/lib/types';
 import { useReading, type ReadingStatus } from './use-reading';
 import { useAsk } from './use-ask';
 import { PdfPage } from './pdf-page';
+import { useVoiceCommands } from '@/components/voice/voice-provider';
+import { parseNumber } from '@/components/voice/match';
+import { pick, useVoiceLang } from '@/lib/voice-lang';
 
 const KIND_ICON: Record<BlockKind, typeof DocIcon> = {
   heading: DocIcon,
@@ -38,7 +41,7 @@ function StatusPill({ status }: { status: ReadingStatus }) {
 
   const label =
     status.kind === 'settling'
-      ? `Page ${status.page} — hold still…`
+      ? `Page ${status.page}, hold still…`
       : status.kind === 'thinking'
         ? `Reading page ${status.page}…`
         : `Explaining page ${status.page}`;
@@ -134,6 +137,90 @@ export function PageReader({ doc }: { doc: StudyDoc }) {
   }, [mode, currentPage]);
 
   const running = mode !== 'idle';
+
+  const lang = useVoiceLang();
+  const t = (en: string, bn: string) => pick(lang, en, bn);
+  const goTo = (page: number) => {
+    const next = reading.goToPage(page);
+    pageRefs.current.get(next)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return next;
+  };
+
+  useVoiceCommands({
+    name: 'document',
+    commands: [
+      {
+        id: 'next-page',
+        phrases: ['next page', 'next', 'পরের পাতা', 'পরের পৃষ্ঠা', 'পরের পেজ', 'পরের'],
+        help: { en: 'Next page', bn: 'পরের পাতা' },
+        run: () => t(`Page ${goTo(currentPage + 1)}.`, `পৃষ্ঠা ${goTo(currentPage + 1)}।`),
+      },
+      {
+        id: 'previous-page',
+        phrases: ['previous page', 'previous', 'page before', 'আগের পাতা', 'আগের পৃষ্ঠা', 'আগের পেজ'],
+        help: { en: 'Previous page', bn: 'আগের পাতা' },
+        run: () => t(`Page ${goTo(currentPage - 1)}.`, `পৃষ্ঠা ${goTo(currentPage - 1)}।`),
+      },
+      {
+        id: 'go-to-page',
+        phrases: ['go to page', 'page', 'open page', 'পৃষ্ঠা', 'পাতা', 'পেজ'],
+        takesArg: true,
+        help: { en: 'Page 12: jump to a page', bn: 'পৃষ্ঠা ১২: নির্দিষ্ট পাতায় যাও' },
+        run: (arg) => {
+          const n = parseNumber(arg);
+          if (!n || n < 1) return t(`Say a page between 1 and ${doc.pages}.`, `১ থেকে ${doc.pages} এর মধ্যে পৃষ্ঠা নম্বর বলুন।`);
+          const page = goTo(n === -1 ? doc.pages : n);
+          return t(`Page ${page}.`, `পৃষ্ঠা ${page}।`);
+        },
+      },
+      {
+        id: 'explain',
+        phrases: ['read', 'explain', 'read this page', 'explain this page', 'read page by page', 'start reading', 'পড়ো', 'পড়ে শোনাও', 'ব্যাখ্যা', 'বুঝিয়ে দাও'],
+        help: { en: 'Read: explain page by page from here', bn: 'পড়ো: এখান থেকে পাতা ধরে ব্যাখ্যা' },
+        run: () => {
+          void reading.startAuto(currentPage);
+        },
+      },
+      {
+        id: 'summary',
+        phrases: ['summary', 'summarise', 'summarize', 'summarise the document', 'সারাংশ', 'সংক্ষেপে', 'সামারি'],
+        help: { en: 'Summary: summarise the whole document', bn: 'সারাংশ: পুরো ডকুমেন্টের সারাংশ' },
+        run: () => {
+          void reading.readSummary();
+          return t('Summarising the document.', 'সারাংশ তৈরি করছি।');
+        },
+      },
+      {
+        id: 'follow',
+        phrases: ['follow', 'explain as i scroll', 'as i scroll', 'ফলো'],
+        run: () => {
+          reading.startFollow();
+        },
+      },
+      {
+        id: 'stop-reading',
+        phrases: ['stop', 'pause', 'stop reading', 'থামো', 'থামাও', 'বন্ধ করো'],
+        help: { en: 'Stop', bn: 'থামো' },
+        run: () => {
+          reading.stop();
+        },
+      },
+      {
+        id: 'ask-doc',
+        phrases: ['ask', 'question', 'প্রশ্ন', 'জিজ্ঞেস'],
+        takesArg: true,
+        help: { en: 'Ask what is a router: ask about this page', bn: 'প্রশ্ন ...: এই পাতা নিয়ে প্রশ্ন' },
+        run: (arg) => {
+          if (!arg) {
+            void ask.start();
+            return;
+          }
+          void ask.ask(arg);
+          return t(`Looking at page ${currentPage}.`, `পৃষ্ঠা ${currentPage} দেখছি।`);
+        },
+      },
+    ],
+  });
 
   /**
    * Keyboard control, so the document is navigable without sight or a mouse.
@@ -303,7 +390,7 @@ export function PageReader({ doc }: { doc: StudyDoc }) {
                 <span className="text-ink">“{ask.transcript}”</span>
               ) : (
                 <span className="text-ink-soft">
-                  Listening — speak now, then press <Key>W</Key> again or let go.
+                  Listening. Speak now, then press <Key>W</Key> again or let go.
                 </span>
               )}
             </span>
