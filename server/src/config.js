@@ -41,18 +41,21 @@ export const config = {
   // Registers DELETE /api/video/cache, which erases every artefact for a video.
   enableCacheAdmin: bool(env.ENABLE_CACHE_ADMIN, false),
 
-  // Which host serves Gemma. Same weights either way — only the wire format
-  // and the model id differ, so the rest of the pipeline is unaffected.
-  gemmaProvider: (env.GEMMA_PROVIDER || 'google').trim().toLowerCase(),
+  // OpenAI — rung 3 of the fallback ladder, behind both Google keys. Must be a
+  // vision model: frames go on every description call.
+  openai: {
+    apiKey: env.OPENAI_API_KEY || '',
+    baseUrl: (env.OPENAI_BASE_URL || 'https://api.openai.com/v1').replace(/\/$/, ''),
+    model: env.OPENAI_MODEL || 'gpt-4.1-mini',
+  },
 
-  // Featherless.ai — an OpenAI-compatible host for the official Gemma weights.
-  // Read only when GEMMA_PROVIDER=featherless.
-  featherless: {
-    apiKey: env.FEATHERLESS_API_KEY || '',
-    baseUrl: (env.FEATHERLESS_BASE_URL || 'https://api.featherless.ai/v1').replace(/\/$/, ''),
-    // Featherless ids are case-sensitive and do not match AI Studio's casing (`google/gemma-4-31B-it`,.
-    model: env.FEATHERLESS_MODEL || '',
-    modelFallback: env.FEATHERLESS_MODEL_FALLBACK || '',
+  // DeepSeek — rung 4, the last resort. Its API takes no images, so it is
+  // skipped for frame descriptions and serves only the text-only calls.
+  deepseek: {
+    apiKey: env.DEEPSEEK_API_KEY || '',
+    baseUrl: (env.DEEPSEEK_BASE_URL || 'https://api.deepseek.com/v1').replace(/\/$/, ''),
+    model: env.DEEPSEEK_MODEL || 'deepseek-chat',
+    vision: bool(env.DEEPSEEK_VISION, false),
   },
 
   gemma: {
@@ -81,6 +84,10 @@ export const config = {
     ytdlpCookies: env.YTDLP_COOKIES_PATH || '',
     // A directory of cookies.txt files (one per throwaway account), tried in rotation.
     ytdlpCookiesDir: env.YTDLP_COOKIES_DIR || '',
+    // A whole cookies.txt, base64-encoded into one environment variable. The
+    // only way to carry cookies onto a host with no persistent disk and no
+    // shell, such as Render's free tier — see lib/cookies.js.
+    ytdlpCookiesB64: env.YTDLP_COOKIES_B64 || '',
     // Egress proxy for every yt-dlp request (`http://`, `https://` or `socks5://`).
     ytdlpProxy: env.YTDLP_PROXY || '',
   },
@@ -126,19 +133,7 @@ export function bareModelId(model) {
 /** Validates configuration at startup. */
 export function validateConfig(cfg = config) {
   const problems = [];
-  if (cfg.gemmaProvider === 'featherless') {
-    if (!cfg.featherless.apiKey) {
-      problems.push(
-        'FEATHERLESS_API_KEY is not set. Get a key at https://featherless.ai/account/api-keys',
-      );
-    }
-    if (!cfg.featherless.model) {
-      problems.push(
-        'FEATHERLESS_MODEL is not set. Ids are case-sensitive — confirm one against ' +
-          'GET /v1/models rather than copying from documentation.',
-      );
-    }
-  } else if (!cfg.gemma.apiKey) {
+  if (!cfg.gemma.apiKey) {
     problems.push('GEMMA_API_KEY is not set. Get a key at https://aistudio.google.com/apikey');
   }
   if (cfg.confidence.critical > cfg.confidence.high) {

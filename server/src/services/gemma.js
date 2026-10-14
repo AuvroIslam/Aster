@@ -54,7 +54,10 @@ export async function listModels() {
     );
   }
   const url = `${config.gemma.baseUrl}/models?pageSize=1000&key=${encodeURIComponent(config.gemma.apiKey)}`;
-  const response = await fetch(url, { signal: AbortSignal.timeout(config.gemma.timeoutMs) });
+  // A metadata call: if Google is hung, fail fast rather than holding up boot.
+  const response = await fetch(url, {
+    signal: AbortSignal.timeout(Math.min(config.gemma.timeoutMs, 15_000)),
+  });
   if (!response.ok) {
     const body = await response.text().catch(() => '');
     throw upstreamError(`Could not list models (HTTP ${response.status})`, body.slice(0, 400));
@@ -72,7 +75,27 @@ export async function resolveModel({ force = false } = {}) {
   if (resolution && !force) return resolution;
 
   const configured = config.gemma.model;
-  const available = await listModels();
+
+  let available;
+  try {
+    available = await listModels();
+  } catch (err) {
+    // Listing uses the primary Google key. If that key is dead or Google is
+    // down, refusing to start would take the OpenAI and DeepSeek rungs down
+    // with it. A pinned model can be used unverified instead: the Google rungs
+    // fail fast and the ladder moves on.
+    if (!configured || configured === 'auto') throw err;
+    const model = bareModelId(configured);
+    logger.warn(`Could not list models (${err.message}). Using the pinned ${model} unverified.`);
+    resolution = {
+      model,
+      requested: configured,
+      source: 'unverified',
+      candidates: [],
+      resolvedAt: new Date().toISOString(),
+    };
+    return resolution;
+  }
   const generative = available.filter((m) => m.methods.includes('generateContent')).map((m) => m.id);
 
   // The pipeline sends frames on every call, so a text-only model is unusable
@@ -121,7 +144,6 @@ export const currentResolution = () => resolution;
 
 /** The model id this process will actually send requests to. */
 export async function activeModel() {
-  if (config.gemmaProvider === 'featherless') return config.featherless.model;
   const { model } = await resolveModel();
   return model;
 }
@@ -210,10 +232,28 @@ async function generateViaGoogle(
   throw lastError || upstreamError('Gemma request failed');
 }
 
-/** One generation via Featherless.ai's OpenAI-compatible endpoint. */
-async function generateViaFeatherless(
-  model,
-  apiKey,
+/**
+ * The OpenAI-compatible hosts behind Google in the fallback ladder. Both speak
+ * `/chat/completions`; they differ only in the details recorded here.
+ */
+const HOSTS = {
+  // Current OpenAI models reject `max_tokens` in favour of this.
+  openai: { name: 'OpenAI', settings: () => config.openai, tokenParam: 'max_completion_tokens' },
+  deepseek: { name: 'DeepSeek', settings: () => config.deepseek, tokenParam: 'max_tokens' },
+};
+
+/** OpenAI's reasoning models (o-series, gpt-5) accept only the default sampling settings. */
+const fixedSampling = (model) => /^(o\d|gpt-5)/i.test(model);
+
+/** True when a host has the key and model it needs to serve as a rung. */
+function hostConfigured(hostId) {
+  const { apiKey, model } = HOSTS[hostId].settings();
+  return Boolean(apiKey && model);
+}
+
+/** One generation via an OpenAI-compatible `/chat/completions` endpoint. */
+async function generateViaChatCompletions(
+  hostId,
   {
     prompt,
     images = [],
@@ -223,27 +263,35 @@ async function generateViaFeatherless(
     timeoutMs = config.gemma.timeoutMs,
   },
 ) {
-  // Featherless asks for the text first, then each image as its own entry.
-  const content = [{ type: 'text', text: prompt }];
-  for (const image of images) {
-    content.push({
-      type: 'image_url',
-      image_url: { url: `data:${image.mimeType || 'image/jpeg'};base64,${image.data}` },
-    });
+  const host = HOSTS[hostId];
+  const { apiKey, baseUrl, model } = host.settings();
+
+  // A plain string when there is no image: DeepSeek takes no content arrays.
+  let content = prompt;
+  if (images.length) {
+    content = [{ type: 'text', text: prompt }];
+    for (const image of images) {
+      content.push({
+        type: 'image_url',
+        image_url: { url: `data:${image.mimeType || 'image/jpeg'};base64,${image.data}` },
+      });
+    }
   }
 
   const body = {
     model,
     messages: [{ role: 'user', content }],
-    temperature,
-    max_tokens: maxOutputTokens,
-    top_p: 0.9,
+    [host.tokenParam]: maxOutputTokens,
   };
+  if (!fixedSampling(model)) {
+    body.temperature = temperature;
+    body.top_p = 0.9;
+  }
 
   let lastError = null;
   for (let attempt = 0; attempt <= maxRetries; attempt += 1) {
     try {
-      const response = await fetch(`${config.featherless.baseUrl}/chat/completions`, {
+      const response = await fetch(`${baseUrl}/chat/completions`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -255,17 +303,14 @@ async function generateViaFeatherless(
 
       if (response.status === 429 || response.status >= 500) {
         const detail = await response.text().catch(() => '');
-        lastError = upstreamError(
-          `Featherless returned HTTP ${response.status}`,
-          detail.slice(0, 300),
-        );
+        lastError = upstreamError(`${host.name} returned HTTP ${response.status}`, detail.slice(0, 300));
         await sleep(500 * 2 ** attempt);
         continue;
       }
       if (!response.ok) {
         const detail = await response.text().catch(() => '');
         throw upstreamError(
-          `Featherless request failed (HTTP ${response.status})`,
+          `${host.name} request failed (HTTP ${response.status})`,
           detail.slice(0, 400),
         );
       }
@@ -276,7 +321,7 @@ async function generateViaFeatherless(
 
       if (choice?.finish_reason === 'length') {
         logger.warn(
-          'Featherless hit the output token limit before finishing — the answer was truncated. ' +
+          `${host.name} hit the output token limit before finishing — the answer was truncated. ` +
             'Raise maxOutputTokens.',
         );
       }
@@ -286,7 +331,7 @@ async function generateViaFeatherless(
         // No separate reasoning channel here, unlike AI Studio's thought parts.
         thoughts: '',
         model: payload.model || model,
-        provider: 'featherless',
+        provider: hostId,
         usage: payload.usage || null,
         finishReason: choice?.finish_reason,
       };
@@ -297,77 +342,69 @@ async function generateViaFeatherless(
       await sleep(500 * 2 ** attempt);
     }
   }
-  throw lastError || upstreamError('Featherless request failed');
+  throw lastError || upstreamError(`${host.name} request failed`);
 }
 
-/** True when Featherless has everything it needs to serve as a fallback. */
-function featherlessConfigured() {
-  return Boolean(config.featherless.apiKey && config.featherless.model);
-}
-
-/** Single generation call, routed to the configured provider. */
-export async function generate(options = {}) {
-  const { model: modelOverride, allowFallback = true, ...genOptions } = options;
-
-  if (config.gemmaProvider === 'featherless') {
-    const model = modelOverride || config.featherless.model;
-    try {
-      return await generateViaFeatherless(model, config.featherless.apiKey, genOptions);
-    } catch (primaryErr) {
-      const alternate = config.featherless.modelFallback;
-      if (!allowFallback || !alternate || alternate === model) throw primaryErr;
-      logger.warn(
-        `Featherless model ${model} failed: ${primaryErr.message}. Trying ${alternate}.`,
-      );
-      try {
-        return await generateViaFeatherless(alternate, config.featherless.apiKey, genOptions);
-      } catch (fallbackErr) {
-        logger.warn(`Featherless fallback model also failed: ${fallbackErr.message}`);
-        throw primaryErr; // the primary failure is the more useful one to surface
-      }
-    }
-  }
-
-  // An explicit `model` override (e.g. the faster variant for live Q&A) skips
-  // resolution; otherwise use the pinned/auto-resolved model.
-  const model = modelOverride || (await resolveModel()).model;
-
-  /*
-   * The fallback ladder: first Google key, then a second Google key on a
-   * different account, then Featherless serving the same Gemma weights.
-   *
-   * Each rung exists for a different failure. The second key covers the free
-   * tier's per-account rate limit, which is what actually runs out during a
-   * long video. Featherless covers the case where Google is unreachable or
-   * both accounts are spent — a different host entirely, so it survives an
-   * outage that takes out both keys at once.
-   *
-   * Interactive callers pass `allowFallback: false`: a learner waiting on an
-   * answer is better served by a quick failure than by three slow attempts.
-   */
-  const attempts = [
+/**
+ * The fallback ladder, in the order it is tried.
+ *
+ * Each rung exists for a different failure. The second Google key covers the
+ * free tier's per-account rate limit, which is what actually runs out during a
+ * long video. OpenAI covers Google being unreachable or both accounts spent —
+ * a different company entirely, so it survives an outage that takes out both
+ * keys at once. DeepSeek is the last resort and text-only: a request carrying a
+ * frame skips it, since sending one would only fail.
+ */
+function ladder(model, genOptions = {}) {
+  const rungs = [
     {
       label: 'primary Google key',
       provider: 'google',
       run: () => generateViaGoogle(model, config.gemma.apiKey, genOptions),
     },
   ];
-
-  if (allowFallback && config.gemma.apiKeyFallback) {
-    attempts.push({
+  if (config.gemma.apiKeyFallback) {
+    rungs.push({
       label: 'secondary Google key',
       provider: 'google-fallback',
       run: () => generateViaGoogle(model, config.gemma.apiKeyFallback, genOptions),
     });
   }
-
-  if (allowFallback && featherlessConfigured()) {
-    attempts.push({
-      label: `Featherless (${config.featherless.model})`,
-      provider: 'featherless-fallback',
-      run: () => generateViaFeatherless(config.featherless.model, config.featherless.apiKey, genOptions),
+  if (hostConfigured('openai')) {
+    rungs.push({
+      label: `OpenAI (${config.openai.model})`,
+      provider: 'openai-fallback',
+      run: () => generateViaChatCompletions('openai', genOptions),
     });
   }
+  const hasImages = (genOptions.images || []).length > 0;
+  if (hostConfigured('deepseek') && (config.deepseek.vision || !hasImages)) {
+    rungs.push({
+      label: `DeepSeek (${config.deepseek.model}${config.deepseek.vision ? '' : ', text only'})`,
+      provider: 'deepseek-fallback',
+      run: () => generateViaChatCompletions('deepseek', genOptions),
+    });
+  }
+  return rungs;
+}
+
+/** The configured rungs in order, for diagnostics. Never exposes a key. */
+export function fallbackLadder() {
+  return ladder(resolution?.model ?? config.gemma.model).map((rung) => rung.label);
+}
+
+/** Single generation call, tried down the fallback ladder. */
+export async function generate(options = {}) {
+  const { model: modelOverride, allowFallback = true, ...genOptions } = options;
+
+  // An explicit `model` override skips resolution; otherwise use the
+  // pinned/auto-resolved model.
+  const model = modelOverride || (await resolveModel()).model;
+
+  // Interactive callers can pass `allowFallback: false`: a learner waiting on
+  // an answer may be better served by a quick failure than by several slow tries.
+  const rungs = ladder(model, genOptions);
+  const attempts = allowFallback ? rungs : rungs.slice(0, 1);
 
   let firstError = null;
   for (const [i, attempt] of attempts.entries()) {

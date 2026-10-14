@@ -4,9 +4,10 @@ import { logger } from './logger.js';
 import { createApp } from './app.js';
 import { ensureCacheDirs } from './lib/cache.js';
 import { probeBinaries } from './lib/binaries.js';
-import { resolveModel } from './services/gemma.js';
+import { fallbackLadder, resolveModel } from './services/gemma.js';
 import { warmBundledDocuments } from './routes/doc.js';
 import { seedCacheIfEmpty } from './lib/seed.js';
+import { materialiseCookies } from './lib/cookies.js';
 
 /** Refuses to start, without tearing the process down mid-flight: setting `exitCode` lets Node. */
 function refuseToStart(reason) {
@@ -32,25 +33,23 @@ async function main() {
   // persistent mount is still empty, so the shipped lessons are ready at once.
   await seedCacheIfEmpty();
 
+  // Before anything shells out to yt-dlp, so the first request already has them.
+  logger.info(materialiseCookies());
+
   const binaries = await probeBinaries();
   for (const [name, probe] of Object.entries(binaries)) {
     if (probe.available) logger.info(`${name}: ${probe.version}`);
     else logger.warn(`${name} is NOT available — video processing will fail. Run npm run doctor.`);
   }
 
-  if (config.gemmaProvider === 'featherless') {
-    // Featherless pins its model from configuration — there is nothing to
-    // Featherless pins its model — nothing to resolve, and no Google key needed.
-    logger.info(`Model: ${config.featherless.model} (featherless, pinned)`);
-  } else {
-    try {
-      const { model, source, requested } = await resolveModel();
-      logger.info(`Model: ${model} (requested "${requested}", ${source})`);
-    } catch (err) {
-      // Refusing to start is the correct behaviour: the alternative would be a
-      // server that silently has no model.
-      return refuseToStart(`Could not resolve a model: ${err.message}`);
-    }
+  try {
+    const { model, source, requested } = await resolveModel();
+    logger.info(`Model: ${model} (requested "${requested}", ${source})`);
+    logger.info(`Fallback ladder: ${fallbackLadder().join(' -> ')}`);
+  } catch (err) {
+    // Refusing to start is the correct behaviour: the alternative would be a
+    // server that silently has no model.
+    return refuseToStart(`Could not resolve a model: ${err.message}`);
   }
 
   const app = createApp();

@@ -5,7 +5,7 @@ import { asyncRoute } from '../errors.js';
 import { cacheStats } from '../lib/cache.js';
 import { probeBinaries } from '../lib/binaries.js';
 import { cookiePoolStatus } from '../lib/cookiePool.js';
-import { currentResolution, listModels, resolveModel } from '../services/gemma.js';
+import { currentResolution, fallbackLadder, listModels, resolveModel } from '../services/gemma.js';
 
 export const metaRouter = Router();
 
@@ -16,12 +16,9 @@ metaRouter.get('/health', (req, res) => {
 metaRouter.get(
   '/api/config',
   asyncRoute(async (req, res) => {
-    // Featherless pins its model from configuration, so there is nothing to
-    // resolve and no model list to fetch.
-    const featherless = config.gemmaProvider === 'featherless';
-    let resolution = featherless ? null : currentResolution();
+    let resolution = currentResolution();
     let modelError = null;
-    if (!featherless && !resolution) {
+    if (!resolution) {
       try {
         resolution = await resolveModel();
       } catch (err) {
@@ -33,13 +30,15 @@ metaRouter.get(
       app: 'Aster',
       tagline: 'Making visual content accessible through intelligent audio descriptions.',
       ai: {
-        provider: featherless ? 'Featherless.ai' : 'Google AI Studio',
-        family: 'Gemma',
-        model: featherless ? config.featherless.model : (resolution?.model ?? null),
-        requestedModel: featherless ? config.featherless.model : (resolution?.requested ?? config.gemma.model),
-        selection: featherless ? 'pinned' : (resolution?.source ?? null),
-        availableModels: featherless ? [] : (resolution?.candidates ?? []),
-        error: featherless ? null : modelError,
+        provider: 'Google AI Studio',
+        family: /^gemma/i.test(resolution?.model ?? '') ? 'Gemma' : 'Gemini',
+        model: resolution?.model ?? null,
+        requestedModel: resolution?.requested ?? config.gemma.model,
+        selection: resolution?.source ?? null,
+        availableModels: resolution?.candidates ?? [],
+        // Every rung a request can fall to, in order. Labels only, never keys.
+        fallbacks: fallbackLadder(),
+        error: modelError,
       },
       pipeline: config.pipeline,
       confidence: config.confidence,

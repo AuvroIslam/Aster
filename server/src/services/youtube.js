@@ -95,35 +95,42 @@ export function explainYtdlpFailure(raw, { videoId } = {}) {
   // The session failures. All three mean the same thing to whoever is looking
   // at the screen — YouTube will not release new video to this server right
   // now — so all three end with the same way forward.
-  const SESSION_REMEDY =
-    'Either run Aster on your own computer, where YouTube trusts the connection, or wait for the ' +
-    'author to refresh the session. In the meantime every lesson below under “Ready to play” is ' +
-    'already described and plays instantly, and the Notes and PDFs surface is unaffected.';
+  /*
+   * Fetching a *new* video needs a signed-in YouTube session, and the cookies
+   * that carry it expire every few weeks. That is routine housekeeping, not a
+   * fault, and saying “error” would be both wrong and discouraging: every
+   * described lesson still plays, and so does everything under Notes and PDFs.
+   */
+  const COOKIE_REMEDY =
+    'This is not an error and nothing is broken — the cookies that let this server fetch new ' +
+    'videos simply expire every few weeks. Run Aster on your own computer, where YouTube trusts ' +
+    'the connection, or wait for the owner to update the cookies. In the meantime every lesson ' +
+    'below under “Ready to play” is already described and plays instantly, and the Notes and ' +
+    'PDFs surface is unaffected.';
 
   if (BOT_CHECK.test(text)) {
     return new AppError(
-      'YouTube asked this server to prove it is not a bot, which means its yt-dlp session has ' +
-        `expired. Nothing is wrong with the video or with what you did. ${SESSION_REMEDY}`,
+      `YouTube is asking this server to sign in, so its cookies have expired. ${COOKIE_REMEDY}`,
       503,
-      'youtube_bot_check',
+      'cookies_expired',
     );
   }
 
   if (/HTTP Error 429|Too Many Requests/i.test(text)) {
     return new AppError(
-      'YouTube is rate-limiting this server after too many requests in a short time. ' +
-        `${SESSION_REMEDY}`,
+      'YouTube is asking this server to slow down after too many requests in a short time. ' +
+        `${COOKIE_REMEDY}`,
       503,
-      'youtube_rate_limited',
+      'cookies_expired',
     );
   }
 
   if (/HTTP Error 403|Forbidden/i.test(text)) {
     return new AppError(
-      'YouTube refused to hand over this video’s media, which usually means the server’s yt-dlp ' +
-        `session has expired. Aster already retried automatically. ${SESSION_REMEDY}`,
+      `YouTube would not release this video’s media, which means the server’s cookies have ` +
+        `expired. Aster already retried automatically. ${COOKIE_REMEDY}`,
       503,
-      'youtube_forbidden',
+      'cookies_expired',
     );
   }
 
