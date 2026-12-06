@@ -269,12 +269,13 @@ engines are supporting tools around it — none of them generates content.
 | Half | Host | Why there |
 |---|---|---|
 | Next.js app | **Vercel** — [aster-coral.vercel.app](https://aster-coral.vercel.app) | Static/SSR, no binaries, no long jobs |
-| Express API | **Azure App Service** (Linux container) | Needs yt-dlp, ffmpeg, a writable cache, and runs that take minutes |
+| Express API | **RackNerd VPS** (Docker behind Caddy) | Needs yt-dlp, ffmpeg, a writable cache, and runs that take minutes |
 
-YouTube refuses anonymous downloads from datacenter IPs, so the deployed API sends every yt-dlp
-request out through a residential proxy — the bot-check keys on the *IP*, not the session, which
-is why cookies rot within days on a server and a proxy fixes it outright. Full write-up in
-[`docs/deploy.md`](docs/deploy.md).
+YouTube refuses anonymous downloads from datacenter IPs. The bot-check keys on the *IP*, not the
+session, which is why cookies rot within days on a server. So the deployed API sends every yt-dlp
+request out through a residential connection: a phone at home is the primary exit, a laptop takes
+over automatically when the phone is unreachable, and a health-checked HAProxy in front picks
+between them. Full write-up in [`docs/deploy.md`](docs/deploy.md).
 
 ## Accessibility
 
@@ -341,7 +342,7 @@ src/                    Next.js app
 docs/
   diagrams/             architecture, pipeline and solution diagrams (light + dark)
   screenshots/          ten captures of the running app
-  deploy.md             how Azure and Vercel are wired
+  deploy.md             how the VPS, the residential exit and Vercel are wired
 ```
 
 ## Stack
@@ -360,7 +361,7 @@ browser, so spoken search and spoken answers need no key and no server round tri
 | PDF text, table, formula, figure extraction | Real |
 | Figure *description* and document quizzes | Needs the key |
 | Gap-driven practice logic | Real, runs on whatever data it is given |
-| Deployed API + web app | Live on Azure and Vercel |
+| Deployed API + web app | Live on a RackNerd VPS and Vercel |
 
 Both surfaces fall back to a sample lesson and sample chapter when no server is reachable, so
 the interface is explorable without a key.

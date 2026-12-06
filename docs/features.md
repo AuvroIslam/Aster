@@ -88,7 +88,8 @@ the latest round of work**, for anyone who saw an earlier version.
   so one exhausted quota does not stop a lesson.
 - **Cache**: a described lesson costs nothing the second time, and the deployed
   image ships with lessons already described.
-- **Live**: the Next.js app on Vercel, the Express API on Azure App Service.
+- **Live**: the Next.js app on Vercel, the Express API on a RackNerd VPS
+  (earlier rounds ran it on Azure App Service).
 
 ---
 
