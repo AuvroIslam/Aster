@@ -76,6 +76,19 @@ export function toLesson(timeline: WireTimeline, meta: {
 }
 
 /**
+ * A video still being described on the server after the learner moved on to a
+ * ready lesson. The server job keeps running either way; this is only the page
+ * keeping an eye on it so it can say when the lesson is ready.
+ */
+export interface BackgroundLesson {
+  url: string;
+  title: string;
+  jobId: string;
+  status: 'running' | 'done' | 'error';
+  percent: number;
+}
+
+/**
  * Loads a YouTube URL end to end: metadata, then the description timeline as a
  * background job with progress. Processing is front-loaded and cached server
  * side, so a second viewing of the same video returns almost immediately.
@@ -89,50 +102,128 @@ export function useLesson() {
   // The server's machine-readable code, so the UI can tell routine
   // housekeeping (expired cookies) from something actually broken.
   const [errorCode, setErrorCode] = useState<string | null>(null);
+  const [background, setBackground] = useState<BackgroundLesson | null>(null);
+
+  // `load` reads the latest percent when handing a job to the background,
+  // without being rebuilt on every progress tick.
+  const progressRef = useRef(progress);
+  useEffect(() => {
+    progressRef.current = progress;
+  }, [progress]);
 
   const pollRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const cancelledRef = useRef(false);
+  const backgroundPollRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  /*
+   * Every load gets its own number, and every await checks it is still the
+   * newest. A single shared "cancelled" flag is not enough: the next load
+   * resets it, and an older load still waiting on the network would carry on
+   * and overwrite the newer lesson.
+   */
+  const loadIdRef = useRef(0);
+  // The job in the foreground right now, so a switch can hand it to the background.
+  const currentRef = useRef<{ url: string; title: string; jobId: string } | null>(null);
 
   const stopPolling = useCallback(() => {
     if (pollRef.current) clearTimeout(pollRef.current);
     pollRef.current = null;
   }, []);
 
+  const stopBackgroundPolling = useCallback(() => {
+    if (backgroundPollRef.current) clearTimeout(backgroundPollRef.current);
+    backgroundPollRef.current = null;
+  }, []);
+
   useEffect(
     () => () => {
-      cancelledRef.current = true;
+      loadIdRef.current++;
       stopPolling();
+      stopBackgroundPolling();
     },
-    [stopPolling]
+    [stopPolling, stopBackgroundPolling]
   );
+
+  /** Watches a job the learner has stepped away from, slowly. */
+  const watchInBackground = useCallback(
+    (job: { url: string; title: string; jobId: string }, percent: number) => {
+      stopBackgroundPolling();
+      setBackground({ ...job, status: 'running', percent });
+
+      const tick = async () => {
+        try {
+          const status = await api.jobStatus(job.jobId);
+          const next: BackgroundLesson['status'] =
+            status.status === 'done' ? 'done' : status.status === 'error' ? 'error' : 'running';
+          setBackground((current) =>
+            current?.jobId === job.jobId
+              ? { ...current, status: next, percent: Math.round(status.percent ?? current.percent) }
+              : current
+          );
+          if (next === 'running') backgroundPollRef.current = setTimeout(tick, 4000);
+        } catch {
+          // A blip in the connection is not a verdict on the job; try again later.
+          backgroundPollRef.current = setTimeout(tick, 8000);
+        }
+      };
+      backgroundPollRef.current = setTimeout(tick, 4000);
+    },
+    [stopBackgroundPolling]
+  );
+
+  const dismissBackground = useCallback(() => {
+    stopBackgroundPolling();
+    setBackground(null);
+  }, [stopBackgroundPolling]);
 
   const load = useCallback(
     async (url: string) => {
-      cancelledRef.current = false;
+      const id = ++loadIdRef.current;
+      const stale = () => id !== loadIdRef.current;
+
+      // Switching away mid-processing does not throw the work away: the server
+      // finishes it regardless, and the page keeps watching it.
+      const leaving = currentRef.current;
+      currentRef.current = null;
+      if (leaving && leaving.url !== url) {
+        watchInBackground(leaving, progressRef.current.percent);
+      }
+
       stopPolling();
       setError(null);
+      setErrorCode(null);
       setLesson(null);
       setPhase('loading');
       setProgress({ percent: 0, step: 'Reading the video' });
 
       try {
         const info = await api.videoInfo(url);
-        if (cancelledRef.current) return;
+        if (stale()) return;
+
+        // Opening the video that was waiting in the background brings it forward.
+        setBackground((current) => {
+          if (current && (current.url === url || current.url.includes(info.videoId))) {
+            stopBackgroundPolling();
+            return null;
+          }
+          return current;
+        });
 
         setVideoId(info.videoId);
         setPhase('processing');
         setProgress({ percent: 5, step: 'Understanding the lesson' });
 
         const { jobId } = await api.startProcessing(url);
-        if (cancelledRef.current) return;
+        if (stale()) return;
+        currentRef.current = { url, title: info.title, jobId };
 
         const poll = async () => {
-          if (cancelledRef.current) return;
+          if (stale()) return;
 
           try {
             const status = await api.jobStatus(jobId);
+            if (stale()) return;
 
             if (status.status === 'error') {
+              currentRef.current = null;
               setError(status.error?.message ?? 'Processing failed.');
               setErrorCode(status.error?.code ?? null);
               setPhase('error');
@@ -147,6 +238,7 @@ export function useLesson() {
             });
 
             if (status.status === 'done' && status.result) {
+              currentRef.current = null;
               setLesson(
                 toLesson(status.result, {
                   title: info.title,
@@ -160,7 +252,8 @@ export function useLesson() {
 
             pollRef.current = setTimeout(poll, 1500);
           } catch (err) {
-            if (cancelledRef.current) return;
+            if (stale()) return;
+            currentRef.current = null;
             setError(err instanceof ApiError ? err.message : 'Lost contact with the server.');
             setErrorCode(err instanceof ApiError ? (err.code ?? null) : null);
             setPhase('error');
@@ -169,7 +262,7 @@ export function useLesson() {
 
         void poll();
       } catch (err) {
-        if (cancelledRef.current) return;
+        if (stale()) return;
         setError(
           err instanceof ApiError
             ? err.message
@@ -179,11 +272,12 @@ export function useLesson() {
         setPhase('error');
       }
     },
-    [stopPolling]
+    [stopPolling, stopBackgroundPolling, watchInBackground]
   );
 
   const clear = useCallback(() => {
-    cancelledRef.current = true;
+    loadIdRef.current++;
+    currentRef.current = null;
     stopPolling();
     setPhase('idle');
     setLesson(null);
@@ -192,5 +286,16 @@ export function useLesson() {
     setErrorCode(null);
   }, [stopPolling]);
 
-  return { phase, lesson, videoId, progress, error, errorCode, load, clear };
+  return {
+    phase,
+    lesson,
+    videoId,
+    progress,
+    error,
+    errorCode,
+    background,
+    load,
+    clear,
+    dismissBackground,
+  };
 }

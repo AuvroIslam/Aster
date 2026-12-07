@@ -9,7 +9,7 @@ import { TutorPanel, type TutorHandle } from './tutor';
 import { PracticeSheet } from './practice';
 import { SettingsPanel } from './settings';
 import { ShortcutsDialog, SearchDialog } from './dialogs';
-import { UrlBar, Processing, EmptyStage, ReadyVideos } from './loader';
+import { UrlBar, Processing, EmptyStage, ReadyVideos, BackgroundLessonBar } from './loader';
 import { usePlayback } from './use-playback';
 import { useShortcuts } from './use-shortcuts';
 import { useLesson } from './use-lesson';
@@ -109,6 +109,15 @@ export function Workspace() {
   }, [playback.heard, asked]);
 
   const announce = useCallback((message: string) => setAnnouncement(message), []);
+
+  // The lesson left preparing in the background: say so the moment it is ready,
+  // since a learner who cannot see the banner would otherwise never know.
+  const backgroundStatus = loader.background?.status;
+  const backgroundTitle = loader.background?.title;
+  useEffect(() => {
+    if (backgroundStatus === 'done') announce(`${backgroundTitle} is ready. Press Open it to watch.`);
+    if (backgroundStatus === 'error') announce(`${backgroundTitle} could not be prepared.`);
+  }, [backgroundStatus, backgroundTitle, announce]);
 
   useShortcuts(
     useMemo(
@@ -471,6 +480,20 @@ export function Workspace() {
         the room; nothing sits beside it competing for width.
       */}
       <main id="main" className="mx-auto max-w-[1600px] space-y-5 p-4">
+        <AnimatePresence>
+          {loader.background && (
+            <BackgroundLessonBar
+              key={loader.background.jobId}
+              lesson={loader.background}
+              onOpen={() => {
+                const { url } = loader.background!;
+                loader.dismissBackground();
+                void loader.load(url);
+              }}
+              onDismiss={loader.dismissBackground}
+            />
+          )}
+        </AnimatePresence>
         <motion.div
           initial={{ opacity: 0, y: 24, filter: 'blur(10px)' }}
           animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
@@ -485,15 +508,16 @@ export function Workspace() {
                   error={loader.error}
                   errorCode={loader.errorCode}
                   onRetry={loader.clear}
+                  readyCount={readyCount}
                 />
                 {/*
                   A failed load is exactly when the already-described lessons
-                  matter most, so they are listed here rather than hidden behind
-                  a dismissal of the error.
+                  matter most, and a long wait is the next best reason, so they
+                  are listed under both. Picking one while a video is still
+                  processing leaves that job running in the background.
                 */}
-                {loader.phase === 'error' && (
+                {loader.phase !== 'loading' && (
                   <ReadyVideos
-                    busy={busy}
                     onCount={setReadyCount}
                     onList={setReadyList}
                     onPick={(url) => {

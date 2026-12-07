@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { AsterMark, ArrowIcon, PlayIcon } from '@/components/icons';
-import type { LessonPhase, LessonProgress } from './use-lesson';
+import type { BackgroundLesson, LessonPhase, LessonProgress } from './use-lesson';
 import { api, type ReadyVideo } from '@/lib/api';
 import { cn, formatTime } from '@/lib/utils';
 
@@ -70,6 +70,7 @@ export function Processing({
   error,
   errorCode,
   onRetry,
+  readyCount = 0,
 }: {
   phase: LessonPhase;
   progress: LessonProgress;
@@ -77,6 +78,8 @@ export function Processing({
   /** The server's code for what happened, e.g. `cookies_expired`. */
   errorCode?: string | null;
   onRetry: () => void;
+  /** Described lessons that could be watched while this one is prepared. */
+  readyCount?: number;
 }) {
   if (phase === 'error') {
     /*
@@ -172,7 +175,110 @@ export function Processing({
       <p className="mt-6 text-xs leading-relaxed text-ink-faint">
         This happens once per video. Everything is cached, so opening it again is instant.
       </p>
+
+      {/*
+        A new video takes minutes. Nobody should have to sit through that: the
+        described lessons play straight away, and this one keeps going on the
+        server and is announced when it is ready.
+      */}
+      {readyCount > 0 && (
+        <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line pt-5">
+          <motion.button
+            type="button"
+            onClick={() => goToReadyList()}
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.96 }}
+            className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-ground"
+          >
+            <PlayIcon className="h-3.5 w-3.5" />
+            Watch a ready lesson while you wait
+            <ArrowIcon className="h-3.5 w-3.5" />
+          </motion.button>
+          <p className="text-xs leading-relaxed text-ink-faint">
+            This one keeps preparing. You will hear when it is ready.
+          </p>
+        </div>
+      )}
     </motion.section>
+  );
+}
+
+/**
+ * The lesson that was left preparing when the learner went to watch another:
+ * its progress while it runs, then a one-press way back to it.
+ */
+export function BackgroundLessonBar({
+  lesson,
+  onOpen,
+  onDismiss,
+}: {
+  lesson: BackgroundLesson;
+  onOpen: () => void;
+  onDismiss: () => void;
+}) {
+  const done = lesson.status === 'done';
+  const failed = lesson.status === 'error';
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: -8 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -8 }}
+      role="status"
+      className={cn(
+        'panel flex flex-wrap items-center gap-3 rounded-card px-4 py-3',
+        done && 'border-bloom/50'
+      )}
+    >
+      {done ? (
+        <AsterMark className="h-4 w-4 shrink-0" />
+      ) : (
+        <motion.span
+          animate={failed ? undefined : { rotate: 360 }}
+          transition={{ duration: 6, repeat: Infinity, ease: 'linear' }}
+          className="shrink-0"
+        >
+          <AsterMark className={cn('h-4 w-4', failed && 'opacity-40')} />
+        </motion.span>
+      )}
+
+      <p className="min-w-0 flex-1 text-sm">
+        <span className="text-ink-faint">
+          {done ? 'Ready: ' : failed ? 'Could not prepare: ' : 'Still preparing: '}
+        </span>
+        <span className="font-medium">{lesson.title}</span>
+        {!done && !failed && (
+          <span className="ml-2 font-mono text-xs text-ink-faint">{lesson.percent}%</span>
+        )}
+      </p>
+
+      {done && (
+        <button
+          type="button"
+          onClick={onOpen}
+          className="rounded-full bg-ink px-4 py-1.5 text-sm font-medium text-ground"
+        >
+          Open it
+        </button>
+      )}
+      {failed && (
+        <button
+          type="button"
+          onClick={onOpen}
+          className="rounded-full border border-line px-4 py-1.5 text-sm transition-colors hover:border-line-strong"
+        >
+          Try again
+        </button>
+      )}
+      <button
+        type="button"
+        onClick={onDismiss}
+        aria-label={`Dismiss ${lesson.title}`}
+        className="rounded-full px-2 py-1 text-sm text-ink-faint transition-colors hover:text-ink"
+      >
+        ✕
+      </button>
+    </motion.div>
   );
 }
 
