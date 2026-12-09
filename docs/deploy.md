@@ -86,8 +86,13 @@ ssh aster-vps 'cd /opt/aster/src && docker build -t aster-api:latest . \
 The Dockerfile installs only the server workspace (`npm ci --workspace server`,
 saving 730 MB of Next/React the API never runs) and copies two static ffmpeg
 binaries instead of Debian's ffmpeg package (saving a further 270 MB of X11 and
-codec libraries). yt-dlp is taken from the latest release at build time, so a
-rebuild is also how yt-dlp gets updated when YouTube changes.
+codec libraries). yt-dlp is taken from the latest release at build time.
+
+Between rebuilds, yt-dlp keeps itself current: YouTube changes break old
+releases within days, so the `ytdlp-update.timer` systemd timer runs
+`docker exec aster-api yt-dlp --update-to nightly` twice a day (00:00 and
+12:00 UTC). Nightly is where YouTube fixes land first. To update by hand:
+`systemctl start ytdlp-update.service`.
 
 ## Redeploying the frontend
 
